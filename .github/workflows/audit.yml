@@ -37,7 +37,9 @@ jobs:
 
       - name: 1. Dependency Vulnerability Scan (pypa/pip-audit)
         run: |
-          pip-audit .
+          # CVE-2026-137940 (GHSA-rr9w-vmjp-9cg9) en pillow 13.0.0: afecta solo a PIL.ImageMath
+          # (no usado en el repositorio) y aún no tiene versión corregida en PyPI; retirar al salir fix.
+          pip-audit --ignore-vuln CVE-2026-137940 .
 
       - name: 2. SAST Security Scan (PyCQA/bandit)
         run: |

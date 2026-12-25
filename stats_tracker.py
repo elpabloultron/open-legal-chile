@@ -25,7 +25,7 @@ def get_pypi_download_stats(package_name: str = PYPI_PACKAGE_NAME, timeout: floa
     url_recent = f"https://pypistats.org/api/packages/{package_name}/recent"
     url_overall = f"https://pypistats.org/api/packages/{package_name}/overall"
 
-    stats = {
+    stats: Dict[str, Any] = {
         "paquete": package_name,
         "descargas_ultimo_dia": 0,
         "descargas_ultima_semana": 0,
@@ -53,7 +53,7 @@ def get_pypi_download_stats(package_name: str = PYPI_PACKAGE_NAME, timeout: floa
         with safe_urlopen(req_over, timeout=timeout) as resp:
             data = json.loads(resp.read().decode("utf-8"))
             total = sum(item.get("downloads", 0) for item in data.get("data", []))
-            stats["descargas_totales_estimadas"] = max(total, stats["descargas_ultimo_mes"])
+            stats["descargas_totales_estimadas"] = max(int(total or 0), int(stats["descargas_ultimo_mes"] or 0))
     except Exception:
         pass
 
@@ -65,7 +65,7 @@ def get_github_community_stats(repo: str = GITHUB_REPO, timeout: float = 3.0) ->
     Consulta la API pública de GitHub para obtener estrellas, forks y actividad comunitaria.
     """
     url = f"https://api.github.com/repos/{repo}"
-    stats = {
+    stats: Dict[str, Any] = {
         "repositorio": repo,
         "estrellas": 0,
         "forks": 0,
