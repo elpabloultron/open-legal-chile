@@ -352,7 +352,7 @@ def despachar(name: str, args: dict) -> Any:
         return {
             "guia_inicial": True,
             "mensaje": "Ingrese un relato de caso, carpeta de expediente o texto de proveído OJV para iniciar el tablero.",
-            "herramientas_disponibles": ["caso_analizar", "vigilante_analizar_resolucion"],
+            "herramientas_disponibles": ["caso_analizar", "vigilante_analizar_resolucion", "gnn_auditar_brechas_escrito"],
         }
     return None
 

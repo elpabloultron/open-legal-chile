@@ -1,17 +1,17 @@
 # Graph Report - open-legal-chile  (2026-11-27)
 
 ## Corpus Check
-- 730 files · ~12,335,851 words
+- 730 files · ~12,340,877 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 46 file(s) not represented in the graph (top: .jsonl 36, (none) 4, .npz 2)
 
 ## Summary
-- 21940 nodes · 44957 edges · 546 communities (410 shown, 136 thin omitted)
-- Extraction: 35% EXTRACTED · 65% INFERRED · 0% AMBIGUOUS · INFERRED: 29010 edges (avg confidence: 1.0)
+- 21955 nodes · 45036 edges · 567 communities (426 shown, 141 thin omitted)
+- Extraction: 36% EXTRACTED · 64% INFERRED · 0% AMBIGUOUS · INFERRED: 29025 edges (avg confidence: 1.0)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `43929267`
+- Built from commit: `bb381bcb`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -51,7 +51,7 @@
 - guia para la conduccion de las audiencias de familia preparatoria reservada conciliacion y juicio oral 2025
 - Guía conducción audiencia de juicio oral
 - Guia para la conduccion de la audiencia de preparacion de juicio oral 2025
-- test_tc_ingesta.py
+- time
 - Guia aplicada para la determinacion de penas
 - Guia Audiencia Preparatoria
 - Guia audiencia ejecucion 2025
@@ -61,7 +61,7 @@
 - Guia procedimiento de proteccion
 - hashlib
 - test_modulo_ambiental.py
-- doc2md_ingestor.py
+- ingestar_scielo_rchd.py
 - Judicatura Ambiental Especializada (Ley N° 20.600)
 - Guia Procedimiento Simplificado 2025
 - Guia Etica 10jul
@@ -117,7 +117,7 @@
 - Acoso sexual,  acoso moral  y discriminación  en contexto  laboral
 - test_claude_legal_suite.py
 - Extinción de las Obligaciones
-- Teoría General del Contrato
+- test_doctrina.py
 - Atención de usuarios en situaciones complejas y de vulnerabilidad
 - Cumplimientos en materias de familia
 - Derecho Matrimonial
@@ -177,8 +177,8 @@
 - 184. Asimismo, se podrá cautelar la demanda civil, solicitando alguna de
 - 2. Esta relación especial de sujeción es una fuente de restricción de
 - privacidad_inapi.py
-- privacidad_inapi.py
-- json
+- diagnostico.py
+- openlegal.py
 - ChileNeuralEmbedder
 - El rol judicial en los procedimientos ante las Cortes de Apelaciones
 - numpy
@@ -191,7 +191,7 @@
 - BaseLegalAgent
 - Capítulo 1
 - Cumplimiento Forzado de las Obligaciones (Ejecución en Naturaleza)
-- re
+- json
 - ⚖️ Open Legal Chile
 - safe_urlopen
 - publish-mcp-registry
@@ -202,7 +202,7 @@
 - legal_graphify.py
 - La Nulidad de Derecho Público
 - 🔌 4. Catálogo Exhaustivo de Herramientas MCP (95 Herramientas Oficiales)
-- pytest
+- test_esquemas_portables.py
 - Teoría del Acto Jurídico
 - ingestar_revistas_cientificas.py
 - Contrato de Sociedad
@@ -222,7 +222,7 @@
 - Capítulo 1
 - with
 - El Derecho civil y la codificación
-- test_bcn_historico.py
+- Responsabilidad Extracontractual
 - Teoría de la Ley
 - steps
 - Resumen Ejecutivo de Práctica Judicial
@@ -232,23 +232,23 @@
 - 🗺️ Hoja de Ruta Oficial (ROADMAP 2026-2027)
 - El Dolo Civil y la Maquinación Fraudulenta (Arts. 44 y 1458 CC)
 - Sucesorio 3 (sucesión testada primera parte)
-- cosechar_jurisprudencia_2anios.py
+- tc_pdfs_a_md.py
 - __main__.py
 - Contrato de Promesa
-- particiones.py
+- archivos_de
 - test_grafo_cold_start.py
 - test_vector_engine.py
 - parte determinará el orden en que rendirá su prueba, correspondiendo recibir
 - título, el procedimiento por delito de acción privada se regirá por las normas
 - La Prenda sin Dezplazamiento de la Ley 20190
 - 3.8.          El despido atentatorio de derechos
-- ruta_hf_corte_suprema
+- test_legal_graphify_honesto.py
 - Docentes
 - Open Legal Chile — Reglas Maestras del Proyecto
 - modo
 - Presunción de Culpa por el Hecho Ajeno (Art. 2320 CC)
 - pedir_http
-- vigilar_y_reparar
+- título. Tratándose de las faltas indicadas en los artículos 494, Nº 5, y 496, Nº
 - purgar_historial_hf.py
 - Habilidad: Protección de Datos Personales y Propiedad Intelectual (chilean-privacy-ip)
 - .construir_grafo_desde_doctrina
@@ -260,7 +260,7 @@
 - Habilidad: Derecho Inmobiliario y Estudio de Títulos CBR (chilean-real-estate-cbr)
 - Habilidad: Examinador Socrático de Examen de Grado (chilean-socratic-bar-exam)
 - caso_analizar
-- publicar
+- construir
 - aviso-falla
 - .guardar_grafo_json
 - Manual psicosociolegal sobre abuso sexual infantil
@@ -271,11 +271,11 @@
 - Ordinaria de la sociedad conyugal
 - 183   ÁLVAREZ VALENZUELA, Daniel (2004), “Inviolabilidad de las comunicaciones electrónicas”, Revista Chilena
 - Parte de la doctrina y jurisprudencia estima que la indemnización
-- citas_legales.py
+- test_mapa_pjud.py
 - (art. 470 n° 6)
 - Derechos Reales Limitados
 - 1.1                Concepto
-- refrescar_cache_corpus
+- enriquecer_grafo
 - manifest.json
 - 516                Jean Pierre Matus Acuña y Mª Cecilia Ramírez Guzmán
 - test_busqueda_universal.py
@@ -331,18 +331,18 @@
 - openlegal-chile
 - Habilidad: Derecho Administrativo y Control Público (chilean-administrative-legal)
 - test_cgr_conector.py
-- _ApiHF
+- sentencia2md.py
 - SentenciaParserEngine
-- diagnostico.py
+- test_mapa_suite.py
 - marketplace.json
 - Open Legal Chile: Arquitectura de una suite soberana, neuro-simbólica y de código abierto para el razonamiento jurídico en el derecho continental
-- 🤝 Guía de Contribución — Open Legal Chile
+- README.md
 - Habilidad: Mesa de Entrada de Casos (chilean-case-intake)
 - Habilidad: Peritaje Documental y OCR Judicial (chilean-forensic-evidence)
 - Habilidad: Auditoría de Probidad y Patrimonio Público (chilean-probity-investigation)
 - Habilidad: Compilación y Ensamblaje de Expedientes Judiciales (chilean-dossier-assembly)
 - Habilidad: Investigación Estratégica con NotebookLM y Grafos de Vínculos (chilean-notebooklm-grounding)
-- LegalChatEngine
+- detectar_normas
 - Pregunta: DE EJEMPLOS EN QUE HAYA DOS O MAS TRIBUNALES
 - legal_design.md
 - Colección de Revistas de Derecho — Open Legal Chile
@@ -353,30 +353,31 @@
 - 200 CPP y del Art. 13 Ley Nº 20.000; b) la rotura de sellos puestos sobre efectos o
 - LegalCanvasEngine
 - Art. 19 N° 8 CPR
-- Sucesorio 6 (donaciones revocables acrecimiento sustitución y primera parte sucesión forzosa)
-- grafo.py
+- test_legal_graphify.py
+- hashlib
 - SecretariaGeneroScraper
 - test_mapa_grafo_union.py
 - TribunalesAmbientalesClient
 - Prelación de Créditos y Clases de Privilegios (Arts. 2470 al 2491 CC)
-- subir_tc_hf.py
+- doctrina_parser.py
 - 34   La jurisprudencia de Contraloría es rigurosa a la hora de resolver la abstención de su pronunciamiento en
-- Contrato de Arrendamiento
+- Contrato de Transacción
 - Guia Procedimiento Monitorio 2025
 - test_web_actualizada.py
 - open-legal-chile
 - vector_engine.py
-- .guardar_grafo_json
+- .cargar_grafo_json
 - 326               Jean Pierre Matus Acuña y Mª Cecilia Ramírez Guzmán
 - 5.3     Ley 20.830, sobre acuerdo de unión
 - 3.4.1.1 Antecedente histórico de la figura en
 - 4.2.2.4 La víctima en la etapa de juicio oral
 - 4. Ejecutarlo en     El sentido del/a legislador/a al momento de consagrar
 - .anonimizar
-- parte final del inc. 1º del N° 5 del art. 1740. Quedan comprendidos en esta
+- test_neural_y_gnn_v210.py
+- LegalDossierCompiler
 - 3.6.2 Ascenso
 - 442               Jean Pierre Matus Acuña y Mª Cecilia Ramírez Guzmán
-- docx_compiler.py
+- test_citas_en_herramientas.py
 - env
 - agents_runtime.py
 - neural_retriever.py
@@ -386,14 +387,14 @@
 - Guia Procedimiento Abreviado 2025
 - MapaCliente
 - test_recurso_proteccion.py
-- ColdStartInterviewEngine
-- cosechar_tc
-- detectar_normas
+- .get_available_engines
+- _buscar_en_mapa
+- _BCNFalso
 - Any
 - test_hf_catalogo_rapido.py
-- test_mapa_extractores.py
+- test_pjud_corpus.py
 - case_intake.py
-- _pedir_una_vez
+- os
 - steps
 - test_caches_ttl.py
 - get
@@ -402,8 +403,8 @@
 - La Propiedad
 - ._asegurar
 - transparencia_cplt_connector.py
-- chile_legal_bench.py
-- SMAClient
+- CBRTitleStudyEngine
+- ._incorporar_archivo
 - get
 - get
 - parameters
@@ -417,8 +418,8 @@
 - Limitador
 - 🛡️ Las 9 Capas de la Auditoría Institucional
 - parameters
-- test_bcn_leyes_embebidas.py
-- 🏛️ Arquitectura del Sistema Open Legal Chile
+- InfoProbidadClient
+- El grafo jurídico: cómo se construye y cómo se consulta
 - enlazar_corpus.py
 - get
 - get
@@ -427,49 +428,72 @@
 - get
 - get
 - get
-- LegalCritiqueEngine
+- recomendar_ocr
 - Open Legal Chile: A Dual-Process Neuro-Symbolic and Knowledge-Graph Architecture for Codified Continental Civil Law Systems
 - generar_docx_paper.py
-- Habilidad: Derecho Eléctrico y Energía en Chile (chilean-energy-legal)
-- Guía de Inicio Rápido (Quickstart)
+- test_consulta_maestra.py
+- Habilidad: Litigación Penal y Procesal Penal Chilena (chilean-criminal-litigation)
 - despachar
 - De la Responsabilidad Objetiva
 - parameters
 - parameters
 - 2. Las 12 reglas
-- test_bcn_versionado.py
+- Habilidad: Derecho de Familia y Protección Integral en Chile (chilean-family-legal)
 - attributes
 - attributes
 - Catálogo de Revistas Científicas para Publicación — Derecho e Inteligencia Artificial
-- test_registro_publicaciones.py
+- Habilidad: Litigación Tributaria y Cumplimiento Fiscal (chilean-tax-litigation)
 - MCPClientRunner
 - get
-- _cargar_pares_reales
+- test_cita_texto.py
 - build_quick_graph
 - 5.1. Caso 1: Despido Injustificado por Necesidades de la Empresa (Art. 161 CT) y Aplicación de la Ley Karin (Ley N° 21.643)
 - _BCNFalso
-- test_bcn_busqueda_avisa.py
+- test_legal_graphify_determinismo.py
 - Clima laboral y calidad de vida
 - promptfooconfig.yaml
 - test_enlaces_corpus.py
 - test_hf_con_texto.py
 - LegalAgentRuntime
 - OpenLegalMCPHTTPHandler
-- ChileLegalBench v1.0 — Metodología y Benchmark Reproducible
+- test_mcp_server.py
+- Comentarios Ley 21400 y la Ley 21515
+- Los Bienes
 - _LazyServidor
+- Habilidad: Cumplimiento Penal Corporativo, Delitos Económicos y Ciberseguridad (chilean-criminal-compliance)
+- 2. Marco Teórico, Epistemológico y Estado del Arte
+- Habilidad: Derecho Concursal, Reorganización y Liquidación (chilean-insolvency-legal)
+- rag_evaluator.py
 - Comisión interamericana de derechos humanos
-- 4. Anatomía y Funcionamiento Detallado de los Componentes y Módulos
+- mapa-hf.yml
+- Sucesorio 16 (Del pago de las deudas hereditarias y testamentarias)
+- test_busqueda_universal.py
+- test_ocr_pagina_ilegible.py
+- test_progreso_mcp.py
+- steps
+- reemplazar
 - compras_publicas_connector.py
 - grafo_vista.py
 - open-legal-chile
 - Open Legal Chile — Reglas Maestras del Plugin (AGENTS.md)
+- test_ingesta_incremental.py
+- permissions
+- publicar
+- _textos_de_normas
+- open-legal-chile
+- DescargadorFalso
+- TestElPlanDeLaMesaLoUsa
 - Habilidad: Vigilante Procesal OJV y Cómputo de Plazos (chilean-docket-watcher)
 - test_suite_portabilidad.py
 - _SessionStore
 - Biblioteca ambiental — Tribunales Ambientales de Chile
+- _asegurar_indice_fts
 - Despliegue On-Premise en Estudios Jurídicos y Gerencias Legales (Docker + Streamable HTTP)
 - Obras del corpus: qué está completo y qué falta
+- Mensaje Inicial
 - test_workflows_rutas.py
+- 133   La jurisprudencia más reciente ha refrendado la fuerza integradora de la buena fe objetiva. Véase Corte
+- _limpiar_caches
 - Canon Doctrinal Jurídico Chileno — Open Legal Chile
 - TestElDisparadorEnLenguajeNatural
 - open-legal-chile
@@ -490,7 +514,7 @@
 - Perfil de Estudio Jurídico o Empresa — Open Legal Chile
 - Plantilla de Tablero (Dashboard) — Open Legal Chile
 - Una fuente poco conocida del “Código Civil” chileno: La “Memoria y proyecto de ley sobre aguas de riego” (1852) de Antonio García Reyes
-- TestElDisparadorEnLenguajeNatural
+- test_resumen_comunidades.py
 - audit.sh script
 - .claude/CLAUDE.md
 - session-start.sh
@@ -517,21 +541,21 @@
 10. `Tutela de Derechos Fundamentales en el contexto del derecho del trabajo` - 233 edges
 
 ## Surprising Connections (you probably didn't know these)
-- `Pasos` --references--> `calcular_plazo_procesal()`  [INFERRED]
-  .agents/skills/chilean-tax-litigation/SKILL.md → calculadoras_chile.py
+- `Pasos` --references--> `diario_oficial_consultar()`  [INFERRED]
+  .agents/skills/chilean-criminal-compliance/SKILL.md → diario_oficial_connector.py
 - `🛠️ Herramientas MCP Disponibles` --references--> `calcular_plazo_procesal()`  [INFERRED]
   .agents/skills/chilean-docket-watcher/SKILL.md → calculadoras_chile.py
-- `ChileLegalBench v1.0 — Metodología y Benchmark Reproducible` --references--> `evaluar_vigencia_norma()`  [INFERRED]
-  docs/chile_legal_bench.md → bcn_connector.py
-- `ChileLegalBench v1.0 — Metodología y Benchmark Reproducible` --references--> `calcular_plazo_procesal()`  [INFERRED]
-  docs/chile_legal_bench.md → calculadoras_chile.py
-- `ChileLegalBench v1.0 — Metodología y Benchmark Reproducible` --references--> `verificar_citas_escrito()`  [INFERRED]
-  docs/chile_legal_bench.md → critique.py
+- `📌 Paso 0 Obligatorio y Principios Rectores` --references--> `tta_buscar_sentencias()`  [INFERRED]
+  .agents/skills/chilean-tax-litigation/SKILL.md → tta_connector.py
+- `Pasos` --references--> `calcular_plazo_procesal()`  [INFERRED]
+  .agents/skills/chilean-tax-litigation/SKILL.md → calculadoras_chile.py
+- `Pasos` --references--> `tta_buscar_sentencias()`  [INFERRED]
+  .agents/skills/chilean-tax-litigation/SKILL.md → tta_connector.py
 
 ## Import Cycles
 - None detected.
 
-## Communities (546 total, 136 thin omitted)
+## Communities (567 total, 141 thin omitted)
 
 ### Community 0 - "Habilitante para juez de juzgado de familia"
 Cohesion: 0.01
@@ -539,11 +563,11 @@ Nodes (275): Apoderado                                                     eeee,
 
 ### Community 1 - "Derechos de las y los pacientes"
 Cohesion: 0.01
-Nodes (587): Manuales de estudio, A 245), A cometer delitos robo y abigeato (arts. 445 y 448, A la esclavitud: delitos de tráfico y trata de personas, A la vida, Abigeato y receptación del cp (arts. 449 a 456 bis), Abuso de confianza, Administración (+579 more)
+Nodes (593): Manuales de estudio, A 245), A cometer delitos robo y abigeato (arts. 445 y 448, A la esclavitud: delitos de tráfico y trata de personas, A la vida, Abigeato y receptación del cp (arts. 449 a 456 bis), Abuso de confianza, Administración (+585 more)
 
 ### Community 4 - "Superintendencia del Medio Ambiente (SMA)"
 Cohesion: 0.01
-Nodes (353): Academia Judicial de Chile, (a-60), (acnudh, 2009: 14), 10. Diseño de instrumentos de financiamiento descentralizados para, 10. Establecer, en los casos en que no hay representante legal, un sis-, 10. Participación de organizaciones de sociedad civil en procesos de, 10. Realizar pericias conforme a los estándares del Protocolo de Es-, 10. Reconocimiento de buenas prácticas de educación en derechos (+345 more)
+Nodes (359): Academia Judicial de Chile, (a-60), (acnudh, 2009: 14), 10. Diseño de instrumentos de financiamiento descentralizados para, 10. Establecer, en los casos en que no hay representante legal, un sis-, 10. Participación de organizaciones de sociedad civil en procesos de, 10. Realizar pericias conforme a los estándares del Protocolo de Es-, 10. Reconocimiento de buenas prácticas de educación en derechos (+351 more)
 
 ### Community 5 - "CPR 1980, Art. 19 N° 8 (Medio ambiente libre de contaminación)"
 Cohesion: 0.01
@@ -566,12 +590,12 @@ Cohesion: 0.04
 Nodes (56): Mario Mosquera Ruiz y Cristián Maturana Miquel, CS - Rol N° 10.120-2022, Fecha: 09-06-2022, CS - Rol N° 12.345-2021, Fecha: 18-05-2022, CS - Rol N° 14.890-2021, Fecha: 12-04-2022, CS - Rol N° 19.820-2020, Fecha: 11-10-2021, CS - Rol N° 25.140-2021, Fecha: 19-05-2022, CS - Rol N° 29.410-2020, Fecha: 08-09-2021, Rol N° 10.120-2022 (+48 more)
 
 ### Community 10 - "test_mapa_hf.py"
-Cohesion: 0.06
-Nodes (26): consultar_huggingface_dataset(), nombre(), _activar(), _doctrina_local(), _MotorFalso, red_prohibida(), _hub(), _prohibido() (+18 more)
+Cohesion: 0.05
+Nodes (33): _hf_para_consulta(), _construir_respuesta_hf(), consultar_huggingface_dataset(), _agregar(), nombre(), _activar(), _doctrina_local(), _MotorFalso (+25 more)
 
 ### Community 11 - "modulo_ambiental.py"
-Cohesion: 0.10
-Nodes (21): _archivo_por_rol(), _asegurar_indice_fts(), _buscar_colecciones(), _buscar_en_archivo(), _buscar_sentencias_ta(), _buscar_subgrafo(), _calza(), consulta_ambiental() (+13 more)
+Cohesion: 0.12
+Nodes (18): _archivo_por_rol(), _buscar_colecciones(), _buscar_en_archivo(), _buscar_sentencias_ta(), _buscar_subgrafo(), _calza(), consulta_ambiental(), _engine() (+10 more)
 
 ### Community 13 - "Derechos sexuales y reproductivos"
 Cohesion: 0.22
@@ -676,9 +700,9 @@ Nodes (177): 10 Audiencias de control, 10. El juez consultará a los intervinien
 Cohesion: 0.02
 Nodes (119): 10.1.1 Vicios formales de la acusación, 10.1.1 Vicios formales de la acusación .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .42, 10.1.2 La falta de congruencia, 10.1.4 Incidencia de vicio formal acogida, 10.1 Control de la acusación, 10.2 Excepciones de previo y especial, 10.2 Excepciones de previo y especial pronunciamiento  .  .  .  .  .  .  .  .  .  .  .  49, 10.3 Teoría del caso de la defensa (+111 more)
 
-### Community 42 - "test_tc_ingesta.py"
-Cohesion: 0.12
-Nodes (15): corresponde(), test_el_documento_tiene_que_nombrar_su_rol(), test_el_pdf_con_bytes_antes_de_la_cabecera_se_acepta_y_los_429_se_reintentan(), test_el_rol_cuenta_en_el_encabezado_o_en_el_ultimo_rol_del_pie_y_no_en_un_precedente(), test_la_conversion_con_el_plazo_vencido_deja_lo_pendiente_como_reintentable(), test_la_ficha_se_corrige_con_el_documento_y_se_ocultan_los_correos(), test_la_gestion_se_escribe_solo_si_aparece_en_el_documento(), test_las_inadmisibilidades_nombran_su_rol_solo_al_pie() (+7 more)
+### Community 42 - "time"
+Cohesion: 0.05
+Nodes (34): convertir(), descargar(), escribir_ficha(), escribir_salidas(), ficha(), main(), nombre_archivo(), procesar() (+26 more)
 
 ### Community 43 - "Guia aplicada para la determinacion de penas"
 Cohesion: 0.02
@@ -709,16 +733,16 @@ Cohesion: 0.03
 Nodes (60): 12 Este mandato sobre el debido proceso en el ámbito administrativo ha sido sostenido de manera, 14 Para revisar información sobre la audiencia reservada le invitamos a revisar la guía sobre la materia en, 15 Para revisar la audiencia preparatoria en el procedimiento ordinario, le invitamos a revisar la guía en, 16 UNICEF; Guía para la Evaluación y Determinación del Interés Superior de los Niños, Niñas y Adolescentes, 17 Artículo 75 inciso 1° de la Ley N°19.968: “Antes de pronunciar sentencia, el juez procurará que las partes, 18 Disponible en https://guias.academiajudicial.cl/guia_para_la_conduccion_de_las_audiencias_de_, 19 Para acceder a la plataforma de gestión social local se debe haber suscrito el Convenio de acceso el, 1.3 El interés superior del NNA como piedra (+52 more)
 
 ### Community 50 - "hashlib"
-Cohesion: 0.06
-Nodes (29): escribir_puntero(), operaciones(), publicar(), revision_publicada(), siguiente_tag(), versiones_distintas(), versiones_fijadas(), test_inventario_de_una_llamada_con_exclusiones() (+21 more)
+Cohesion: 0.07
+Nodes (28): escribir_puntero(), operaciones(), publicar(), revision_publicada(), siguiente_tag(), versiones_distintas(), versiones_fijadas(), ApiFalsa (+20 more)
 
 ### Community 51 - "test_modulo_ambiental.py"
 Cohesion: 0.05
 Nodes (37): _modulo(), _pdf_con_texto(), _registro(), test_convierte_pdf_con_capa_de_texto(), test_pdf_escaneado_pasa_por_ocr(), test_pdf_que_no_responde_queda_como_ficha(), _modulo(), test_ficha_cita_huggingface() (+29 more)
 
-### Community 52 - "doc2md_ingestor.py"
+### Community 52 - "ingestar_scielo_rchd.py"
 Cohesion: 0.05
-Nodes (26): apply_ortotipografia_rae_chile(), clean_unwanted_hyphens_and_breaks(), convert_text_to_canonical_markdown(), extract_text_from_source(), ingestar_documento_doctrinal(), segment_institutions(), standardize_legal_citations(), invalidar_cache_catalogo() (+18 more)
+Nodes (28): apply_ortotipografia_rae_chile(), clean_unwanted_hyphens_and_breaks(), convert_text_to_canonical_markdown(), extract_text_from_source(), ingestar_documento_doctrinal(), segment_institutions(), standardize_legal_citations(), cosechar_catalogo_scielo() (+20 more)
 
 ### Community 53 - "Judicatura Ambiental Especializada (Ley N° 20.600)"
 Cohesion: 0.04
@@ -741,8 +765,8 @@ Cohesion: 0.04
 Nodes (51): 10 Para más información, véase Corte de Apelaciones de Santiago, rol 1.399-2022, 13 Así, por ejemplo, en el fallo de la Corte Suprema, rol 5.396-2014 del 18 de junio, 145. En ese sentido, el tribunal recuerda que, dado que la salud es un, 146. Al respecto, la Corte recuerda que los servicios sanitarios referidos, 14 Para más información, véase Corte Suprema, rol 29.094-2019 del 1 de junio de, 168   Referencias, 17 Es menester distinguir, para efectos de la precisión en el ámbito financiero del, 18 La Corte de Apelaciones de Concepción, en autos civiles rol 1.517-2019, sobre (+43 more)
 
 ### Community 58 - "el"
-Cohesion: 0.08
-Nodes (37): esbuild, @modelcontextprotocol/ext-apps, APPS, __dirname, OUT_DIR, SRC_DIR, devDependencies, esbuild@^0.25.0 (+29 more)
+Cohesion: 0.07
+Nodes (49): esbuild, @modelcontextprotocol/ext-apps, APPS, __dirname, OUT_DIR, SRC_DIR, devDependencies, esbuild@^0.25.0 (+41 more)
 
 ### Community 59 - "Guia Audiencia Juicio Oral Laboral"
 Cohesion: 0.04
@@ -753,8 +777,8 @@ Cohesion: 0.04
 Nodes (47): 11   La excepción son las multas proporcionales establecidas respecto al beneficio obtenido en los delitos, 13   Esta es la interpretación dominante de la regla en cuestión. No obstante, tenga en cuenta que una parte, 14   Tratándose de la circunstancia agravante establecida en el inciso primero de dicho artículo, consisten-, 17 B inciso 3°, en virtud del cual se determina el marco penal con exclusión, 19   Cabe destacar en relación a esto la situación de las armas de fogueo, luego de la ley N° 21.412, del 25, 1. Determinación de la pena, 1. Determinación de la pena en delitos de apropiación, 1. Determinación de la pena en delitos de apropiación (+39 more)
 
 ### Community 61 - "jurisprudencia_ambiental/README.md"
-Cohesion: 0.12
-Nodes (15): Guía de buenas prácticas para la consejería técnica en tribunales de familia (jun 2026), Véase también, Guía de Ética 24 de septiembre de 2026, Véase también, Guía sobre inteligencia artificial para juezas y jueces, Véase también, Mensaje Inicial, Mensaje Inicial (+7 more)
+Cohesion: 0.14
+Nodes (12): Guía de buenas prácticas para la consejería técnica en tribunales de familia (jun 2026), Véase también, Guía de Ética 24 de septiembre de 2026, Véase también, Guía sobre inteligencia artificial para juezas y jueces, Véase también, Compendio Oficial de Jurisprudencia Ambiental de Chile, Véase también (+4 more)
 
 ### Community 62 - "La Acción Reivindicatoria (Art. 889 CC)"
 Cohesion: 0.05
@@ -770,15 +794,15 @@ Nodes (38): CS - Rol N° 19.340-2018, Fecha: 08-07-2019, CS - Rol N° 19.340-201
 
 ### Community 68 - "mcp_server.py"
 Cohesion: 0.01
-Nodes (257): Juan Andrés Orrego Acuña, Rol N° 13.039-2006, Rol N° 1.423-2006, Rol N° 3.541-2003, Al código civil y otros cuerpos legales por, Asignaciones por causa de muerte1, ________. b) automoviles.- (datos que aparecen en el padrón del auto), C nstitución del d mini s bre ella1 (+249 more)
+Nodes (284): Juan Andrés Orrego Acuña, Rol N° 13.039-2006, Rol N° 16.342-2013, Rol N° 1.423-2006, Rol N° 3.541-2003, Rol N°433-2013, Rol N° 6.424-2010, Años, según se trate de inmuebles urbanos o rústicos, que forman parte (+276 more)
 
 ### Community 69 - "Tutela de Derechos Fundamentales en el contexto del derecho del trabajo"
 Cohesion: 0.01
 Nodes (229): 100. GARCÍA SUÁREZ, Ignacio (2013), “La prueba, 101. GHEZZI, Giorgio y ROMAGNOLI, Umberto (1987), Il, 103. GRANDE, Cristina y GORDILLO, Carmen, (2013),            115. HUNTER-HENIN, Myriam (2007), “France Ho-, 107   CONTRERAS, Pablo (2009), Poder privado y derechos. Eficacia horizontal y ponderación de los derechos, 109. HALL, Kermit L. (1999), (editor), The Oxford Guide, 10. APARICIO, Joaquín (1992), “Empresas ideológicas, 10. Ley N° 20.005, que tipifica y sanciona el Acoso              ro de 2009 (despido atentatorio de dere-, 10. Madrid con Promolinks S.A. (2009): Juzgado de          22. Omerovich con ISS Servicios Generales Limitada (+221 more)
 
 ### Community 70 - "LegalGraphifyEngine"
-Cohesion: 0.02
-Nodes (51): El gemelo `legal-graphify`: archivado, y nada de valor vive sólo allí, 4.4.1. Topología del Grafo Dogmático y Deóntico, 4.4.2. El Algoritmo de Subgrafo Sintético y la Reducción del 99.9% de Tokens, 4.4.3. Identificación de Pilares Estructurales (*God Nodes*) y Análisis de Impacto Normativo (*Blast Radius*), 4.4. El Grafo de Conocimiento Ontológico (`LegalGraphify`), cita_fallo_cs(), _con_cerrojo(), _copiar_digrafo() (+43 more)
+Cohesion: 0.04
+Nodes (9): El gemelo `legal-graphify`: archivado, y nada de valor vive sólo allí, 4.4.1. Topología del Grafo Dogmático y Deóntico, 4.4.2. El Algoritmo de Subgrafo Sintético y la Reducción del 99.9% de Tokens, 4.4.3. Identificación de Pilares Estructurales (*God Nodes*) y Análisis de Impacto Normativo (*Blast Radius*), 4.4. El Grafo de Conocimiento Ontológico (`LegalGraphify`), _ids_de_consulta(), LegalGraphifyEngine, main() (+1 more)
 
 ### Community 71 - "Ley Antidiscriminación"
 Cohesion: 0.01
@@ -838,7 +862,7 @@ Nodes (152): 10. BETTI, Emilio et al (2001): Teoría general del ne-, 110   PEÑ
 
 ### Community 87 - "mcp_server.py"
 Cohesion: 0.02
-Nodes (95): _textos_de_normas(), _directorio_apps(), enriquecer_herramientas_ui(), leer_recurso_ui(), listar_recursos_ui(), ajustar_salida(), atender_linea(), _bcn_para_citas() (+87 more)
+Nodes (95): servidor_actual(), obtener_motor_gnn(), _directorio_apps(), enriquecer_herramientas_ui(), leer_recurso_ui(), listar_recursos_ui(), ajustar_salida(), atender_linea() (+87 more)
 
 ### Community 88 - "Normativa en materia de filiación"
 Cohesion: 0.01
@@ -873,8 +897,8 @@ Cohesion: 0.02
 Nodes (133): Derecho a la identidad de género y la rectifi-, 100. De acuerdo con ello, el Estado, en su calidad de garante de, 101. De conformidad con lo anterior, se puede concluir lo si-, 108. El objetivo general de proteger el principio del interés superior del niño, 110. En conclusión, la Corte Interamericana observa que al ser, en abstracto, el, 111. Una determinación a partir de presunciones infundadas y estereotipadas, 115. De conformidad con lo anterior, se puede concluir que, 116. De acuerdo a lo anterior, la respuesta a la primera (+125 more)
 
 ### Community 96 - "online_library_sync.py"
-Cohesion: 0.07
-Nodes (29): _blobs_mapa(), _buscar_catalogo_instituciones(), _buscar_en_mapa(), _candidatos_tradicionales(), _iter_archivos(), _por_ruta(), _cita_corte_suprema(), _clasificar_tipo_hf() (+21 more)
+Cohesion: 0.05
+Nodes (42): _search_doctrina_catalogo(), _precalentar_hf(), _anotar_descarga(), _archivo_cambio_en_hub(), _archivos_en_cache(), _bajar_hf(), _blob_local(), _blob_remoto() (+34 more)
 
 ### Community 97 - "Acceso a la Información Pública y Transparencia"
 Cohesion: 0.02
@@ -894,8 +918,8 @@ Cohesion: 0.02
 Nodes (119): Capítulo 1                                                    4.   CHAHUÁN SARRÁS, Sabas: Manual del Nuevo, 10. Con la misma finalidad de propender al equilibrio en la carga de trabajo entre, 11. Los exhortos que ingresen serán tramitados en forma rotativa por cada uno, 12. La providencia del auto de apertura de juicio oral será dictada por el Juez, 13. Los órdenes de prelación establecidos en el acápite 11 y en el párrafo primero, 14. Si durante el periodo de vigencia del presente acuerdo, con ocasión de nuevos, 15. Se propenderá a que las audiencias más breves, tales como: revisión de, 16. Los magistrados del Tribunal deberán abstenerse de introducir modificaciones (+111 more)
 
 ### Community 102 - "doctrina_connector.py"
-Cohesion: 0.03
-Nodes (58): _aplicar_pragmas_lectura(), _conexion_lectura(), _extraer_metadatos_cabecera(), get_institucion(), _get_institucion_catalogo(), _has_doctrina_db(), _huella_db(), index_all_doctrina() (+50 more)
+Cohesion: 0.09
+Nodes (23): caso_estudio_completo(), _aplicar_pragmas_lectura(), _conexion_lectura(), _extraer_metadatos_cabecera(), get_institucion(), _get_institucion_catalogo(), _has_doctrina_db(), _huella_db() (+15 more)
 
 ### Community 103 - "Ley Nº 20.720 Sobre Reorganización y Liquidación de Activos de Empresas y Personas"
 Cohesion: 0.02
@@ -914,8 +938,8 @@ Cohesion: 0.02
 Nodes (118): 32                Jean Pierre Matus Acuña y Mª Cecilia Ramírez Guzmán, sumario. Los mismos derechos corresponderán a los herederos del conde-, Art. 110 CPP, Art. 114 CPP, Art. 122 CPP, Art. 124 CPP, Art. 12 CPP, Art. 133 CPP (+110 more)
 
 ### Community 107 - "hashlib"
-Cohesion: 0.08
-Nodes (25): construir(), entidades(), _filas_cs(), _marcar(), _mas_frecuente(), resolver_colisiones(), version_reglas(), Archivo (+17 more)
+Cohesion: 0.12
+Nodes (15): Archivo, blob_git(), delta(), Descargador, inventario(), _sesion(), _Respuesta, test_delta_por_blob() (+7 more)
 
 ### Community 109 - "Tramitación Electrónica de Causas"
 Cohesion: 0.02
@@ -933,13 +957,13 @@ Nodes (98): Doi 10.4067/s0718-97532018000100257, 10. El Comité considera que la
 Cohesion: 0.02
 Nodes (105): parte, las medidas necesarias para permitir dicho ejercicio. Si esas medidas, Título IV del Libro II, “de las falsedades vertidas en el proceso y del perjurio”. Ello, Art. 100 CPP, Art. 101 CPP, Art. 102 CPP, Art. 103 CPP, Art. 104 CPP, Art. 105 CPP (+97 more)
 
-### Community 114 - "Teoría General del Contrato"
-Cohesion: 0.04
-Nodes (52): Capitulo i: aspectos generales, Capítulo ii: las categorías contractuales, Capitulo ii: las categorias contractuales.150, Capítulo iii: principios fundamentales de la contratación, Capitulo iv: interpretacion de los contratos.384, 1469. El artículo 1457 dispone: “Por el contrato en favor de tercero, el promitente se obliga, 1. Como un can n criteri para la interpretación de l s c ntrat s: la interpretación ha, 1. Desde el momento en que un contrato no contiene nada contrario a las leyes, ni al orden (+44 more)
+### Community 114 - "test_doctrina.py"
+Cohesion: 0.06
+Nodes (15): temp_doctrina_db(), test_get_institucion_exact_and_fuzzy(), test_get_institucion_includes_operativa_procesal(), test_list_obras(), test_mcp_doctrina_error_handling(), test_mcp_doctrina_get_institucion_call(), test_mcp_doctrina_ingestar_documento(), test_mcp_doctrina_list_obras_call() (+7 more)
 
 ### Community 115 - "Atención de usuarios en situaciones complejas y de vulnerabilidad"
 Cohesion: 0.02
-Nodes (92): Atención video llamada, Confianza con discresión, 10. Arraigo: Es el proceso a través del cual se establece una relación, 10. En casos de personas solicitantes de asilo y refugiadas con causas, 10. Excepcionalidad en la detención: Las prácticas migratorias deben, 11. No revictimización: Desde los estudios del Derecho Penal y las, 11. Protección internacional: Es la ayuda que se ofrece a una persona, 12. Interseccionalidad: Es una herramienta metodológica que permite (+84 more)
+Nodes (86): Atención video llamada, Confianza con discresión, 10. Arraigo: Es el proceso a través del cual se establece una relación, 10. En casos de personas solicitantes de asilo y refugiadas con causas, 10. Excepcionalidad en la detención: Las prácticas migratorias deben, 11. No revictimización: Desde los estudios del Derecho Penal y las, 11. Protección internacional: Es la ayuda que se ofrece a una persona, 12. Interseccionalidad: Es una herramienta metodológica que permite (+78 more)
 
 ### Community 116 - "Cumplimientos en materias de familia"
 Cohesion: 0.02
@@ -966,8 +990,8 @@ Cohesion: 0.02
 Nodes (81): 11 El reenvío al Libro II del Código de Procedimiento Civil —por norma expresa, 11 Sobre los fundamentos y distinciones entre los modelos reglados y los modelos, 12 Sentencia absolutoria, Cuarto Tribunal Oral en lo Penal de Santiago, causa RIT, 13 O la declaración de parte en la Ley 19.968 que crea los Tribunales de Familia y, 14 Se señaló en el capítulo 2 que lo costoso de la prueba pericial puede recogerse a, 15 Por cierto, en los casos de jueces y juezas que, además de ser abogados, tengan, 16 Sobre la falibilidad de la prueba de ADN, los casos de error han sido de falsos, 17 Por ejemplo, un cambio de juez entre la etapa de admisibilidad y la rendición de (+73 more)
 
 ### Community 123 - "bcn_connector.py"
-Cohesion: 0.07
-Nodes (19): BCNClient, _buscar_articulo(), _clave_articulo(), _construir_articulos(), _construir_indice_exacto(), evaluar_vigencia_norma(), _guardar_mem_cache_bcn(), _indice_mem_bcn() (+11 more)
+Cohesion: 0.04
+Nodes (43): BCNClient, recorrer(), _buscar_articulo(), _clave_articulo(), _construir_articulos(), _construir_indice_exacto(), evaluar_vigencia_norma(), _guardar_mem_cache_bcn() (+35 more)
 
 ### Community 124 - "Responsabilidad penal adolescente"
 Cohesion: 0.03
@@ -986,12 +1010,13 @@ Cohesion: 0.06
 Nodes (42): Daniel Peñailillo Arévalo, CS - Rol N° 10.456-2020, Fecha: 29-06-2021, CS - Rol N° 12.890-2019, Fecha: 14-05-2020, CS - Rol N° 31.845-2019, Fecha: 17-06-2020, CS - Rol N° 38.920-2021, Fecha: 18-08-2022, Rol N° 10.456-2020, Rol N° 12.890-2019, Rol N° 31.845-2019 (+34 more)
 
 ### Community 128 - "test_jurimetria_y_grafo_ds.py"
-Cohesion: 0.07
-Nodes (30): analizar_red_citaciones(), _cargar_baremo_local(), _escribir_parquet_si_disponible(), estadisticas_longitudinales(), exportar_paquete_investigacion(), generar_muestra_validacion_humana(), _clave_estrato(), _iterar_entradas_corpus() (+22 more)
+Cohesion: 0.06
+Nodes (44): analizar_red_citaciones(), _cargar_baremo_local(), es_articulo_plausible(), _escribir_parquet_si_disponible(), estadisticas_longitudinales(), exportar_paquete_investigacion(), generar_muestra_validacion_humana(), _clave_estrato() (+36 more)
 
 ### Community 129 - "Inscripciones paralelas en el Registro Conservatorio de Bienes Raices"
-Cohesion: 0.04
-Nodes (59): Rol N° 12479-2018, Rol N° 12.479-2018, Rol N° 1.337-2007, Rol N° 1.675-2005, Rol N° 20.151-2023, Rol N° 218.048-2023, Rol N° 23372-2014, Rol N° 2348-1983 (+51 more)
+Cohesion: 0.03
+Nodes (76): Rol N° 12479-2018, Rol N° 12.479-2018, Rol N° 19.261-2018, Rol N° 1.159-2014, Rol N° 1.337-2007, Rol N° 1.347-2001, Rol N° 1.376-2017, Rol
+N° 1.653-2004 (+68 more)
 
 ### Community 130 - "El Objeto del Acto Jurídico y Objeto Ilícito (Art. 1460 a 1466 CC)"
 Cohesion: 0.05
@@ -1007,13 +1032,12 @@ Nodes (69): (apsv), Auge, Ds.255-ds.27, (empam), Fonapi, 10. Derecho a la no    
 
 ### Community 133 - "formatear_cita"
 Cohesion: 0.03
-Nodes (67): 3. Capabilities Summary (114 MCP Tools · 3 MCP Apps `ui://` · 26 Skills · 24 Agents), 📎 Citas y formato de entrega, 📚 Formato de Citación Obligatorio, Habilidad: Litigación Penal y Procesal Penal Chilena (chilean-criminal-litigation), 🛠️ Herramientas MCP Disponibles, 📌 Paso 0 Obligatorio y Principios Rectores, Pasos, Pasos (+59 more)
+Nodes (65): 3. Capabilities Summary (114 MCP Tools · 3 MCP Apps `ui://` · 26 Skills · 24 Agents), 🛠️ Herramientas MCP Disponibles, 🛠️ Herramientas MCP Disponibles, 🛠️ Herramientas MCP Disponibles, Pasos, 🛡️ Workflow 2: Protección Financiera Concursal, Acuerdos y Prelación de Créditos, 🛠️ Herramientas MCP Disponibles, calcular_cuantias_legales() (+57 more)
 
 ### Community 134 - "Responsabilidad Extracontractual"
-Cohesion: 0.02
-Nodes (97): Rol N°
-108.036-2016, Rol N°
-11085-2015, Rol N° 12221-2017, Rol N° 136-2023, Rol N° 1544-2015, Rol N° 154.542-2023, Rol N° 170.621-2022, Rol N° 1746-2020 (+89 more)
+Cohesion: 0.03
+Nodes (66): Rol N°
+11085-2015, Rol N° 12221-2017, Rol N° 136-2023, Rol N° 1544-2015, Rol N° 154.542-2023, Rol N° 1746-2020, Rol N° 175.332-2023, Rol N° 18306-2016 (+58 more)
 
 ### Community 135 - "Derechos económicos, sociales y culturales"
 Cohesion: 0.03
@@ -1040,8 +1064,8 @@ Cohesion: 0.03
 Nodes (62): capítulo o norma que pugne con la nueva regulación contemplada en, Capítulo X, «Del trabajo mediante plataformas digitales de servicios», en el Título, 10 Según Iturriaga, esta tesis se basa en «una interpretación armónica y coherente, 10 Tribunal Superior de Justicia de Asturias, en la causa rol del recurso 252/2022, 10 Véase «Teletrabajo: La ley que la crisis del covid-19 ayudó a aprobar». Palabra, 11 En este contexto, «el estudio español sobre “Teletrabajo/Trabajo Presencial”, 12 A propósito de los trabajadores de plataformas digitales que presten servicios, 12 Por ejemplo, en Francia la normativa vigente establece que «esta modalidad en (+54 more)
 
 ### Community 141 - "resolucion_administrativa2md.py"
-Cohesion: 0.06
-Nodes (22): convertir_dictamen_a_md(), convertir_lote_dictamenes(), _escapar_yaml_str(), generar_markdown_resolucion(), _limpiar_texto(), parsear_frontmatter_dictamen_yaml(), segmentar_secciones_administrativas(), ResolucionesParserEngine (+14 more)
+Cohesion: 0.11
+Nodes (12): convertir_dictamen_a_md(), convertir_lote_dictamenes(), _escapar_yaml_str(), generar_markdown_resolucion(), parsear_frontmatter_dictamen_yaml(), segmentar_secciones_administrativas(), ResolucionesParserEngine, test_convertir_lote_md() (+4 more)
 
 ### Community 142 - "Derecho de Alimentos"
 Cohesion: 0.03
@@ -1049,8 +1073,8 @@ Nodes (60): Rol N°1083-2024, Rol
 N°108-2025, Rol N° 112-2019, Rol N° 133-2025, Rol N° 1.340-2009, Rol N° 22.071-2018, Rol N° 27.496-2019, Rol N° 28.905-2014 (+52 more)
 
 ### Community 143 - "ForensicOCREngine"
-Cohesion: 0.05
-Nodes (21): ForensicOCREngine, test_forensic_ocr_docling_hook_degrada_limpio(), test_ocr_engine_available_engines_and_instructions(), test_ocr_engine_force_ocr(), test_ocr_engine_native_extraction(), test_ocr_engine_rapidocr_selection(), _esquema_ocr(), _pdf_escaneado() (+13 more)
+Cohesion: 0.08
+Nodes (17): _chequeo_ocr(), ForensicOCREngine, test_forensic_ocr_docling_hook_degrada_limpio(), test_ocr_engine_force_ocr(), test_ocr_engine_native_extraction(), test_ocr_engine_rapidocr_selection(), _esquema_ocr(), _pdf_escaneado() (+9 more)
 
 ### Community 144 - "Iter Criminis: Grados de Desarrollo del Delito (Art. 7 CP)"
 Cohesion: 0.04
@@ -1062,7 +1086,7 @@ Nodes (57): Rol N° 11.792-2015, Rol N° 125.641-2020, Rol N° 144.462-2020, Rol
 
 ### Community 146 - "CaseWorkspace"
 Cohesion: 0.07
-Nodes (17): CaseGraphEngine, extraer_entidades_de_markdown(), CaseWorkspace, crear_o_cargar_caso(), generar_id_caso(), slugify(), test_agregar_documento_a_markdown_y_grafo(), test_creacion_estructura_workspace() (+9 more)
+Nodes (16): CaseGraphEngine, CaseWorkspace, crear_o_cargar_caso(), generar_id_caso(), slugify(), test_agregar_documento_a_markdown_y_grafo(), test_creacion_estructura_workspace(), test_crear_o_cargar_caso_integrado() (+8 more)
 
 ### Community 147 - "PJUDScraper"
 Cohesion: 0.11
@@ -1095,8 +1119,8 @@ Nodes (53): Rol N° 13.982-2023, Rol N° 14.665-2019, Rol
 N° 19.470-2016, Rol N° 369-2019, Rol N° 3.207-2018, Rol N° 3.209-2016, Rol N° 3.704-2018, Rol N° 3.808-2010 (+45 more)
 
 ### Community 154 - "extractores.py"
-Cohesion: 0.04
-Nodes (69): normalizar_texto_juridico(), normas_canonicas(), normas_y_roles(), resolver_consulta(), rol_canonico(), roles_canonicos(), IDs canónicos, es_articulo_plausible() (+61 more)
+Cohesion: 0.03
+Nodes (103): extraer_entidades_de_markdown(), _sanitizar_id(), _alternacion_obras(), _art_id(), _contiguo(), _cuerpos_en(), etiqueta_norma(), _hasta_26() (+95 more)
 
 ### Community 155 - "test_integrar_harness.py"
 Cohesion: 0.05
@@ -1104,7 +1128,7 @@ Nodes (58): _carpeta_soporte(), clientes(), comando_servidor(), configuracion(),
 
 ### Community 156 - "Control judicial del proceso: Case Management"
 Cohesion: 0.04
-Nodes (50): Academia judicial de chile, Citada, Control judicial, En chile, 135. MARCUS, Richard (2014): The right of access to justice. The Experience, 151. PALOMO, Diego y MATAMALA, Pedro (2012): Prueba, Inmediación, 167. RESNIK, Judith, (1991): From “cases” to “litigation”, en Law and, 192. SORABJI, John, (2013): Prospects for proportionality: Jackson (+42 more)
+Nodes (51): Academia judicial de chile, Citada, Control judicial, En chile, 135. MARCUS, Richard (2014): The right of access to justice. The Experience, 151. PALOMO, Diego y MATAMALA, Pedro (2012): Prueba, Inmediación, 167. RESNIK, Judith, (1991): From “cases” to “litigation”, en Law and, 192. SORABJI, John, (2013): Prospects for proportionality: Jackson (+43 more)
 
 ### Community 157 - "Derecho colectivo del trabajo"
 Cohesion: 0.04
@@ -1119,8 +1143,8 @@ Cohesion: 0.05
 Nodes (49): 174               Jean Pierre Matus Acuña y Mª Cecilia Ramírez Guzmán, 204                Jean Pierre Matus Acuña y Mª Cecilia Ramírez Guzmán, 210               Jean Pierre Matus Acuña y Mª Cecilia Ramírez Guzmán, 268 sexies), 351 CPP, a menos de ser más favorables para el condenado las reglas del concurso, 58                Jean Pierre Matus Acuña y Mª Cecilia Ramírez Guzmán, 84                Jean Pierre Matus Acuña y Mª Cecilia Ramírez Guzmán, título 3° del libro II, cuando fuere previsible que la persona de cuya declara- (+41 more)
 
 ### Community 161 - "pjud_connector.py"
-Cohesion: 0.04
-Nodes (57): _fichas_mapa(), _prosa(), buscar_sentencias_locales(), _cargar_corpus_local(), consultar_baremo_dano_moral(), _elegir_documento(), _extracto_de_sentencia(), _ficha_cs_del_mapa() (+49 more)
+Cohesion: 0.07
+Nodes (21): _cargar_corpus_local(), consultar_baremo_dano_moral(), _extracto_de_sentencia(), _ficha_cs_del_mapa(), _id_canonico_registro(), PJUDClient, _respaldo_ficha(), _resumen_registro() (+13 more)
 
 ### Community 162 - "La Prenda sin Dezplazamiento de la Ley 20190"
 Cohesion: 0.05
@@ -1138,11 +1162,11 @@ Nodes (41): Rol N°
 
 ### Community 165 - "Efectos de las Obligaciones"
 Cohesion: 0.05
-Nodes (41): Rol N° 165-2014, Rol N° 17.108-2013, Rol N° 18.184-2017, Rol N° 2073-2013, Rol N° 3.518-2010, Rol N° 69.611-2022, Rol N° 6.937-2009, Rol N° 920-2017 (+33 more)
+Nodes (38): Rol N° 17.108-2013, Rol N° 18.184-2017, Rol N° 3.518-2010, Rol N° 69.611-2022, Rol N° 6.937-2009, Rol N° 920-2017, Capítulo III del Título III del Libro III, o sea, a propósito de los contratos o de las, 14. Hay abundante jurisprudencia. Así, por ejemplo, se ha fallado que ‘si una de las (+30 more)
 
 ### Community 166 - "entrenar_embeddings_chile.py"
-Cohesion: 0.23
-Nodes (12): extraer_terminos_juridicos(), _gelu(), _construir_vocabulario_y_tfidf(), _entrenar_biencoder_infonce(), forward(), _entrenar_reranker(), _evaluar_retrieval(), _forward_encoder() (+4 more)
+Cohesion: 0.19
+Nodes (13): extraer_terminos_juridicos(), _gelu(), _cargar_pares_reales(), _construir_vocabulario_y_tfidf(), _entrenar_biencoder_infonce(), forward(), _entrenar_reranker(), _evaluar_retrieval() (+5 more)
 
 ### Community 167 - "La Mora del Deudor y la Excepción de Contrato No Cumplido"
 Cohesion: 0.06
@@ -1158,14 +1182,13 @@ Cohesion: 0.05
 Nodes (38): 11. Párrafos             Los párrafos tienen al    Se sugiere evitar los párrafos de una sola, 12. Párrafos de          Utiliza viñetas para         Se sugiere en estos casos, ordenar la, 15. Locuciones        No hay presencia de        Se recomienda sustituirlos por palabras, 16. Abreviaturas      Las abreviaturas del, 16 Proyecto de Ley, en segundo trámite, que modifica la Ley 20.285 sobre Acceso, 18. Forma activa de   Privilegia las oraciones en   Las oraciones en voz activa se perciben, 18 La Pontificia Universidad Católica de Valparaíso, Corte Suprema, Cámara de, 19. Subjuntivo        se evita el uso del modo      El futuro simple y el futuro compuesto del (+30 more)
 
 ### Community 170 - "sin_tildes"
-Cohesion: 0.02
-Nodes (78): CMFClient, _coincide(), _parsear_sanciones_cmf(), aviso_conector(), cache_fresco(), leer_json_si_se_puede(), safe_urlopen(), texto_plano() (+70 more)
+Cohesion: 0.03
+Nodes (60): CMFClient, _coincide(), _parsear_sanciones_cmf(), aviso_conector(), texto_plano(), _parsear_indice_dt(), _anios_recientes(), _coincide() (+52 more)
 
 ### Community 171 - "La Posesión"
-Cohesion: 0.04
-Nodes (53): Rol N°
-11.995-2014, Rol N° 13.839-2014, Rol N° 19.261-2018, Rol N° 1.159-2014, Rol N° 1.337-2002, Rol N° 1.347-2001, Rol N° 1.376-2017, Rol
-N° 1.653-2004 (+45 more)
+Cohesion: 0.06
+Nodes (36): Rol N°
+11.995-2014, Rol N° 13.839-2014, Rol N° 1.337-2002, Rol N° 2.072-1999, Rol N° 2.917-2017, Rol N° 8.536-2010, C.p.r.), I.-       diversas formas de protección (+28 more)
 
 ### Community 172 - "Uso de la fuerza por funcionarios estatales: Límites y excesos"
 Cohesion: 0.06
@@ -1177,19 +1200,19 @@ Nodes (37): 184. Asimismo, se podrá cautelar la demanda civil, solicitando algu
 
 ### Community 174 - "2. Esta relación especial de sujeción es una fuente de restricción de"
 Cohesion: 0.05
-Nodes (40): 2. Esta relación especial de sujeción es una fuente de restricción de, Art. 11 CPP, Art. 120 CPP, Art. 132 bis CPP, Art. 146 CPP, Art. 148 CPP, Art. 167 CPP, Art. 179 CPP (+32 more)
+Nodes (39): 2. Esta relación especial de sujeción es una fuente de restricción de, Art. 11 CPP, Art. 120 CPP, Art. 132 bis CPP, Art. 146 CPP, Art. 148 CPP, Art. 167 CPP, Art. 179 CPP (+31 more)
 
 ### Community 175 - "privacidad_inapi.py"
-Cohesion: 0.04
-Nodes (56): 📎 Citas y formato de entrega, 📚 Formato de Citación Obligatorio, Habilidad: Litigación Tributaria y Cumplimiento Fiscal (chilean-tax-litigation), 🛠️ Herramientas MCP Disponibles, 📌 Paso 0 Obligatorio y Principios Rectores, Pasos, Pasos, Pasos (+48 more)
+Cohesion: 0.05
+Nodes (46): 🛠️ Herramientas MCP Disponibles, 📌 Paso 0 Obligatorio y Principios Rectores, _percentil(), registrar_tiempo(), tiempos_resumen(), P. Resoluciones Administrativas y Tribunales Especiales, _cargar_categoria(), _construir_cita_sernac() (+38 more)
 
-### Community 176 - "privacidad_inapi.py"
-Cohesion: 0.06
-Nodes (24): ClinicaJuridicaEngine, ExamenGradoEngine, _coincide_marca_y_clase(), _construir_cita_inapi(), _consultar_inapi_red(), _extraer_registros_ckan(), _guardar_inapi_cache(), INAPIEngine (+16 more)
+### Community 176 - "diagnostico.py"
+Cohesion: 0.12
+Nodes (19): _chequeo_citas(), _chequeo_corpus(), _chequeo_entorno(), _chequeo_grafo(), _chequeo_harness(), _chequeo_herramientas_mcp(), _chequeo_hugging_face(), _chequeo_indices() (+11 more)
 
-### Community 177 - "json"
-Cohesion: 0.02
-Nodes (68): load_env_file(), servidor_actual(), main(), ejecutar_benchmark_neuronal(), main(), call_api(), obtener_motor_gnn(), reiniciar_motor_gnn() (+60 more)
+### Community 177 - "openlegal.py"
+Cohesion: 0.03
+Nodes (54): AcademiaJudicialClient, ClinicaJuridicaEngine, ColdStartInterviewEngine, _palabras_clave(), ExamenGradoEngine, LegalDocumentExporter, obtener_cliente(), _listar_skills() (+46 more)
 
 ### Community 178 - "ChileNeuralEmbedder"
 Cohesion: 0.14
@@ -1200,12 +1223,12 @@ Cohesion: 0.06
 Nodes (33): Capítulo 1                                                                 5, Capítulo 2                                                                          27, Capítulo 3                                                           72, Capítulo 4                                                           80, Capítulo 5                                                                           99, Capítulo 6                                                                          115, /DFDVDFL®QHQODIRUPDGHRůFLR, /DQXOLGDGGHRůFLR (+25 more)
 
 ### Community 180 - "numpy"
-Cohesion: 0.16
+Cohesion: 0.17
 Nodes (13): _cargar_subgrafo_limpio(), _construir_csr_completo(), _construir_features_nodos(), _entrenar_gnn(), _evaluar_held_out(), _forward_encoder(), _gelu(), _gelu_grad() (+5 more)
 
 ### Community 182 - "18.216. Transcurrido el plazo previsto en el inciso anterior sin que el imputado"
-Cohesion: 0.05
-Nodes (59): 18.216. Transcurrido el plazo previsto en el inciso anterior sin que el imputado, 230               Jean Pierre Matus Acuña y Mª Cecilia Ramírez Guzmán, 280               Jean Pierre Matus Acuña y Mª Cecilia Ramírez Guzmán, 284               Jean Pierre Matus Acuña y Mª Cecilia Ramírez Guzmán, §2. HOMICIDIO SIMPLE (ART. 391 Nº 2), 336               Jean Pierre Matus Acuña y Mª Cecilia Ramírez Guzmán, 444               Jean Pierre Matus Acuña y Mª Cecilia Ramírez Guzmán, 460                Jean Pierre Matus Acuña y Mª Cecilia Ramírez Guzmán (+51 more)
+Cohesion: 0.10
+Nodes (31): 18.216. Transcurrido el plazo previsto en el inciso anterior sin que el imputado, 230               Jean Pierre Matus Acuña y Mª Cecilia Ramírez Guzmán, §2. HOMICIDIO SIMPLE (ART. 391 Nº 2), 336               Jean Pierre Matus Acuña y Mª Cecilia Ramírez Guzmán, 444               Jean Pierre Matus Acuña y Mª Cecilia Ramírez Guzmán, 460                Jean Pierre Matus Acuña y Mª Cecilia Ramírez Guzmán, parte o colabore en la comisión del delito que se ejecuta mediante el documento que, Y 232) (+23 more)
 
 ### Community 183 - "site.js"
 Cohesion: 0.18
@@ -1220,11 +1243,11 @@ Cohesion: 0.08
 Nodes (30): Capítulo 1, Capítulo 2, Capítulo 3, Docentes, 114     Referencias, 1 Academia Judicial de Chile (2020). «Informe de Detección de Necesidades, 1 Organización Mundial de la Salud. Nota Descriptiva 389 sobre la protección de, 1. Principio de igualdad: Refiere al goce y al ejercicio efectivo de los (+22 more)
 
 ### Community 186 - "handle_tool_call"
-Cohesion: 0.02
-Nodes (76): InfoProbidadClient, handle_tool_call(), LegalDossierCompiler, test_mcp_agent_tools(), RegistroFalso, test_la_consulta_es_obligatoria(), test_normaliza_listas_dicts_y_avisos(), test_sin_resultados_no_falla_ni_inventa() (+68 more)
+Cohesion: 0.05
+Nodes (34): handle_tool_call(), test_mcp_agent_tools(), test_mcp_server_new_tools_dispatch(), TestMCPServerNewTools, test_busqueda_universal_agrega_citas(), test_critique_documento_envuelve_la_auditoria(), test_critique_documento_exige_texto(), test_entrevista_estudio_acumula_el_perfil() (+26 more)
 
 ### Community 187 - "BaseLegalAgent"
-Cohesion: 0.23
+Cohesion: 0.19
 Nodes (3): AgentExecutionResult, AgentStep, BaseLegalAgent
 
 ### Community 188 - "Capítulo 1"
@@ -1235,9 +1258,9 @@ Nodes (27): environment, runs-on, steps, timeout-minutes, HF_TOKEN, limite_por_p
 Cohesion: 0.04
 Nodes (55): Ricardo Sandoval López, CS - Rol N° 12.430-2020, Fecha: 17-06-2021, CS - Rol N° 12.450-2020, Fecha: 08-07-2021, CS - Rol N° 15.110-2020, Fecha: 17-08-2021, CS - Rol N° 21.340-2021, Fecha: 14-09-2022, CS - Rol N° 32.180-2019, Fecha: 29-10-2020, Rol N° 12.430-2020, Rol N° 15.110-2020 (+47 more)
 
-### Community 190 - "re"
-Cohesion: 0.02
-Nodes (127): _sanitizar_id(), _citas_sin_transcripcion(), _descripcion_de_hechos(), _detectar_articulos_imposibles(), _a_markdown(), _concordancias(), convertir_pdf(), convertir_todo() (+119 more)
+### Community 190 - "json"
+Cohesion: 0.01
+Nodes (125): subagente_markdown(), _a_markdown(), _concordancias(), convertir_pdf(), convertir_todo(), _es_titulo(), inferir_materia(), _limpiar() (+117 more)
 
 ### Community 191 - "⚖️ Open Legal Chile"
 Cohesion: 0.05
@@ -1264,12 +1287,12 @@ Cohesion: 0.09
 Nodes (10): _setuptools_cfg(), test_el_codigo_no_manda_a_instalar_dependencias_por_terminal(), test_el_ejecutable_se_llama_como_el_paquete(), test_el_mapa_del_corpus_viaja_con_su_puntero(), test_el_ocr_viaja_como_dependencia_base(), test_las_skills_agentes_y_protocolo_viajan_como_data_files(), test_los_dominios_del_servidor_viajan_en_el_paquete(), test_ningun_archivo_versionado_apunta_a_una_carpeta_personal() (+2 more)
 
 ### Community 197 - "OnlineLibrarySyncManager"
-Cohesion: 0.09
-Nodes (8): compilar_manifiesto_biblioteca(), main(), OnlineLibrarySyncManager, resolver_token_hf(), main(), regenerar_catalogos_ligeros(), main(), TestOnlineLibrarySync
+Cohesion: 0.11
+Nodes (5): compilar_manifiesto_biblioteca(), main(), OnlineLibrarySyncManager, resolver_token_hf(), TestOnlineLibrarySync
 
 ### Community 198 - "legal_graphify.py"
-Cohesion: 0.08
-Nodes (22): etiqueta_norma(), _miles(), extract_articulos_de_codigo(), _fecha_desc(), clave(), _miles(), _normalize_str(), reiniciar_motor_compartido() (+14 more)
+Cohesion: 0.09
+Nodes (15): cita_fallo_cs(), extract_articulos_de_codigo(), _fecha_desc(), clave(), _miles(), _normalize_str(), reiniciar_motor_compartido(), _sanitize_id() (+7 more)
 
 ### Community 199 - "La Nulidad de Derecho Público"
 Cohesion: 0.04
@@ -1277,19 +1300,19 @@ Nodes (54): Jorge Bermúdez Soto, CS - Rol N° 10.450-2022, Fecha: 05-04-2023, C
 
 ### Community 200 - "🔌 4. Catálogo Exhaustivo de Herramientas MCP (95 Herramientas Oficiales)"
 Cohesion: 0.10
-Nodes (21): 🔌 4. Catálogo Exhaustivo de Herramientas MCP (114 Herramientas Oficiales), A. Legislación y Códigos de la República, B. Jurisprudencia y Dictámenes Vinculantes, C. Regulación Sectorial e Instituciones Públicas, D. Doctrina Dogmática y Dimensión Procesal Forense, E. Docencia y Examen de Grado, F. Vigilancia Procesal y Proveídos Judiciales, G. Clínica Jurídica y Lenguaje Claro (+13 more)
+Nodes (20): 🔌 4. Catálogo Exhaustivo de Herramientas MCP (114 Herramientas Oficiales), A. Legislación y Códigos de la República, B. Jurisprudencia y Dictámenes Vinculantes, C. Regulación Sectorial e Instituciones Públicas, D. Doctrina Dogmática y Dimensión Procesal Forense, E. Docencia y Examen de Grado, F. Vigilancia Procesal y Proveídos Judiciales, G. Clínica Jurídica y Lenguaje Claro (+12 more)
 
-### Community 201 - "pytest"
-Cohesion: 0.03
-Nodes (37): PYTHONIOENCODING, PYTHONUNBUFFERED, python3, open-legal-chile, agentes_markdown(), main(), fabrica_mapa(), mapa_activo() (+29 more)
+### Community 201 - "test_esquemas_portables.py"
+Cohesion: 0.28
+Nodes (3): _problemas(), test_esquema_portable(), test_todo_perfil_puede_cumplir_el_protocolo_de_citas()
 
 ### Community 202 - "Teoría del Acto Jurídico"
 Cohesion: 0.09
 Nodes (22): Rol N° 17.893-2015, Rol N° 1.598-2016, Rol N° 1.969-2006, Rol N° 5.615-2015, Rol N° 7.797-2009, Rol N° 9.631-2012, “Capítulo II. DE LA CAPACIDAD PARA CONTRATAR Y OTRAS NORMAS RELATIVAS A LA PROTECCIÓN DEL, 1457. Pensamos que, si uno de los contratantes alega y prueba que celebró el contrato (+14 more)
 
 ### Community 203 - "ingestar_revistas_cientificas.py"
-Cohesion: 0.07
-Nodes (19): obtener_embedder_chileno(), reiniciar_modelos_neurales(), clean_xml(), cosechar_articulos_oai(), descargar_pdf_resiliente(), extraer_normas_citadas(), formatear_autor(), inferir_area() (+11 more)
+Cohesion: 0.04
+Nodes (29): padres_norma(), clean_xml(), cosechar_articulos_oai(), descargar_pdf_resiliente(), extraer_normas_citadas(), formatear_autor(), inferir_area(), limpiar_texto_pdf() (+21 more)
 
 ### Community 204 - "Contrato de Sociedad"
 Cohesion: 0.09
@@ -1334,20 +1357,16 @@ Cohesion: 0.08
 Nodes (25): 📎 Citas y formato de entrega, Compuertas, Compuertas, Compuertas, Compuertas, 📚 Formato de Citación Obligatorio, Habilidad: Litigación Procesal Chilena (chilean-litigation-legal), 🛠️ Herramientas MCP Disponibles (+17 more)
 
 ### Community 215 - "indice.py"
-Cohesion: 0.12
+Cohesion: 0.14
 Nodes (10): armar(), _comprimir(), _fila(), Indice, _json(), _referencias(), _texto_buscable(), test_indice_busqueda_de_texto() (+2 more)
 
 ### Community 216 - "Sucesorio 6 (donaciones revocables acrecimiento sustitución y primera parte sucesión forzosa)"
 Cohesion: 0.11
 Nodes (19): Causa   causa     ingreso, 1. Crearemos una planilla con los datos necesarios, en este caso, rol de la, 1. Presione la tecla Alt. Verá que aparecen unos cuadros pequeños, 1. Vaya a la pestaña Revisar y escoja la opción Permitir que los usuarios, 1. Vaya a la pestaña Revisar y seleccione Proteger hoja. Deje las, 2. Comience a escribir. Verá cómo este adquiere el formato que ha, 2. En caso de que no encuentre el ícono del comando deseado, haga clic, 2. Haga clic sobre ella con el botón derecho del mouse y del menú escoja la (+11 more)
 
-### Community 217 - "SemanticEmbeddingEngine"
-Cohesion: 0.15
-Nodes (3): test_semantic_embedding_engine(), test_vector_legal_engine_indexacion_y_busqueda(), VectorLegalEngine
-
 ### Community 218 - "test_mapa_delta.py"
-Cohesion: 0.12
-Nodes (27): leer_mapa(), _bytes_de(), cli_falso(), _construir(), _datos_base(), DescargadorFalso, _ficha_ta(), _fichas_cs_md() (+19 more)
+Cohesion: 0.13
+Nodes (30): leer_mapa(), _sha_contenido(), validar(), descomprimir(), leer(), _bytes_de(), cli_falso(), correr() (+22 more)
 
 ### Community 219 - "Capítulo 1"
 Cohesion: 0.12
@@ -1361,9 +1380,11 @@ Nodes (17): with, add-paths, app-id, body-path, branch, commit-message, delete-b
 Cohesion: 0.12
 Nodes (17): apéndice, y como posteriores a éstas, guardarse con preferencia cuando hubiese, El derecho civil y la codificación1, 1804. Como expresa Riccardo Ferrante, “La ley mediante la cual se promulgó el Código, 1831. En él, se indicaba que la codificación no podía ser una compilación simplificada y, 1833. Infante tenía muy buenos reflejos, y lo demostró con su agilidad característica, 1. Las leyes dictadas con posterioridad a la Novísima Recopilación, que era la más, 3.2. Mayor protección a la propiedad y, 3.7. Principales leyes complementarias del Código Civil. 4.- Tendencias actuales del (+9 more)
 
-### Community 222 - "test_bcn_historico.py"
-Cohesion: 0.15
-Nodes (6): recorrer(), test_extraer_articulo_acepta_las_dos_cabeceras(), test_extraer_articulo_ignora_referencias_en_minuscula(), test_extraer_articulo_no_confunde_notas_de_modificacion(), test_texto_version_aplana_y_limpia(), test_version_para_fecha_elige_la_vigente_y_descarta_la_diferida()
+### Community 222 - "Responsabilidad Extracontractual"
+Cohesion: 0.06
+Nodes (31): Rol N°
+108.036-2016, Rol N° 170.621-2022, Rol N° 19.789-2023, Rol N° 1.077-2016, Rol N° 1.180-2018, Rol N°
+24.853-2018, Rol N° 2.346-2017, Rol N° 2.455-2017 (+23 more)
 
 ### Community 223 - "Teoría de la Ley"
 Cohesion: 0.12
@@ -1374,8 +1395,8 @@ Cohesion: 0.05
 Nodes (39): concurrency, cancel-in-progress, group, default, description, required, CONFIRMAR, GH_TOKEN (+31 more)
 
 ### Community 225 - "Resumen Ejecutivo de Práctica Judicial"
-Cohesion: 0.13
-Nodes (25): Consulta y Descarga del Documento Original, Resumen Ejecutivo de Práctica Judicial, Art. 276 CPP, Art. 277 CPP, Art. 406 CPP, Art. 412 CPP, Art. 456 CT, Art. 457 CT (+17 more)
+Cohesion: 0.12
+Nodes (26): Consulta y Descarga del Documento Original, Resumen Ejecutivo de Práctica Judicial, Art. 276 CPP, Art. 277 CPP, Art. 388 CPP, Art. 392 CPP, Art. 412 CPP, Art. 456 CT (+18 more)
 
 ### Community 226 - "La Jurisdicción, Competencia y Prórroga (Arts. 108 y ss. COT)"
 Cohesion: 0.04
@@ -1387,7 +1408,7 @@ Nodes (15): Rol N° 1464-2017, Rol N° 38.743-2017, Rol N° 75.632-2021, Capitul
 
 ### Community 228 - "LegalOpenJevEngine"
 Cohesion: 0.06
-Nodes (29): 3.1 `LegalOpenJev`: Fast Symbolic Triage Engine, 4.3.1. Arquitectura de Tipos y Estructuras Inmutables, 4.3.2. Clasificador Procesal en Tiempo Constante $O(1)$, 4.3.3. Algoritmos de Compuertas Binarias de Admisibilidad y Plazos Fatales, 4.3. El Motor Simbólico Determinista (`LegalOpenJev`), A. Caducidad de la Acción por Despido Injustificado (Art. 168 del Código del Trabajo), B. Plazo Fatal del Recurso de Protección Constitucional (Art. 20 CPR), C. Cómputo Procesal Civil de Días Hábiles (Art. 66 del Código de Procedimiento Civil) (+21 more)
+Nodes (28): 3.1 `LegalOpenJev`: Fast Symbolic Triage Engine, 4.3.1. Arquitectura de Tipos y Estructuras Inmutables, 4.3.2. Clasificador Procesal en Tiempo Constante $O(1)$, 4.3.3. Algoritmos de Compuertas Binarias de Admisibilidad y Plazos Fatales, 4.3. El Motor Simbólico Determinista (`LegalOpenJev`), A. Caducidad de la Acción por Despido Injustificado (Art. 168 del Código del Trabajo), B. Plazo Fatal del Recurso de Protección Constitucional (Art. 20 CPR), C. Cómputo Procesal Civil de Días Hábiles (Art. 66 del Código de Procedimiento Civil) (+20 more)
 
 ### Community 229 - "🗺️ Hoja de Ruta Oficial (ROADMAP 2026-2027)"
 Cohesion: 0.40
@@ -1401,21 +1422,21 @@ Nodes (32): CS - Rol N° 12.876-2021, Fecha: 09-11-2022, CS - Rol N° 22.105-201
 Cohesion: 0.15
 Nodes (14): Rol N° 123-2020, Rol N° 5.134-2008, Rol N° 5.278-2018, Rol N° 85.169-2020, Capitulo i: regulación, concepto y caracteristicas del, Capitulo iii: clasificacion del testamento, Capítulo vi: de la revocación del testamento, 3.1. Testamento otorgado en país extranjero en conformidad a la ley (+6 more)
 
-### Community 232 - "cosechar_jurisprudencia_2anios.py"
-Cohesion: 0.13
-Nodes (16): _caratulas_previas(), cosechar_cs(), cosechar_dia(), cs_compacto(), cs_pagina(), cs_sesion(), link_documento_tc(), main() (+8 more)
+### Community 232 - "tc_pdfs_a_md.py"
+Cohesion: 0.03
+Nodes (82): _caratulas_previas(), cosechar_cs(), cosechar_tc(), cosechar_dia(), cs_compacto(), cs_pagina(), cs_sesion(), link_documento_tc() (+74 more)
 
 ### Community 233 - "__main__.py"
-Cohesion: 0.14
-Nodes (21): sha_main(), _bajar_base_hf(), _bajar_estado(), cmd_actualizar(), cmd_construir(), cmd_estado(), cmd_publicar(), cmd_puntero() (+13 more)
+Cohesion: 0.15
+Nodes (20): sha_main(), _bajar_base_hf(), _bajar_estado(), cmd_actualizar(), cmd_construir(), cmd_estado(), cmd_publicar(), cmd_puntero() (+12 more)
 
 ### Community 234 - "Contrato de Promesa"
 Cohesion: 0.15
 Nodes (13): Rol N° 17.029-2018, Rol N° 21.276-2019, Contrato de promesa1, 5.3. Que la promesa contenga un plazo o condición que fije la época de la celebración, 5.4. Que en la promesa se especifique de tal manera el contrato prometido, que sólo, 9.1. Prohibición de celebrar contratos de promesa de compraventa, si están, 9.2. Obligación de caucionar con un seguro o boleta bancaria, ciertos, 9.2. Obligación de caucionar con un seguro o boleta bancaria, ciertos contratos de (+5 more)
 
-### Community 235 - "particiones.py"
-Cohesion: 0.11
-Nodes (17): escribir(), _sha_contenido(), validar(), archivos_de(), comprimir(), descomprimir(), leer(), linea() (+9 more)
+### Community 235 - "archivos_de"
+Cohesion: 0.33
+Nodes (4): archivos_de(), test_archivos_de_rechaza_rutas_fuera_del_mapa(), test_particiones_con_nombres_seguros(), test_publicar_superado_si_el_mapa_publicado_cambio()
 
 ### Community 236 - "test_grafo_cold_start.py"
 Cohesion: 0.22
@@ -1437,9 +1458,9 @@ Nodes (30): título, el procedimiento por delito de acción privada se regirá p
 Cohesion: 0.05
 Nodes (44): Contrato de prenda1, De la ley número 20.190, 1. Debe constar expresamente el crédito garantizado; y, 1. Es un contrato unilateral: sólo se obliga el constituyente; sus principales obligaciones, 1. Estos derechos sólo podrán transferirse a quien diere cumplimiento a los requisitos, 1. Plazo para enviar antecedentes al Servicio de Registro Civil e Identificación: el Notario, 1. Por regla general, el procedimiento aplicable para las acciones que se deduzcan, será, 1. Puede ocurrir que el propio contrato de prenda, sea a la vez el título ejecutivo en el (+36 more)
 
-### Community 242 - "ruta_hf_corte_suprema"
-Cohesion: 0.23
-Nodes (10): _buscar_catalogo_jurisprudencia(), ruta_hf_corte_suprema(), _sentencia(), test_carpeta_es_la_era_del_rol_y_no_el_anio_de_la_fecha(), test_catalogo_no_inventa_rutas(), test_catalogo_sin_listado_solo_confia_en_el_indice_que_genero_las_fichas(), test_catalogo_usa_la_ruta_que_existe(), test_era_explicita_del_indice() (+2 more)
+### Community 242 - "test_legal_graphify_honesto.py"
+Cohesion: 0.08
+Nodes (13): engine(), _instituciones(), test_ahorro_usa_el_tamano_real_de_la_obra(), test_archivo_de_grafo_ausente_avisa(), test_con_avisos_agrega_y_no_cambia_la_forma(), test_consulta_inexistente_sigue_siendo_no_encontrada(), test_god_nodes_dice_por_que_metrica_ordeno(), test_grafo_corrupto_avisa_en_vez_de_callar() (+5 more)
 
 ### Community 243 - "Docentes"
 Cohesion: 0.18
@@ -1452,20 +1473,20 @@ Cohesion: 0.18
 Nodes (10): 1. Identidad y Filosofía Jurídica, 2 bis. Estándar de Contundencia y Subsunción Jurídica Tripartita (Respuestas de Alto Nivel), 2. Sistema Obligatorio de Citación y Atribución de Fuentes, 3. Estructura de Escritos Judiciales y Forenses en Chile, 4. Compuertas Éticas y de Responsabilidad Profesional (*Gates*), Estructura Canónica Obligatoria de Respuesta:, Estándar de Identidad Institucional, Justificación y Normas RAE:, Open Legal Chile — Reglas Maestras del Proyecto (+2 more)
 
 ### Community 245 - "modo"
-Cohesion: 0.14
-Nodes (14): modo, publicar, default, description, options, type, on, schedule (+6 more)
+Cohesion: 0.18
+Nodes (11): modo, publicar, default, description, options, type, workflow_dispatch, default (+3 more)
 
 ### Community 246 - "Presunción de Culpa por el Hecho Ajeno (Art. 2320 CC)"
 Cohesion: 0.20
 Nodes (10): Rol N° 1012-2013, Rol N° 1244-2013, Rol N° 13038-2013, Rol N° 1465-2013, Rol N° 1540-2013, Rol N° 3952-2013, Rol N° 40-2013, Rol N° 985-2013 (+2 more)
 
 ### Community 247 - "pedir_http"
-Cohesion: 0.07
-Nodes (22): _espera_reintento(), pedir_http(), Auditoría E2E: suite, servidor MCP y harness (2026-10-07, v1.13.0), Hallazgos y estado, Pendientes (fuera de este cambio), Qué instalar, Resultado, _ConexionFalsa (+14 more)
+Cohesion: 0.08
+Nodes (15): _ConexionFalsa, _ConexionProxyFalsa, _limpiar(), _RespuestaConEstado, _RespuestaFalsa, test_404_no_se_reintenta(), test_429_persistente_termina_en_error_con_espera_acotada(), test_429_se_reintenta_respetando_retry_after() (+7 more)
 
-### Community 248 - "vigilar_y_reparar"
-Cohesion: 0.05
-Nodes (30): clasificar_fallo(), consultar_runs_commit(), descargar_log_fallado(), main(), obtener_head_commit(), publicar_reparacion(), reintentar_run_fallado(), reparar_ruff() (+22 more)
+### Community 248 - "título. Tratándose de las faltas indicadas en los artículos 494, Nº 5, y 496, Nº"
+Cohesion: 0.09
+Nodes (28): 280               Jean Pierre Matus Acuña y Mª Cecilia Ramírez Guzmán, 284               Jean Pierre Matus Acuña y Mª Cecilia Ramírez Guzmán, parte, como en el ejemplo de Politoff, la apropiación de una chimenea de mármol, título. Tratándose de las faltas indicadas en los artículos 494, Nº 5, y 496, Nº, Art. 113 CPP, Art. 1231 CC, Art. 140 CPP, Art. 143 CPP (+20 more)
 
 ### Community 249 - "purgar_historial_hf.py"
 Cohesion: 0.20
@@ -1508,12 +1529,12 @@ Cohesion: 0.25
 Nodes (7): 📎 Citas y formato de entrega, 📚 Formato de Citación Obligatorio, Habilidad: Examinador Socrático de Examen de Grado (chilean-socratic-bar-exam), 🛠️ Herramientas MCP Disponibles, 🎨 Presentación y Lenguaje Claro (Legal Design), 📌 Principios Rectores, 🔄 Workflow: Interrogación Socrática Progresiva
 
 ### Community 259 - "caso_analizar"
-Cohesion: 0.06
-Nodes (21): 📎 Citas y formato de entrega, 📚 Formato de Citación Obligatorio, Habilidad: Flujo Jurídico Integrado con Google Workspace (chilean-workspace-legal-flow), 🛠️ Herramientas MCP Disponibles, 🎨 Presentación y Lenguaje Claro (Legal Design), 📌 Principios Rectores, 🔄 Workflow: Del Expediente en Drive al Informe en Derecho y Agenda Judicial, _articulos_mencionados() (+13 more)
+Cohesion: 0.04
+Nodes (35): 📎 Citas y formato de entrega, 📚 Formato de Citación Obligatorio, Habilidad: Flujo Jurídico Integrado con Google Workspace (chilean-workspace-legal-flow), 🛠️ Herramientas MCP Disponibles, 🎨 Presentación y Lenguaje Claro (Legal Design), 📌 Principios Rectores, 🔄 Workflow: Del Expediente en Drive al Informe en Derecho y Agenda Judicial, _articulos_mencionados() (+27 more)
 
-### Community 260 - "publicar"
-Cohesion: 0.09
-Nodes (25): concurrency, cancel-in-progress, group, outputs, permissions, runs-on, timeout-minutes, jobs (+17 more)
+### Community 260 - "construir"
+Cohesion: 0.25
+Nodes (8): outputs, runs-on, timeout-minutes, construir, cambio, motivo, puntero, sha_fuente
 
 ### Community 261 - "aviso-falla"
 Cohesion: 0.33
@@ -1547,9 +1568,9 @@ Nodes (21): 1.1 La Asimetría Epistemológica: Common Law vs. Civil Law, 1.2 La 
 Cohesion: 0.50
 Nodes (4): Rol N° 1.719-2009, Rol N° 1.730-2002, Rol N° 2.793-2014, Ordinaria de la sociedad conyugal
 
-### Community 271 - "citas_legales.py"
-Cohesion: 0.11
-Nodes (14): _alternacion_obras(), _art_id(), _contiguo(), _cuerpos_en(), _hasta_26(), _ids_de(), _lista_articulos(), _normas_de() (+6 more)
+### Community 271 - "test_mapa_pjud.py"
+Cohesion: 0.13
+Nodes (18): buscar_sentencias_locales(), _cliente_pjud(), _doc(), mapa_con_ruido(), _ScraperFalso, test_fallos_de_una_ministra(), test_la_ficha_del_mapa_elige_el_documento_exacto(), test_las_fichas_cs_del_mapa_dicen_como_obtener_el_texto() (+10 more)
 
 ### Community 272 - "(art. 470 n° 6)"
 Cohesion: 0.67
@@ -1563,9 +1584,9 @@ Nodes (3): 124               Jean Pierre Matus Acuña y Mª Cecilia Ramírez Guz
 Cohesion: 0.67
 Nodes (3): 1.1                Concepto, Art. 224 CC, Art. 225 CC
 
-### Community 275 - "refrescar_cache_corpus"
-Cohesion: 0.12
-Nodes (14): _anotar_descarga(), _archivo_cambio_en_hub(), _archivos_en_cache(), _blob_local(), _blob_remoto(), _escribir_sincronia(), estado_cache_corpus(), _hf_api() (+6 more)
+### Community 275 - "enriquecer_grafo"
+Cohesion: 0.09
+Nodes (9): _es_grafo_versionado(), _cargar_indice_doctrina_db(), enriquecer_grafo(), _etiqueta_rol(), _extraer_ids_roles(), _indexar_roles_existentes(), _medir_cobertura_instituciones(), entorno() (+1 more)
 
 ### Community 276 - "manifest.json"
 Cohesion: 0.05
@@ -1580,8 +1601,8 @@ Cohesion: 0.67
 Nodes (3): Y de la honra. régimen de prensa, Art. 158 CP, Art. 36 Ley 19.733
 
 ### Community 279 - "WordDossierCompiler"
-Cohesion: 0.09
-Nodes (9): WordDossierCompiler, test_cita_literal_del_informe_llega_al_docx(), test_compila_word_desde_markdown(), test_el_docx_acepta_tamano_oficio(), test_el_docx_va_en_a4_y_con_el_cuerpo_justificado(), test_el_separador_es_doble_espaciado_y_no_salto_de_pagina(), test_el_servidor_expone_el_compilador_word(), test_membrete_y_pie_institucional_open_legal_chile() (+1 more)
+Cohesion: 0.08
+Nodes (16): _aplicar_cambio_en_parrafo(), _crear_comment_xml(), _crear_run_xml(), _iterar_parrafos_unicos(), _agregar(), _recorrer_tablas(), _max_xml_id(), WordDossierCompiler (+8 more)
 
 ### Community 281 - "Habilidad: Contratos y Derecho Comercial de Chile (chilean-contract-legal)"
 Cohesion: 0.11
@@ -1632,32 +1653,32 @@ Cohesion: 0.14
 Nodes (13): 📎 Citas y formato de entrega, Compuertas, Compuertas, 📚 Formato de Citación Obligatorio, Formato de salida, Habilidad: Derecho Administrativo y Control Público (chilean-administrative-legal), 🛠️ Herramientas MCP Disponibles, Pasos (+5 more)
 
 ### Community 332 - "test_cgr_conector.py"
-Cohesion: 0.04
-Nodes (36): _anio_completo(), CGRClient, coincidencias(), recorrer(), _codigo_normalizado(), _en_lista(), _limpiar_html(), _normalizar_hit() (+28 more)
+Cohesion: 0.05
+Nodes (34): _anio_completo(), CGRClient, coincidencias(), recorrer(), _codigo_normalizado(), _en_lista(), _normalizar_hit(), _numero_citable() (+26 more)
 
-### Community 333 - "_ApiHF"
-Cohesion: 0.15
-Nodes (9): _ApiHF, _md_tc(), test_el_borrado_no_pide_retirar_lo_que_ya_no_existe(), paths_info(), test_lo_que_no_se_puede_leer_de_hf_no_se_borra_y_lo_nuevo_igual_se_sube(), test_se_sube_por_lotes_y_se_retiran_los_defectuosos_que_no_se_rehicieron(), bajar(), test_un_502_al_preparar_las_bajas_se_reintenta() (+1 more)
+### Community 333 - "sentencia2md.py"
+Cohesion: 0.16
+Nodes (9): _limpiar_texto(), convertir_lote_sentencias(), convertir_sentencia_a_md(), generar_markdown_sentencia(), parsear_frontmatter_yaml(), segmentar_secciones_sentencia(), test_convertir_y_guardar_lote_md(), test_generar_markdown_sentencia() (+1 more)
 
 ### Community 337 - "SentenciaParserEngine"
 Cohesion: 0.13
-Nodes (6): ProveidosParser, SentenciaParserEngine, TestSentenciasParser, test_analizar_lote_sentencias_multiples(), test_formatear_cita_considerando(), test_sentencia_parser_full_text_and_selection()
+Nodes (7): ProveidosParser, SentenciaParserEngine, TestSentenciasParser, test_pjud_procesar_y_graficar_sentencias_pipeline(), test_analizar_lote_sentencias_multiples(), test_formatear_cita_considerando(), test_sentencia_parser_full_text_and_selection()
 
-### Community 338 - "diagnostico.py"
-Cohesion: 0.05
-Nodes (41): _chequeo_citas(), _chequeo_corpus(), _chequeo_entorno(), _chequeo_grafo(), _chequeo_harness(), _chequeo_herramientas_mcp(), _chequeo_hugging_face(), _chequeo_indices() (+33 more)
+### Community 338 - "test_mapa_suite.py"
+Cohesion: 0.08
+Nodes (22): _chequeo_mapa(), reiniciar_cliente(), precalentar_caches(), test_precalentar_deja_el_grafo_cargado(), test_precalentar_resiste_fallos(), test_cliente_compartido(), _hilo_mapa(), sin_grafo_ni_hub() (+14 more)
 
 ### Community 339 - "marketplace.json"
 Cohesion: 0.29
 Nodes (6): name, owner, email, name, plugins, $schema
 
 ### Community 354 - "Open Legal Chile: Arquitectura de una suite soberana, neuro-simbólica y de código abierto para el razonamiento jurídico en el derecho continental"
-Cohesion: 0.06
-Nodes (35): 1.1. La Encrucijada Epistémica: LLMs Probabilísticos frente al Derecho Continental Codificado, 1.2. La Génesis: De la Vivencia Formativa y Forense al Desarrollo de una Suite Soberana, 1.3. El Monopolio Privativo del Software Legal y la Brecha de Acceso a la Justicia (A2J), 1.4. Secreto Profesional, Soberanía de Datos y el Paradigma Local-First, 1. Introducción y Planteamiento del Problema, 2.1. De la Ilusión Conexionista al Razonamiento Neuro-Simbólico, 2.2. El Paradigma de Razonamiento Guiado por Restricciones (*Constraint-First Reasoning*), 2.3. Ontologías Jurídicas y Grafos de Conocimiento en el Derecho Continental (+27 more)
+Cohesion: 0.05
+Nodes (36): 1.1. La Encrucijada Epistémica: LLMs Probabilísticos frente al Derecho Continental Codificado, 1.2. La Génesis: De la Vivencia Formativa y Forense al Desarrollo de una Suite Soberana, 1.3. El Monopolio Privativo del Software Legal y la Brecha de Acceso a la Justicia (A2J), 1.4. Secreto Profesional, Soberanía de Datos y el Paradigma Local-First, 1. Introducción y Planteamiento del Problema, 3.1. Soberanía Tecnológica y Principio Zero Data Leak, 3.2. El Estándar de Subsunción Jurídica Tripartita, 3.3. Separación Neuro-Simbólica Funcional (+28 more)
 
-### Community 359 - "🤝 Guía de Contribución — Open Legal Chile"
-Cohesion: 0.08
-Nodes (18): 1. Concesión de Licencia de Derechos de Autor, 2. Declaración de Autoría y Originalidad, 3. Estándar Ético y Jurídico, Open Legal Chile — Acuerdo de Contribución de Código Abierto (CLA), Attribution, Code of Conduct, Enforcement, Expected behavior (+10 more)
+### Community 359 - "README.md"
+Cohesion: 0.04
+Nodes (38): 1. Concesión de Licencia de Derechos de Autor, 2. Declaración de Autoría y Originalidad, 3. Estándar Ético y Jurídico, Open Legal Chile — Acuerdo de Contribución de Código Abierto (CLA), Attribution, Code of Conduct, Enforcement, Expected behavior (+30 more)
 
 ### Community 360 - "Habilidad: Mesa de Entrada de Casos (chilean-case-intake)"
 Cohesion: 0.20
@@ -1679,25 +1700,25 @@ Nodes (8): 📎 Citas y formato de entrega, 📚 Formato de Citación Obligatori
 Cohesion: 0.22
 Nodes (8): 📎 Citas y formato de entrega, 📚 Formato de Citación Obligatorio, Habilidad: Investigación Estratégica con NotebookLM y Grafos de Vínculos (chilean-notebooklm-grounding), 🛠️ Herramientas MCP Disponibles, Pasos, 🎨 Presentación y Lenguaje Claro (Legal Design), 📌 Principios Rectores, 🧠 Workflow 1: Ciclo Completo de Investigación con IA
 
-### Community 365 - "LegalChatEngine"
-Cohesion: 0.10
-Nodes (7): LegalChatEngine, LD-07 — Transparencia sobre la IA y los datos, evaluate_response(), run_benchmark(), test_detect_provider_defaults_to_soberano_or_ollama(), test_soberano_chat_civil_contratos(), test_soberano_chat_laboral()
+### Community 365 - "detectar_normas"
+Cohesion: 0.04
+Nodes (35): LegalChatEngine, bloque_fuentes(), detectar_normas(), check_configuration(), _citas_sin_transcripcion(), _descripcion_de_hechos(), _detectar_articulos_imposibles(), LegalCritiqueEngine (+27 more)
 
 ### Community 366 - "Pregunta: DE EJEMPLOS EN QUE HAYA DOS O MAS TRIBUNALES"
 Cohesion: 0.67
 Nodes (3): Pregunta: DE EJEMPLOS EN QUE HAYA DOS O MAS TRIBUNALES, Art.10 COT, Art.73 CPR
 
 ### Community 367 - "legal_design.md"
-Cohesion: 0.20
-Nodes (7): 📎 Citas y formato de entrega, 📚 Formato de Citación Obligatorio, Habilidad: Derecho Ambiental de Chile (chilean-environmental-legal), 🛠️ Herramientas MCP Disponibles, 📌 Marco Sancionatorio y Regulatorio, 🎨 Presentación y Lenguaje Claro (Legal Design), ✅ Checklist de Legal Design — Open Legal Chile
+Cohesion: 0.12
+Nodes (13): 📎 Citas y formato de entrega, 📚 Formato de Citación Obligatorio, Habilidad: Derecho Eléctrico y Energía en Chile (chilean-energy-legal), 🛠️ Herramientas MCP Disponibles, 📌 Marco Regulatorio, 🎨 Presentación y Lenguaje Claro (Legal Design), 📎 Citas y formato de entrega, 📚 Formato de Citación Obligatorio (+5 more)
 
 ### Community 368 - "Colección de Revistas de Derecho — Open Legal Chile"
 Cohesion: 0.06
 Nodes (34): 10. Revista de Derecho (Valdivia — RDUACh, Universidad Austral de Chile), 11. Revista de Estudios Histórico-Jurídicos (REHJ — Pontificia Universidad Católica de Valparaíso), 1. Revista Chilena de Derecho (RChD — Pontificia Universidad Católica de Chile), 2. Revista de Derecho de la Pontificia Universidad Católica de Valparaíso (RDPUCV), 3. Revista Chilena de Derecho Privado (RChDP — Fundación Fernando Fueyo Laneri / UDP), 4. Revista Chilena de Derecho y Ciencia Política (RChDCP — Universidad Católica de Temuco), 5. Revista Chilena de Derecho y Tecnología (RChDT — Universidad de Chile), 6. Revista Derecho, Ambiente y Cambio Climático (DACC — Universidad de Concepción) (+26 more)
 
 ### Community 369 - "test_hf_cache_fresca.py"
-Cohesion: 0.16
-Nodes (12): _descargar_trozo_hf(), _linea_jsonl_legible(), _meta(), _preparar(), test_blob_cambiado_redescarga(), _descarga_falsa(), test_cache_fresca_no_consulta_el_hub(), test_refrescar_baja_solo_lo_cambiado() (+4 more)
+Cohesion: 0.30
+Nodes (7): _meta(), _preparar(), test_blob_cambiado_redescarga(), _descarga_falsa(), test_cache_fresca_no_consulta_el_hub(), test_refrescar_baja_solo_lo_cambiado(), test_sin_red_se_usa_la_copia_y_no_se_marca_verificada()
 
 ### Community 370 - "hf_cache_index.py"
 Cohesion: 0.16
@@ -1716,36 +1737,36 @@ Cohesion: 0.27
 Nodes (14): §13. usurpación de atribuciones (arts. 221 y 222), 144               Jean Pierre Matus Acuña y Mª Cecilia Ramírez Guzmán, 200 CPP y del Art. 13 Ley Nº 20.000; b) la rotura de sellos puestos sobre efectos o, 370                Jean Pierre Matus Acuña y Mª Cecilia Ramírez Guzmán, 382               Jean Pierre Matus Acuña y Mª Cecilia Ramírez Guzmán, 434               Jean Pierre Matus Acuña y Mª Cecilia Ramírez Guzmán, 452                Jean Pierre Matus Acuña y Mª Cecilia Ramírez Guzmán, Art. 2162 CC (+6 more)
 
 ### Community 374 - "LegalCanvasEngine"
-Cohesion: 0.11
-Nodes (10): 4.5.1. Principio de Cero Dependencias Externas (Zero-CDN Architecture), 4.5.2. Componentes Forenses Generados, 4.5. Micro-UIs Forenses Autónomas (`LegalCanvas`), LegalCanvasEngine, test_caso_analizar_con_generar_dashboard(), test_cero_dependencias_externas(), test_export_dashboard_guarda_archivo_correctamente(), test_render_brief_dashboard() (+2 more)
+Cohesion: 0.12
+Nodes (10): 4.5.1. Principio de Cero Dependencias Externas (Zero-CDN Architecture), 4.5.2. Componentes Forenses Generados, 4.5. Micro-UIs Forenses Autónomas (`LegalCanvas`), LegalCanvasEngine, test_cero_dependencias_externas(), test_export_dashboard_guarda_archivo_correctamente(), test_render_brief_dashboard(), test_render_case_dashboard_estructura_base() (+2 more)
 
-### Community 376 - "Sucesorio 6 (donaciones revocables acrecimiento sustitución y primera parte sucesión forzosa)"
-Cohesion: 0.15
-Nodes (13): Rol N° 6.424-2010, Capitulo iii: concurrencia de los derechos anteriores con el derecho de, Cuarta parte: de las donaciones revocables. 1, 1211 El título se divide en los siguientes párrafos: 1° “De las asignaciones alimenticias, 2. Para otros, la ley sólo quiso referirse a las pensiones alimenticias que a la muerte, 3. Una tercera doctrina, que ha prevalecido en las Cortes, entiende que no obstante, 4.6. Naturaleza jurídica de los alimentos: ¿Asignación a título singular?, N° 1). 16 (+5 more)
+### Community 376 - "test_legal_graphify.py"
+Cohesion: 0.09
+Nodes (10): engine(), test_ahorro_tokens_significativo(), test_analizar_tendencia_y_baremo_en_explicar_institucion(), test_construccion_grafo_metricas_base(), test_consulta_nodo_inexistente(), test_consulta_subgrafo_baremo_y_pjud_especializado(), test_consulta_subgrafo_imprevision(), test_consulta_subgrafo_simulacion() (+2 more)
 
-### Community 377 - "grafo.py"
-Cohesion: 0.08
-Nodes (29): alias_curados(), cargar_curado(), comunidades(), construir_capa(), exportar(), Grafo, norma_de_etiqueta(), padres_norma() (+21 more)
+### Community 377 - "hashlib"
+Cohesion: 0.03
+Nodes (73): construir(), entidades(), escribir(), _filas_cs(), _marcar(), _mas_frecuente(), resolver_colisiones(), version_reglas() (+65 more)
 
 ### Community 379 - "test_mapa_grafo_union.py"
 Cohesion: 0.07
-Nodes (29): GrafoConCapaMapaError, cliente_mapa(), _escribir_curado(), _foto(), mapa_curado(), _motor(), motor_con_mapa(), test_cargar_es_idempotente_y_quitar_deja_lo_curado_como_estaba() (+21 more)
+Nodes (28): GrafoConCapaMapaError, cliente_mapa(), _escribir_curado(), _foto(), mapa_curado(), _motor(), motor_con_mapa(), test_cargar_es_idempotente_y_quitar_deja_lo_curado_como_estaba() (+20 more)
 
 ### Community 380 - "TribunalesAmbientalesClient"
-Cohesion: 0.12
+Cohesion: 0.19
 Nodes (3): TestTribunalesAmbientalesYAcademiaJudicial, _cargar_sentencias_jsonl(), TribunalesAmbientalesClient
 
 ### Community 381 - "Prelación de Créditos y Clases de Privilegios (Arts. 2470 al 2491 CC)"
 Cohesion: 0.15
 Nodes (13): CS - Rol N° 27.890-2020, Fecha: 15-04-2021, Rol N° 27.890-2020, Prelación de Créditos y Clases de Privilegios (Arts. 2470 al 2491 CC), Art. 2472 CC, Art. 2474 CC, Art. 2477 CC, Art. 2481 CC, Art. 2489 CC (+5 more)
 
-### Community 382 - "subir_tc_hf.py"
-Cohesion: 0.16
-Nodes (9): _bajar_hf(), bajar(), _commit(), defectuosos_remotos(), _desalineado(), _reintentable(), revisar(), subir() (+1 more)
+### Community 382 - "doctrina_parser.py"
+Cohesion: 0.14
+Nodes (5): calculate_token_compression(), clean_and_optimize_markdown(), DoctrinaTokenOptimizer, test_doctrina_parser_cleaner(), test_doctrina_parser_format_high_density_procesal()
 
-### Community 384 - "Contrato de Arrendamiento"
-Cohesion: 0.20
-Nodes (10): Años, según se trate de inmuebles urbanos o rústicos, que forman parte, Contrato de arrendamiento113, El contrato de arrendamiento1, 1464 N° 3 del Código Civil). También deberá cerciorarse el notario que el arrendador, 9.9. Prescripción de la acción derivada de un contrato de prestación de, parte que “Si la finca es subastada a instancias de un acreedor hipotecario, y la, (si se trata del arrendamiento de un inmueble urbano regido por la ley, título oneroso, y en seguida hay que reparar que el número tercero del artículo 1962 (+2 more)
+### Community 384 - "Contrato de Transacción"
+Cohesion: 0.11
+Nodes (19): Contrato de transacción, 1. Existencia de un derecho dudoso, es decir, existencia o perspectiva, 1. No se puede transigir sobre las acciones penales que nacen de un, 1. Si son muchos los interesados en el negocio sobre el cual se, 2. Art. 2464, cuando se adquiere el objeto posteriormente por un, 2.- elementos constitutivos de la transacción, 2. La sentencia siempre es un título ejecutivo. La transacción, en, 2. No se puede transigir sobre los alimentos futuros de las personas a (+11 more)
 
 ### Community 385 - "Guia Procedimiento Monitorio 2025"
 Cohesion: 0.06
@@ -1753,15 +1774,15 @@ Nodes (33): 1.   Por     una     parte,     hay     quienes       estiman       
 
 ### Community 387 - "open-legal-chile"
 Cohesion: 0.29
-Nodes (6): open-legal-chile, OPENLEGAL_PROFILE, PYTHONIOENCODING, PYTHONUNBUFFERED, uvx, openlegal-mcp
+Nodes (6): PYTHONIOENCODING, PYTHONUNBUFFERED, open-legal-chile, OPENLEGAL_PROFILE, uvx, openlegal-mcp
 
 ### Community 388 - "vector_engine.py"
-Cohesion: 0.14
-Nodes (8): test_init_vector_db(), test_normalizar_texto(), test_obtener_motor_vectorial_singleton(), tmp_vector_db(), _cargar_sqlite_vec(), init_vector_db(), is_sqlite_vec_available(), _normalizar_texto()
+Cohesion: 0.10
+Nodes (11): test_init_vector_db(), test_normalizar_texto(), test_obtener_motor_vectorial_singleton(), test_semantic_embedding_engine(), tmp_vector_db(), _cargar_sqlite_vec(), init_vector_db(), is_fastembed_available() (+3 more)
 
-### Community 389 - ".guardar_grafo_json"
-Cohesion: 0.12
-Nodes (11): Cómo se fusionan, Integración con Graphify: el grafo de código y el grafo jurídico, Números medidos (18-09-2026), Por qué no mantenemos un fork, Qué aporta cada uno, _es_grafo_versionado(), test_ahorro_obra_usa_tokens_archivo_no_default(), test_guardar_grafo_emite_una_sola_clave_de_aristas() (+3 more)
+### Community 389 - ".cargar_grafo_json"
+Cohesion: 0.05
+Nodes (20): Cómo se fusionan, Integración con Graphify: el grafo de código y el grafo jurídico, Números medidos (18-09-2026), Por qué no mantenemos un fork, Qué aporta cada uno, _con_cerrojo(), _copiar_digrafo(), _filas_gz() (+12 more)
 
 ### Community 390 - "326               Jean Pierre Matus Acuña y Mª Cecilia Ramírez Guzmán"
 Cohesion: 0.67
@@ -1771,9 +1792,13 @@ Nodes (4): 326               Jean Pierre Matus Acuña y Mª Cecilia Ramírez Guz
 Cohesion: 0.19
 Nodes (9): ChileanPIIAnonymizer, _contar(), _rep_cta(), _rep_dom(), _rep_email(), _rep_per(), _rep_rut(), _rep_tel() (+1 more)
 
-### Community 397 - "parte final del inc. 1º del N° 5 del art. 1740. Quedan comprendidos en esta"
-Cohesion: 0.67
-Nodes (3): Rol N° 16.342-2013, Rol N°433-2013, parte final del inc. 1º del N° 5 del art. 1740. Quedan comprendidos en esta
+### Community 396 - "test_neural_y_gnn_v210.py"
+Cohesion: 0.19
+Nodes (8): ejecutar_benchmark_neuronal(), main(), reiniciar_motor_gnn(), obtener_embedder_chileno(), obtener_reranker_chileno(), reiniciar_modelos_neurales(), test_embedder_chileno_dimension_sinonimia_y_fallback(), test_reranker_monotonico_y_concurrencia_sin_deadlock()
+
+### Community 397 - "LegalDossierCompiler"
+Cohesion: 0.17
+Nodes (4): LegalDossierCompiler, test_dossier_compiler_basic(), test_dossier_compiler_with_annexes(), test_dossier_compilation_with_toc_bookmarks()
 
 ### Community 398 - "3.6.2 Ascenso"
 Cohesion: 1.00
@@ -1783,81 +1808,77 @@ Nodes (3): 3.6.2 Ascenso, 3.7.2 Ascenso, Art. 281 COT
 Cohesion: 1.00
 Nodes (3): 442               Jean Pierre Matus Acuña y Mª Cecilia Ramírez Guzmán, 448               Jean Pierre Matus Acuña y Mª Cecilia Ramírez Guzmán, Art. 302 CPP
 
-### Community 400 - "docx_compiler.py"
-Cohesion: 0.14
-Nodes (8): _aplicar_cambio_en_parrafo(), _crear_comment_xml(), _crear_run_xml(), _iterar_parrafos_unicos(), _agregar(), _recorrer_tablas(), _max_xml_id(), test_aplicar_redline_cuerpo_tabla_comentarios_y_segunda_pasada()
+### Community 400 - "test_citas_en_herramientas.py"
+Cohesion: 0.15
+Nodes (9): _FalsoAJ, _FalsoBCN, _FalsoCGR, _FalsoDT, test_academia_judicial_trae_citas(), test_bcn_get_codigo_trae_su_cita(), test_bcn_get_ley_trae_su_cita(), test_cgr_trae_citas_por_dictamen() (+1 more)
 
 ### Community 401 - "env"
-Cohesion: 0.16
-Nodes (18): steps, steps, CAMBIO, GH_REPO, GH_TOKEN, HF_TOKEN, MODO, MODO_PEDIDO (+10 more)
+Cohesion: 0.20
+Nodes (10): CAMBIO, GH_REPO, GH_TOKEN, HF_TOKEN, MODO, MODO_PEDIDO, MOTIVO, OPENLEGAL_MAPA_DIR (+2 more)
 
 ### Community 402 - "agents_runtime.py"
 Cohesion: 0.07
 Nodes (13): test_agent_lookup_alias(), test_agent_registry_load(), test_cli_summary_formatting(), test_deterministic_pipeline_clinica(), test_deterministic_pipeline_dogmatico(), test_deterministic_pipeline_forense(), test_deterministic_pipeline_ingestor(), test_deterministic_pipeline_inmobiliario() (+5 more)
 
 ### Community 403 - "neural_retriever.py"
-Cohesion: 0.16
-Nodes (6): calcular_features_reranker(), ChileNeuralReranker, _normas_normalizadas(), obtener_reranker_chileno(), _puntaje_sinonimos(), _sigmoid()
+Cohesion: 0.18
+Nodes (4): calcular_features_reranker(), ChileNeuralReranker, _puntaje_sinonimos(), _sigmoid()
 
 ### Community 404 - "purgar_historial_hf.py"
-Cohesion: 0.14
-Nodes (7): _hay_carpeta(), purgar(), _ApiHF, test_avisa_si_una_revision_vieja_se_sigue_sirviendo(), test_purga_borra_tags_retira_el_mapa_y_aplasta_main(), test_simulada_o_con_prs_de_hf_no_toca_nada(), test_sin_confirmacion_no_purga()
+Cohesion: 0.12
+Nodes (9): _hay_carpeta(), main(), purgar(), _servida(), _ApiHF, test_avisa_si_una_revision_vieja_se_sigue_sirviendo(), test_purga_borra_tags_retira_el_mapa_y_aplasta_main(), test_simulada_o_con_prs_de_hf_no_toca_nada() (+1 more)
 
 ### Community 405 - "exportar_informe_en_derecho"
-Cohesion: 0.12
-Nodes (18): exportar_informe_en_derecho(), _numerar_hechos(), _cita_de_prueba(), _sin_material_local(), test_declara_lo_que_no_pudo_traer(), test_detecta_normas_mencionadas_en_los_textos(), test_doctrina_ambiental_de_la_biblioteca(), test_doctrina_automatica_cuando_no_la_piden() (+10 more)
+Cohesion: 0.15
+Nodes (16): exportar_informe_en_derecho(), _numerar_hechos(), _cita_de_prueba(), _sin_material_local(), test_declara_lo_que_no_pudo_traer(), test_detecta_normas_mencionadas_en_los_textos(), test_doctrina_ambiental_de_la_biblioteca(), test_doctrina_automatica_cuando_no_la_piden() (+8 more)
 
 ### Community 406 - "README.md"
-Cohesion: 0.16
-Nodes (9): Benchmarks de Open Legal Chile, Claude Code, Cómo verificar que tu harness usa todo, Gemini CLI, Integrar Open Legal Chile en cualquier harness, Las reglas viajan con el producto, Límites de herramientas por cliente, Resto de los clientes: `openlegal integrar` (+1 more)
+Cohesion: 0.25
+Nodes (8): Claude Code, Cómo verificar que tu harness usa todo, Gemini CLI, Integrar Open Legal Chile en cualquier harness, Las reglas viajan con el producto, Límites de herramientas por cliente, Resto de los clientes: `openlegal integrar`, Si algo no se ve
 
 ### Community 407 - "Guia Procedimiento Abreviado 2025"
-Cohesion: 0.06
+Cohesion: 0.07
 Nodes (30): 10.2 Segundo ejemplo sentencia procedimiento abreviado.  .  .  .  .  .  .  .  .  . 53, 1.	 Para fundamentar la decisión se separa la hipótesis que sustenta la condena, 1 Recomendación de buenas, 1.	 Si la calificación jurídica del hecho y de los demás antecedentes que sirven para, 2 Agradecemos a la magistrada Marcia Figueroa Astudillo, jueza del Séptimo juzgado, 2.	 Para construir la hipótesis que sustenta la condena, se identifica la principal, 2 Recomendación de buenas, 3.1.2 Reagendamientos sucesivos (+22 more)
 
 ### Community 408 - "MapaCliente"
-Cohesion: 0.18
-Nodes (6): test_apagado_no_consulta_nada(), test_descarga_verificada_y_consultas_sin_red(), test_mapa_local(), test_publicado_sin_descargar_avisa(), test_puntero_nulo_sin_mapa_ni_aviso(), test_respaldo_a_la_ultima_cache_con_aviso()
+Cohesion: 0.17
+Nodes (6): MapaCliente, test_apagado_no_consulta_nada(), test_descarga_verificada_y_consultas_sin_red(), test_mapa_local(), test_publicado_sin_descargar_avisa(), test_puntero_nulo_sin_mapa_ni_aviso()
 
 ### Community 409 - "test_recurso_proteccion.py"
-Cohesion: 0.08
-Nodes (10): LegalDocumentExporter, RecursoProteccionEngine, test_comparecencia_personal_garantizada(), test_compute_deadline_extemporaneo(), test_compute_deadline_tempestivo(), test_integracion_estatutos_especiales(), test_orden_de_no_innovar_copulativa(), test_ortotipografia_rae_asale() (+2 more)
+Cohesion: 0.12
+Nodes (9): RecursoProteccionEngine, test_comparecencia_personal_garantizada(), test_compute_deadline_extemporaneo(), test_compute_deadline_tempestivo(), test_integracion_estatutos_especiales(), test_orden_de_no_innovar_copulativa(), test_ortotipografia_rae_asale(), test_preferencia_fallo_numeral_10() (+1 more)
 
-### Community 411 - "cosechar_tc"
-Cohesion: 0.18
-Nodes (8): cosechar_tc(), test_el_reintento_de_la_cosecha_respeta_el_plazo(), test_la_ampliacion_recorre_todo_el_rango_pedido(), test_la_cosecha_se_detiene_si_la_api_no_responde_y_anota_lo_pendiente(), test_las_reservadas_quedan_anotadas_para_retirarlas(), test_las_reservadas_y_las_fichas_de_prueba_no_se_cosechan(), test_los_dias_sin_respuesta_se_reintentan_y_se_anotan(), por_dia()
-
-### Community 412 - "detectar_normas"
-Cohesion: 0.07
-Nodes (18): bloque_fuentes(), detectar_normas(), _obra_canonica(), _normas_del_caso(), test_bloque_de_fuentes_numerado(), test_detecta_normas_en_orden_inverso(), test_detecta_normas_en_texto_libre(), test_formato_oficial_de_cita() (+10 more)
+### Community 411 - "_buscar_en_mapa"
+Cohesion: 0.14
+Nodes (8): _buscar_en_mapa(), _grupos_de_texto(), _ids_de_norma(), _ids_de_rol(), _prosa(), _sin_repetir(), _tokens_consulta(), _sentencias_del_mapa()
 
 ### Community 418 - "Any"
-Cohesion: 0.12
-Nodes (12): qr_institucional_png(), _bloque_cita(), _calza_doctrina(), _cita_doctrina(), _doctrina_para(), _fallos_rectores(), _generar_qr_base64(), _html_del_informe() (+4 more)
+Cohesion: 0.15
+Nodes (10): _bloque_cita(), _calza_doctrina(), _cita_doctrina(), _doctrina_para(), _fallos_rectores(), _limpiar(), _material_local(), _parrafos_de_cita() (+2 more)
 
 ### Community 419 - "test_hf_catalogo_rapido.py"
-Cohesion: 0.13
-Nodes (7): _precalentar_hf(), _listar_archivos_hf(), test_busqueda_instituciones_canonica(), test_busqueda_jurisprudencia_por_rol(), test_descargar_trozo_hf_local(), test_catalogo_de_jurisprudencia_toma_la_ruta_del_mapa(), test_sin_mapa_el_listado_es_el_de_siempre()
+Cohesion: 0.20
+Nodes (4): test_busqueda_instituciones_canonica(), test_busqueda_jurisprudencia_por_rol(), test_descargar_trozo_hf_local(), test_invalidacion_cache_catalogo()
 
-### Community 420 - "test_mapa_extractores.py"
-Cohesion: 0.12
-Nodes (18): solo_inventario(), _extraer(), _md_tc(), test_cs_salas_y_ministros(), test_doctrina_con_espacios_en_la_ruta_da_un_id_sin_espacios(), test_extraccion_determinista_y_sin_claves_vacias(), test_particion_de(), test_pjud_especializada_y_baremo_extraccion() (+10 more)
+### Community 420 - "test_pjud_corpus.py"
+Cohesion: 0.23
+Nodes (10): _corpus_de_prueba(), _parchear_corpus(), test_buscar_sentencias_locales_cita_los_metadatos(), test_buscar_sentencias_locales_insensible_a_acentos(), test_buscar_sentencias_locales_sin_corpus_no_rompe(), test_el_pasaje_del_tc_sale_del_cuerpo_y_no_de_la_ficha(), test_el_tc_se_cita_con_su_texto_completo(), test_las_fichas_de_la_cs_no_se_citan_como_texto() (+2 more)
 
 ### Community 421 - "case_intake.py"
-Cohesion: 0.17
-Nodes (10): detectar(), _es_ruta_segura(), _herramientas_de_materia(), _hf_para_plan(), _materia_de(), _normalizar(), planear(), _resumen() (+2 more)
+Cohesion: 0.14
+Nodes (12): detectar(), _es_ruta_segura(), _fichas_mapa(), _herramientas_de_materia(), _hf_para_plan(), _materia_de(), _normalizar(), planear() (+4 more)
 
-### Community 422 - "_pedir_una_vez"
-Cohesion: 0.22
-Nodes (4): _devolver_canal(), _pedir_una_vez(), _proxy_para(), _tomar_canal()
+### Community 422 - "os"
+Cohesion: 0.03
+Nodes (32): _limpiar_html(), get_relevant_legal_context(), cache_fresco(), _devolver_canal(), _espera_reintento(), leer_json_si_se_puede(), load_env_file(), _pedir_una_vez() (+24 more)
 
 ### Community 423 - "steps"
 Cohesion: 0.08
 Nodes (24): BCN_API_KEY, CNE_EMAIL, CNE_PASSWORD, GH_TOKEN, env, permissions, runs-on, steps (+16 more)
 
 ### Community 424 - "test_caches_ttl.py"
-Cohesion: 0.09
-Nodes (16): _envejecer(), _hf_falso(), _respuesta_snifa(), test_ley_fresca_no_va_a_la_red(), _sin_red(), test_ley_vencida_se_refresca(), test_ley_vencida_sin_red_entrega_la_copia_marcada(), test_listado_hf_concurrente_descarga_una_sola_vez() (+8 more)
+Cohesion: 0.06
+Nodes (20): _normalizar_categoria_snifa(), SMAClient, _envejecer(), _hf_falso(), _respuesta_snifa(), test_ley_fresca_no_va_a_la_red(), _sin_red(), test_ley_vencida_se_refresca() (+12 more)
 
 ### Community 425 - "get"
 Cohesion: 0.09
@@ -1877,19 +1898,11 @@ Nodes (9): 11.1. Extinción por adquirir la propiedad otra persona. 11.2. Extinc
 
 ### Community 429 - "._asegurar"
 Cohesion: 0.15
-Nodes (4): leer_puntero(), MapaCliente, _raiz(), _sha256()
+Nodes (3): leer_puntero(), _raiz(), _sha256()
 
 ### Community 430 - "transparencia_cplt_connector.py"
-Cohesion: 0.08
-Nodes (23): _consultar(), NotebookLMConnector, H. Transparencia, Probidad, Compras Públicas y Redes, test_notebooklm_availability(), test_notebooklm_extract_json_resilience(), test_notebooklm_input_validations(), test_la_herramienta_de_circulares_respeta_los_anios_pedidos(), _clave_cache() (+15 more)
-
-### Community 431 - "chile_legal_bench.py"
-Cohesion: 0.04
-Nodes (27): AcademiaJudicialClient, CBRTitleStudyEngine, JudicialPowerVerifier, calcular_dv_rut(), consultar_ente(), listar_entes(), validar_rut(), cargar_dataset() (+19 more)
-
-### Community 432 - "SMAClient"
-Cohesion: 0.13
-Nodes (9): _normalizar_categoria_snifa(), SMAClient, Conectores Oficiales del Estado de Chile, 🔑 Credenciales y Acceso a Datos Estatales, Cómo contribuir un conector nuevo, Estándar de un buen conector para Open Legal Chile, Tabla de Conectores y Herramientas MCP, test_snifa_fresca_no_repite_la_red() (+1 more)
+Cohesion: 0.09
+Nodes (11): _consultar(), NotebookLMConnector, test_mcp_tools_catalog_complete(), test_notebooklm_availability(), test_notebooklm_extract_json_resilience(), test_notebooklm_input_validations(), test_ocr_engine_invalid_inputs(), test_la_herramienta_de_circulares_respeta_los_anios_pedidos() (+3 more)
 
 ### Community 433 - "get"
 Cohesion: 0.09
@@ -1916,7 +1929,7 @@ Cohesion: 0.25
 Nodes (7): 1. Bi-Encoder Contrastivo + Reranker Neuronal Chileno (`neural_retriever.py`), 2. `LegalGNN` Link Predictor (`legal_gnn.py`), 3. Scripts Opcionales de Reentrenamiento GPU, Motores Neuronales Locales de Open Legal Chile (`v2.1.0`), Puntos de Entrada MCP, CLI y Revisión Goldfish, Resultados Held-Out (`1 461` consultas no vistas), Resultados Held-Out (`2 000` aristas estratificadas, 1 positivo vs. 99 negativos del mismo tipo)
 
 ### Community 440 - "test_mapa_cliente.py"
-Cohesion: 0.13
+Cohesion: 0.16
 Nodes (12): entorno(), mapa_local(), _puntero(), _Respuesta, SesionFalsa, test_cache_de_otro_esquema_de_indice_se_rearma(), test_dos_clientes_descargan_una_sola_vez(), test_estado_alterado_se_rechaza() (+4 more)
 
 ### Community 441 - "parameters"
@@ -1935,13 +1948,13 @@ Nodes (20): 1. Análisis de Vulnerabilidades en Dependencias (SCA), 1. Ley N° 1
 Cohesion: 0.10
 Nodes (20): content, description, $ref, text/html, get, operationId, parameters, responses (+12 more)
 
-### Community 446 - "test_bcn_leyes_embebidas.py"
-Cohesion: 0.36
-Nodes (5): test_copia_local_antigua_se_reconstruye_sin_red(), test_parser_gana_la_primera_aparicion(), test_transitorio_no_pisa_al_permanente(), _verifica(), _xml()
+### Community 446 - "InfoProbidadClient"
+Cohesion: 0.24
+Nodes (3): InfoProbidadClient, test_infoprobidad_input_validation(), test_infoprobidad_parse_html_offline()
 
-### Community 447 - "🏛️ Arquitectura del Sistema Open Legal Chile"
-Cohesion: 0.10
-Nodes (16): 📐 1. Principios Fundacionales de Diseño, 🏗️ 2. Diagrama de Capas de la Suite, 🔌 3. Catálogo Funcional del Servidor MCP (88 Herramientas Oficiales), 💻 4. Línea de Comandos Oficial (`openlegal`), 🧪 5. Verificación Continua y Calidad 360°, 🏛️ Arquitectura del Sistema Open Legal Chile, Cómo se consulta, El grafo jurídico: cómo se construye y cómo se consulta (+8 more)
+### Community 447 - "El grafo jurídico: cómo se construye y cómo se consulta"
+Cohesion: 0.33
+Nodes (6): Cómo se consulta, El grafo jurídico: cómo se construye y cómo se consulta, El recorrido (Hugging Face → Markdown → grafo → lenguaje natural), Investigación empírica y ahorro de tokens, Los tres grafos, Taxonomía: área → institución → materia
 
 ### Community 448 - "enlazar_corpus.py"
 Cohesion: 0.18
@@ -1975,29 +1988,29 @@ Nodes (18): description, $ref, get, description, operationId, parameters, respon
 Cohesion: 0.11
 Nodes (18): description, $ref, get, description, operationId, parameters, responses, summary (+10 more)
 
-### Community 456 - "LegalCritiqueEngine"
-Cohesion: 0.18
-Nodes (11): check_configuration(), LegalCritiqueEngine, test_check_configuration_sovereign(), test_critique_conforme_con_hechos_y_transcripcion(), test_critique_flag_cita_sin_transcripcion(), test_critique_flag_documento_breve(), test_critique_flag_informe_sin_hechos(), test_soberano_critique_detecta_anglicismos_prohibidos() (+3 more)
+### Community 456 - "recomendar_ocr"
+Cohesion: 0.27
+Nodes (8): _detectar_tipo(), recomendar_ocr(), _ruta_existe(), senales_del_pdf(), _pdf_de_prueba(), test_escaneo_judicial_recomienda_rapidocr_300(), test_la_herramienta_mcp_expone_el_plan(), test_pdf_con_capa_de_texto_no_se_reinterpreta()
 
 ### Community 457 - "Open Legal Chile: A Dual-Process Neuro-Symbolic and Knowledge-Graph Architecture for Codified Continental Civil Law Systems"
 Cohesion: 0.11
 Nodes (18): 1.1 The Common Law Bias and Jurisprudential Distortion, 1.2 Confidentiality and the Sovereign Local-First Imperative, 1.3 Context Bloat and the Cognitive Triage Dilemma, 1. Introduction and Problem Formulation, 2. Conceptual Foundation: Dual-Process Theory in Legal AI, 3.2 `LegalGraphify`: Topological Knowledge Distillation, 3.3 `LegalCanvas`: Sovereign Human-in-the-Loop Visual Dashboard, 3. Engine Architecture and Implementation (+10 more)
 
 ### Community 458 - "generar_docx_paper.py"
+Cohesion: 0.08
+Nodes (12): compilar_documento(), compilar_html_viewer(), compilar_pdf_unificado(), main(), procesar_parrafo_con_formato(), set_cell_background(), set_cell_margins(), set_run_language() (+4 more)
+
+### Community 459 - "test_consulta_maestra.py"
 Cohesion: 0.18
-Nodes (8): compilar_documento(), compilar_html_viewer(), compilar_pdf_unificado(), main(), procesar_parrafo_con_formato(), set_cell_background(), set_cell_margins(), set_run_language()
+Nodes (8): _parchear(), test_consulta_maestra_exige_consulta(), test_consulta_maestra_junta_hf_doctrina_y_normas_con_texto(), test_consulta_maestra_marca_lo_que_falta(), test_detector_de_dominios_estatales(), test_los_sondeos_corren_en_paralelo(), _lento(), _fn()
 
-### Community 459 - "Habilidad: Derecho Eléctrico y Energía en Chile (chilean-energy-legal)"
-Cohesion: 0.29
-Nodes (6): 📎 Citas y formato de entrega, 📚 Formato de Citación Obligatorio, Habilidad: Derecho Eléctrico y Energía en Chile (chilean-energy-legal), 🛠️ Herramientas MCP Disponibles, 📌 Marco Regulatorio, 🎨 Presentación y Lenguaje Claro (Legal Design)
-
-### Community 460 - "Guía de Inicio Rápido (Quickstart)"
-Cohesion: 0.29
-Nodes (7): 🔑 1. Configurar credenciales (opcional), 🤖 2. Conectar el servidor MCP a tu agente, 💻 3. Usar la Consola CLI, 🧩 4. Habilidades y agentes jurídicos chilenos, ⚠️ 5. Reglas de seguridad, Guía de Inicio Rápido (Quickstart), ❓ Problemas frecuentes
+### Community 460 - "Habilidad: Litigación Penal y Procesal Penal Chilena (chilean-criminal-litigation)"
+Cohesion: 0.17
+Nodes (11): 📎 Citas y formato de entrega, 📚 Formato de Citación Obligatorio, Habilidad: Litigación Penal y Procesal Penal Chilena (chilean-criminal-litigation), 📌 Paso 0 Obligatorio y Principios Rectores, Pasos, Pasos, Pasos, 🎨 Presentación y Lenguaje Claro (Legal Design) (+3 more)
 
 ### Community 461 - "despachar"
-Cohesion: 0.14
-Nodes (7): despachar(), _precalentar_normas_caso(), _hilo_sincrono(), test_despachar_caso_analizar_precalienta(), test_despachar_con_error_no_precalienta(), test_precalentado_descarga_las_leyes_del_caso(), test_precalentado_ignora_leyes_imposibles()
+Cohesion: 0.16
+Nodes (5): _hilo_sincrono(), test_despachar_caso_analizar_precalienta(), test_despachar_con_error_no_precalienta(), test_precalentado_descarga_las_leyes_del_caso(), test_precalentado_ignora_leyes_imposibles()
 
 ### Community 462 - "De la Responsabilidad Objetiva"
 Cohesion: 0.25
@@ -2015,9 +2028,9 @@ Nodes (17): description, $ref, get, operationId, parameters, responses, summary,
 Cohesion: 0.11
 Nodes (18): 1. De dónde salen los principios, 2. Las 12 reglas, 3. Mapa: los 25 principios del Manifiesto → reglas de este repo, 4. Cómo se aplica, archivo por archivo, 5. Límites: lo que no se aplicó, lo que no se puede verificar solo y lo que falta, 6. Fuentes, LD-01 — Lenguaje claro por defecto, LD-02 — Primero el efecto práctico, después el fundamento (+10 more)
 
-### Community 466 - "test_bcn_versionado.py"
-Cohesion: 0.38
-Nodes (4): _cache_vencida(), test_lista_vencida_se_usa_si_el_servicio_falla(), _sin_red(), test_sin_copia_el_error_sigue_siendo_error()
+### Community 466 - "Habilidad: Derecho de Familia y Protección Integral en Chile (chilean-family-legal)"
+Cohesion: 0.17
+Nodes (11): 📎 Citas y formato de entrega, 📚 Formato de Citación Obligatorio, Habilidad: Derecho de Familia y Protección Integral en Chile (chilean-family-legal), 📌 Paso 0 Obligatorio y Principios Rectores, Pasos, Pasos, Pasos, 🎨 Presentación y Lenguaje Claro (Legal Design) (+3 more)
 
 ### Community 467 - "attributes"
 Cohesion: 0.11
@@ -2031,9 +2044,9 @@ Nodes (17): description, label, options, placeholder, value, body, attributes, i
 Cohesion: 0.11
 Nodes (17): 1. Revista Principal Recomendada (Chile y Cono Sur), 2. Revistas Universitarias del Sur de Chile (Cercanía Territorial), 3. Revistas Internacionales de Primer Nivel Global (Q1 en Inglés), 4. Revistas Iberoamericanas Especializadas (España y América Latina), 5. Matriz Comparativa y Estrategia de Envío, **Artificial Intelligence and Law**, Catálogo de Revistas Científicas para Publicación — Derecho e Inteligencia Artificial, **Computer Law & Security Review (CLSR): The International Journal of Technology Law and Practice** (+9 more)
 
-### Community 470 - "test_registro_publicaciones.py"
-Cohesion: 0.53
-Nodes (4): _filas(), test_boletines_con_numero(), test_filas_completas(), test_sin_duplicados()
+### Community 470 - "Habilidad: Litigación Tributaria y Cumplimiento Fiscal (chilean-tax-litigation)"
+Cohesion: 0.17
+Nodes (11): 📎 Citas y formato de entrega, 📚 Formato de Citación Obligatorio, Habilidad: Litigación Tributaria y Cumplimiento Fiscal (chilean-tax-litigation), 📌 Paso 0 Obligatorio y Principios Rectores, Pasos, Pasos, Pasos, 🎨 Presentación y Lenguaje Claro (Legal Design) (+3 more)
 
 ### Community 471 - "MCPClientRunner"
 Cohesion: 0.16
@@ -2043,8 +2056,12 @@ Nodes (5): MCPClientRunner, test_mcp_e2e_handshake_and_catalog(), test_mcp_e2e_l
 Cohesion: 0.12
 Nodes (15): content, description, $ref, schema, application/xml, get, operationId, responses (+7 more)
 
+### Community 473 - "test_cita_texto.py"
+Cohesion: 0.20
+Nodes (5): _FalsoBCN, test_cita_texto_acepta_ley_con_articulo(), test_cita_texto_es_honesta_cuando_no_puede(), test_cita_texto_rechaza_lo_que_no_es_una_norma(), test_cita_texto_resuelve_un_codigo()
+
 ### Community 474 - "build_quick_graph"
-Cohesion: 0.24
+Cohesion: 0.21
 Nodes (4): build_quick_graph(), LegalGraphBuilder, test_build_quick_graph_synonyms(), test_graph_builder_sanitization_and_mermaid()
 
 ### Community 475 - "5.1. Caso 1: Despido Injustificado por Necesidades de la Empresa (Art. 161 CT) y Aplicación de la Ley Karin (Ley N° 21.643)"
@@ -2055,9 +2072,13 @@ Nodes (16): 5.1. Caso 1: Despido Injustificado por Necesidades de la Empresa (Ar
 Cohesion: 0.15
 Nodes (6): _BCNFalso, test_lote_declara_lo_que_no_pudo(), _articulo_roto(), test_lote_documentado_en_el_esquema(), test_lote_sin_recorte_para_documentos(), test_lote_una_pasada_de_red_por_ley()
 
+### Community 477 - "test_legal_graphify_determinismo.py"
+Cohesion: 0.17
+Nodes (5): engine(), test_el_analisis_de_impacto_tambien_es_estable(), test_la_ficha_coincide_con_el_valor_de_referencia(), test_la_misma_consulta_da_la_misma_ficha(), test_las_listas_de_la_ficha_salen_ordenadas()
+
 ### Community 478 - "Clima laboral y calidad de vida"
-Cohesion: 0.10
-Nodes (21): Capítulo 4, Capítulo 5, Capítulo 6, Capítulo 7, Capítulo 8, Capítulo 9, 12     En el desarrollo de      Su comunicación         No comunica        Comunicar objetivos, 13     Cuando el jefe ha        Da a conocer           No comenta nada Humildad y niveles (+13 more)
+Cohesion: 0.13
+Nodes (15): 12     En el desarrollo de      Su comunicación         No comunica        Comunicar objetivos, 13     Cuando el jefe ha        Da a conocer           No comenta nada Humildad y niveles, 15     Cuando su jefe           Enfatiza la            Menciona la         El reforzar la, 16     En lo cotidiano, la      Abarca tanto           Evita comunicarse Preocuparse por, 1      Frente a los cambios Al informar los        Informa que         El conocer las, 2      Cuando su jefatura     Comenta con el        Entrega la         Mientras mayor, 3      Cuando se requiere   Pide e incentiva       Comenta que es      Cuando las, 4      Cuando el equipo      Orienta o entrega           Responde en          El orientar al (+7 more)
 
 ### Community 479 - "promptfooconfig.yaml"
 Cohesion: 0.13
@@ -2067,21 +2088,61 @@ Nodes (14): type, value, pythonExecutable, description, prompts, providers, conf
 Cohesion: 0.16
 Nodes (6): _hashear(), _relativos(), test_el_bloque_es_aditivo_en_un_ejemplo(), test_el_cuerpo_no_cambio(), test_no_hay_enlaces_relativos_rotos(), test_no_revienta_si_el_archivo_vive_en_otro_disco()
 
-### Community 484 - "ChileLegalBench v1.0 — Metodología y Benchmark Reproducible"
-Cohesion: 0.50
-Nodes (3): ChileLegalBench v1.0 — Metodología y Benchmark Reproducible, Ejecución reproducible, Línea base observada (`v2.0.0`, 100 % offline)
+### Community 484 - "test_mcp_server.py"
+Cohesion: 0.17
+Nodes (5): test_bcn_codigo_call(), test_cgr_jurisprudencia_call(), test_dt_doctrina_call(), test_export_brief_call(), test_tools_list()
 
-### Community 500 - "4. Anatomía y Funcionamiento Detallado de los Componentes y Módulos"
+### Community 485 - "Comentarios Ley 21400 y la Ley 21515"
 Cohesion: 0.18
-Nodes (11): 4.1.1. Ciclo de Vida del Protocolo y Negociación de Esquemas, 4.1. El Servidor MCP y Protocolo JSON-RPC 2.0 (`mcp_server.py`), 4.2.1. La Dimensión Temporal e Histórica del Derecho Positivo como Salvaguarda del Estado de Derecho, 4.2. Los 16 Conectores Oficiales del Estado de Chile: Interoperabilidad Abierta y Democratización del Acceso a la Justicia, 4.6.1. El Corpus Abierto en Hugging Face Datasets, 4.6.2. Motor de Búsqueda Híbrida con Reciprocal Rank Fusion (RRF), 4.6. Capa de Datos, Normalización Canónica y Búsqueda Híbrida, 4.7.1. Los Agentes Especializados como Prótesis Cognitivas Abiertas y Democratización del Ejercicio Forense (+3 more)
+Nodes (11): Al código civil y otros cuerpos legales por, 1. En la inscripción de nacimiento del primero de los hijos comunes, los progenitores, 2. En toda inscripción de nacimiento en que al tiempo de la inscripción quede determinada, 3. En la inscripción de nacimiento de un hijo cuya filiación al tiempo de la inscripción quede, nuevo: “TÍTULO IV BIS DE LA SOLICITUD DE DISOLUCIÓN DEL VÍNCULO, parte su mujer: le bastará el consentimiento de su mujer, si no estuviere imposibilitada de, Partida de nacimiento de las personas mayores de catorce y, Procedimiento administrativo de rectificación de la inscripción (+3 more)
+
+### Community 486 - "Los Bienes"
+Cohesion: 0.18
+Nodes (11): 13. Las cosas corporales son las que se pueden tocar, como un fundo, un esclavo, un, 2.10. Cosas comerciables e incomerciables, 2.13. Cosas registrables y no registrables, 2.2. Bienes muebles e inmuebles, 2.5. Cosas fungibles y no fungibles, Los bienes1, parte, deja en claro que estos bienes, ubicados en posesiones particulares, son bienes, parte del patrimonio de la persona que se obliga o que impone una obligación a un (+3 more)
+
+### Community 488 - "Habilidad: Cumplimiento Penal Corporativo, Delitos Económicos y Ciberseguridad (chilean-criminal-compliance)"
+Cohesion: 0.20
+Nodes (9): 📎 Citas y formato de entrega, 📚 Formato de Citación Obligatorio, Habilidad: Cumplimiento Penal Corporativo, Delitos Económicos y Ciberseguridad (chilean-criminal-compliance), 📌 Paso 0 Obligatorio y Principios Rectores, Pasos, Pasos, 🎨 Presentación y Lenguaje Claro (Legal Design), 🏛️ Workflow 2: Diseño y Auditoría de Modelo de Prevención de Delitos — MPD (Ley N.° 20.393) (+1 more)
+
+### Community 489 - "2. Marco Teórico, Epistemológico y Estado del Arte"
+Cohesion: 0.20
+Nodes (10): 2.1. De la Ilusión Conexionista al Razonamiento Neuro-Simbólico, 2.2. El Paradigma de Razonamiento Guiado por Restricciones (*Constraint-First Reasoning*), 2.3. Ontologías Jurídicas y Grafos de Conocimiento en el Derecho Continental, 2.4. El Movimiento de Acceso a la Justicia y el Software Libre, 2.5.1. ¿Cómo Funciona Realmente un Modelo de Lenguaje Masivo (LLM)?, 2.5.2. ¿Qué es el Model Context Protocol (MCP)?, 2.5.3. ¿Qué es un Harness (Arnés Agéntico de Ejecución)?, 2.5.4. Privacidad, Secreto Profesional y Retención de Datos: Comparativa Crítica de Plataformas (+2 more)
+
+### Community 490 - "Habilidad: Derecho Concursal, Reorganización y Liquidación (chilean-insolvency-legal)"
+Cohesion: 0.22
+Nodes (8): 📎 Citas y formato de entrega, 📚 Formato de Citación Obligatorio, Habilidad: Derecho Concursal, Reorganización y Liquidación (chilean-insolvency-legal), Pasos, Pasos, 🎨 Presentación y Lenguaje Claro (Legal Design), 🔄 Workflow 1: Triaje Concursal y Selección de Procedimiento (Ley N.° 20.720 y Reforma Ley N.° 21.563), 🔎 Workflow 3: Período Sospechoso, Acciones Revocatorias Concursales y Delitos Concursales
+
+### Community 493 - "mapa-hf.yml"
+Cohesion: 0.22
+Nodes (8): concurrency, cancel-in-progress, group, jobs, name, on, schedule, cron
+
+### Community 494 - "Sucesorio 16 (Del pago de las deudas hereditarias y testamentarias)"
+Cohesion: 0.22
+Nodes (9): I. del pago de las deudas hereditarias y testamentarias, 1141. Los legados, en cuanto a la forma en que deben contribuir a los citados pagos, se, 1. Concepto de deudas hereditarias y testamentarias, 2. Que no exista oposición de parte de los acreedores personales del heredero (oposición, 5. Casos en que los acreedores hereditarios y testamentarios no pueden solicitar el, 7. El beneficio de separación obtenido por uno de los acreedores hereditarios o, Ii. del beneficio de separación, título de legítimas o de mejoras y que exceda la mitad legitimaria o la cuarta de (+1 more)
+
+### Community 495 - "test_busqueda_universal.py"
+Cohesion: 0.25
+Nodes (4): RegistroFalso, test_la_consulta_es_obligatoria(), test_normaliza_listas_dicts_y_avisos(), test_sin_resultados_no_falla_ni_inventa()
+
+### Community 496 - "test_ocr_pagina_ilegible.py"
+Cohesion: 0.28
+Nodes (4): motor(), _pdf_de_una_pagina(), test_pagina_ilegible_dice_como_arreglarlo(), test_pagina_sin_texto_no_se_reporta_como_exito()
+
+### Community 497 - "test_progreso_mcp.py"
+Cohesion: 0.36
+Nodes (6): _capturar(), test_ambiental_emite_avances(), test_caso_ejecutar_emite_avance_por_paso(), test_con_token_emite_la_notificacion(), test_consulta_maestra_emite_avances(), test_sin_token_no_escribe_nada()
+
+### Community 498 - "steps"
+Cohesion: 0.43
+Nodes (8): steps, steps, steps, id, if, name, run, uses
 
 ### Community 501 - "compras_publicas_connector.py"
-Cohesion: 0.04
-Nodes (75): 📎 Citas y formato de entrega, 📚 Formato de Citación Obligatorio, Habilidad: Cumplimiento Penal Corporativo, Delitos Económicos y Ciberseguridad (chilean-criminal-compliance), 🛠️ Herramientas MCP Disponibles, 📌 Paso 0 Obligatorio y Principios Rectores, Pasos, Pasos, Pasos (+67 more)
+Cohesion: 0.05
+Nodes (67): 🛠️ Herramientas MCP Disponibles, Pasos, 🛡️ Workflow 1: Matriz de Riesgos bajo la Ley N.° 21.595 (4 Categorías de Delitos Económicos), formatear_cita(), _aplanar_texto_dip(), _clave_cache(), _coincide_texto(), compras_publicas_buscar() (+59 more)
 
 ### Community 502 - "grafo_vista.py"
-Cohesion: 0.06
-Nodes (13): _areas_del_corpus(), _html_del_grafo(), _leyenda(), _posiciones(), _posiciones_por_area(), ver_caso(), ver_corpus(), _carpeta_de_prueba() (+5 more)
+Cohesion: 0.10
+Nodes (10): _areas_del_corpus(), _html_del_grafo(), _leyenda(), _posiciones(), _posiciones_por_area(), ver_caso(), ver_corpus(), _carpeta_de_prueba() (+2 more)
 
 ### Community 503 - "open-legal-chile"
 Cohesion: 0.20
@@ -2090,6 +2151,22 @@ Nodes (9): PYTHONIOENCODING, PYTHONUNBUFFERED, mcp, open-legal-chile, command, e
 ### Community 504 - "Open Legal Chile — Reglas Maestras del Plugin (AGENTS.md)"
 Cohesion: 0.20
 Nodes (9): 1. Filosofía Jurídica y Ordenamiento Aplicable, 2 bis bis. Identidad Institucional, Justificación y Ortotipografía RAE/ASALE, 2 bis. Formato de Entrega y Trazabilidad, 2. Estándar Obligatorio de Citación y Entrega, 2 quater. Protocolo Obligatorio de Respuesta y Paso 0, 2 ter. Subsunción Jurídica Tripartita (Estándar de Contundencia), 3. Mesa de Entrada en Lenguaje Natural (`caso_analizar`), 5. Compuerta Ética y de Responsabilidad Profesional (+1 more)
+
+### Community 505 - "test_ingesta_incremental.py"
+Cohesion: 0.38
+Nodes (4): _filas_de(), _prohibir_reconstruccion(), test_ingesta_incremental_no_reconstruye_y_es_buscable(), test_reingesta_no_duplica_filas_fts()
+
+### Community 506 - "permissions"
+Cohesion: 0.40
+Nodes (6): permissions, permissions, actions, contents, pull-requests, permissions
+
+### Community 507 - "publicar"
+Cohesion: 0.33
+Nodes (6): publicar, environment, if, needs, runs-on, timeout-minutes
+
+### Community 509 - "open-legal-chile"
+Cohesion: 0.40
+Nodes (4): PYTHONIOENCODING, PYTHONUNBUFFERED, python3, open-legal-chile
 
 ### Community 512 - "Habilidad: Vigilante Procesal OJV y Cómputo de Plazos (chilean-docket-watcher)"
 Cohesion: 0.25
@@ -2111,9 +2188,17 @@ Nodes (6): 1. Arquitectura de Seguridad y Privacidad (Ley N.° 21.719 / Art. 247
 Cohesion: 0.29
 Nodes (6): 1 · Apuntes de Juan Andrés Orrego — reconciliado, 2 · Guías de la Academia Judicial — al día con el sitio, 3 · Obras cortas (< 12 KB), una por una — ninguna truncada, Comandos de la auditoría, Obras del corpus: qué está completo y qué falta, Pendiente declarado (no inventado)
 
+### Community 519 - "Mensaje Inicial"
+Cohesion: 0.67
+Nodes (3): Mensaje Inicial, Mensaje Inicial, Véase también
+
 ### Community 520 - "test_workflows_rutas.py"
 Cohesion: 0.52
 Nodes (4): _cargar(), _envs(), test_cada_job_del_mapa_define_sus_carpetas_antes_de_usarlas(), test_ninguna_ruta_de_artefacto_ni_variable_usa_dos_puntos()
+
+### Community 521 - "133   La jurisprudencia más reciente ha refrendado la fuerza integradora de la buena fe objetiva. Véase Corte"
+Cohesion: 0.67
+Nodes (3): Rol N° 165-2014, Rol N° 2073-2013, 133   La jurisprudencia más reciente ha refrendado la fuerza integradora de la buena fe objetiva. Véase Corte
 
 ### Community 524 - "Canon Doctrinal Jurídico Chileno — Open Legal Chile"
 Cohesion: 0.33
@@ -2191,25 +2276,29 @@ Nodes (4): Estructura (de arriba hacia abajo), Mantenlo aburrido, Plantilla de T
 Cohesion: 0.40
 Nodes (4): Palabras Clave, Resumen, Texto del Artículo, Una fuente poco conocida del “Código Civil” chileno: La “Memoria y proyecto de ley sobre aguas de riego” (1852) de Antonio García Reyes
 
+### Community 549 - "test_resumen_comunidades.py"
+Cohesion: 0.21
+Nodes (3): _motor(), TestElDisparadorEnLenguajeNatural, TestResumenPorComunidades
+
 ## Knowledge Gaps
-- **4646 isolated node(s):** `📑 Tabla de Contenidos`, `🏛️ Principios Fundamentales del Sistema Jurídico Chileno`, `🛡️ Soberanía Tecnológica y Secreto Profesional ($0 y Cero API Keys)`, `🎨 Diseño Legal (Legal Design)`, `Instalación en un comando` (+4641 more)
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 6799 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
-- **136 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **4649 isolated node(s):** `$schema`, `name`, `name`, `email`, `plugins` (+4644 more)
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 6801 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **141 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `LegalGraphifyEngine` connect `LegalGraphifyEngine` to `doctrina_connector.py`, `.guardar_grafo_json`, `legal_graphify.py`, `resolucion_administrativa2md.py`?**
+- **Why does `LegalGraphifyEngine` connect `LegalGraphifyEngine` to `vector_engine.py`, `.cargar_grafo_json`, `legal_graphify.py`, `sentencia2md.py`, `._incorporar_archivo`, `test_legal_graphify_honesto.py`, `enriquecer_grafo`?**
   _High betweenness centrality (0.000) - this node is a cross-community bridge._
-- **What connects `📑 Tabla de Contenidos`, `🏛️ Principios Fundamentales del Sistema Jurídico Chileno`, `🛡️ Soberanía Tecnológica y Secreto Profesional ($0 y Cero API Keys)` to the rest of the system?**
-  _4646 weakly-connected nodes found - possible documentation gaps or missing edges._
+- **What connects `$schema`, `name`, `name` to the rest of the system?**
+  _4649 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `Habilitante para juez de juzgado de familia` be split into smaller, more focused modules?**
   _Cohesion score 0.007272727272727273 - nodes in this community are weakly interconnected._
-- **Why does `obtener_cliente()` connect `json` to `._asegurar`?**
+- **Why does `obtener_cliente()` connect `openlegal.py` to `MapaCliente`?**
   _High betweenness centrality (0.000) - this node is a cross-community bridge._
 - **Should `Derechos de las y los pacientes` be split into smaller, more focused modules?**
-  _Cohesion score 0.006808495793384537 - nodes in this community are weakly interconnected._
-- **Why does `MapaCliente` connect `._asegurar` to `MapaCliente`?**
+  _Cohesion score 0.006739665466478283 - nodes in this community are weakly interconnected._
+- **Why does `MapaCliente` connect `MapaCliente` to `test_mapa_cliente.py`, `._asegurar`?**
   _High betweenness centrality (0.000) - this node is a cross-community bridge._
 - **Should `Ley 20.417, Art. 3 (Potestades sancionadoras y cautelares de la SMA)` be split into smaller, more focused modules?**
   _Cohesion score 0.022397443826015256 - nodes in this community are weakly interconnected._

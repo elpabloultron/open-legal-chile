@@ -4,6 +4,9 @@ from __future__ import annotations
 
 import json
 import pathlib
+import re
+import shutil
+import subprocess
 
 import pytest
 
@@ -138,3 +141,138 @@ def test_app_abrir_grafo_y_expediente_con_parametros() -> None:
     assert resp_e is not None
     sc_e = resp_e["result"]["structuredContent"]
     assert isinstance(sc_e, dict) and sc_e.get("materia", "").lower() == "laboral"
+
+
+@pytest.mark.parametrize("nombre", APP_NAMES)
+def test_scripts_mcp_apps_sin_errores_sintaxis_js(nombre: str) -> None:
+    node = shutil.which("node")
+    if not node:
+        pytest.skip("Node.js no disponible para validar sintaxis JS")
+    html = (RAIZ / "mcp_apps" / f"{nombre}.html").read_text(encoding="utf-8")
+    m = re.search(r"<script>\s*(.*?)\s*</script>", html, re.S)
+    assert m is not None, f"Falta bloque <script> en {nombre}.html"
+    js_code = m.group(1).replace(r"<\/script>", "</script>")
+    proc = subprocess.run(
+        [node, "-e", "let s='';process.stdin.on('data',d=>s+=d);process.stdin.on('end',()=>new Function(s));"],
+        input=js_code,
+        text=True,
+        encoding="utf-8",
+        capture_output=True,
+        check=False,
+    )
+    assert proc.returncode == 0, f"Error de sintaxis JS en {nombre}.html: {proc.stderr}"
+
+
+def test_contrato_finiquito_y_cuantias_en_calculadoras() -> None:
+    fin = mcp_server.procesar_mensaje(
+        {
+            "jsonrpc": "2.0",
+            "id": 201,
+            "method": "tools/call",
+            "params": {
+                "name": "calcular_finiquito_laboral",
+                "arguments": {
+                    "fecha_ingreso": "2022-03-01",
+                    "fecha_termino": "2026-11-27",
+                    "remuneracion_mensual_clp": 1500000,
+                    "causal": "161",
+                    "aporte_empleador_afc_clp": 500000,
+                    "uf_valor": 38500,
+                },
+            },
+        },
+        mcp_server.TOOLS,
+    )
+    assert fin is not None
+    sc_fin = fin["result"]["structuredContent"]
+    assert "base_indemnizatoria_clp" in sc_fin["base_calculo"]
+    assert "total_liquido_estimado_clp" in sc_fin["finiquito_base"]
+    assert "recargo_art_168_clp" in sc_fin["escenario_demanda_judicial"]
+    assert "total_demanda_estimado_clp" in sc_fin["escenario_demanda_judicial"]
+    assert "fecha_vencimiento" in sc_fin["caducidad_art_168_ct"]
+    assert "alertas_juridicas" in sc_fin
+
+    html_calc = (RAIZ / "mcp_apps" / "calculadoras.html").read_text(encoding="utf-8")
+    for clave_correcta in (
+        "base_indemnizatoria_clp",
+        "total_liquido_estimado_clp",
+        "recargo_art_168_clp",
+        "total_demanda_estimado_clp",
+        "alertas_juridicas",
+        "multa_rango_legal_clp",
+        "uf_ultimo_disponible",
+        'data-theme="dark"',
+    ):
+        assert clave_correcta in html_calc
+    for clave_erronea in (
+        "base_indemnizacion_clp",
+        "total_finiquito_base_clp",
+        "recargo_legal_art_168_clp",
+        "total_estimado_demanda_clp",
+        "fecha_limite_demanda",
+    ):
+        assert clave_erronea not in html_calc
+
+    for args, expected in [
+        ({"tipo": "alimentos_utm", "imm_clp": 510636, "utm_valor": 67294}, "pension_minima"),
+        (
+            {
+                "tipo": "dias_multa_natural",
+                "grado_pena": "presidio_menor_minimo",
+                "ingreso_diario_liquido_clp": 50000,
+                "utm_valor": 67294,
+            },
+            "multa_rango_clp",
+        ),
+        (
+            {
+                "tipo": "dias_multa_persona_juridica",
+                "dias_multa": 20,
+                "valor_dia_utm": 10,
+                "utm_valor": 67294,
+            },
+            "multa_rango_legal_clp",
+        ),
+    ]:
+        resp = mcp_server.procesar_mensaje(
+            {"jsonrpc": "2.0", "id": 202, "method": "tools/call", "params": {"name": "calcular_cuantias_legales", "arguments": args}},
+            mcp_server.TOOLS,
+        )
+        assert resp is not None
+        assert expected in resp["result"]["structuredContent"]
+
+
+def test_contrato_graphify_mapa_vecinos_y_gnn() -> None:
+    resp = mcp_server.procesar_mensaje(
+        {
+            "jsonrpc": "2.0",
+            "id": 203,
+            "method": "tools/call",
+            "params": {"name": "graphify_consulta_subgrafo", "arguments": {"query": "Art. 225 CC", "max_hops": 1}},
+        },
+        mcp_server.TOOLS,
+    )
+    assert resp is not None
+    sc = resp["result"]["structuredContent"]
+    vecinos = sc.get("ppr_vecinos_clave")
+    assert isinstance(vecinos, list) and len(vecinos) > 0
+    for item in vecinos:
+        assert {"id", "label", "tipo", "ppr_score"}.issubset(item.keys())
+
+    html_grafo = (RAIZ / "mcp_apps" / "graphify.html").read_text(encoding="utf-8")
+    for marcador in ("gnn_predecir_enlaces", "estadisticas_conexiones", 'data-theme="dark"'):
+        assert marcador in html_grafo
+
+
+def test_contrato_expediente_gnn_y_errores() -> None:
+    resp = mcp_server.procesar_mensaje(
+        {"jsonrpc": "2.0", "id": 204, "method": "tools/call", "params": {"name": "app_abrir_expediente", "arguments": {}}},
+        mcp_server.TOOLS,
+    )
+    assert resp is not None
+    sc = resp["result"]["structuredContent"]
+    assert "gnn_auditar_brechas_escrito" in (sc.get("herramientas_disponibles") or [])
+
+    html_exp = (RAIZ / "mcp_apps" / "expediente.html").read_text(encoding="utf-8")
+    for marcador in ("gnn_auditar_brechas_escrito", "alerta_plazo_fatal", 'data-theme="dark"', "Error en la operación"):
+        assert marcador in html_exp

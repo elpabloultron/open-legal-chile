@@ -546,9 +546,9 @@
     "semantic_hash": ""
   },
   "legal_graphify.py": {
-    "mtime": 1795635764.0477242,
-    "seen": 1795635902.7554736,
-    "ast_hash": "84f46f9b45df3a97e0cd52f326c7e184",
+    "mtime": 1795809143.6115975,
+    "seen": 1795809555.8483973,
+    "ast_hash": "cd5dc56bfb1060eec163b2b7e7c5701e",
     "semantic_hash": ""
   },
   "recurso_proteccion.py": {
@@ -2766,9 +2766,9 @@
     "semantic_hash": ""
   },
   "servidor/suite.py": {
-    "mtime": 1795741361.8743021,
-    "seen": 1795763809.5201418,
-    "ast_hash": "7afc82dda182325197c0370ceb84f0b2",
+    "mtime": 1795809149.4816008,
+    "seen": 1795809555.8503833,
+    "ast_hash": "6aa3590a93f88998ab99f5d7f1a9b22b",
     "semantic_hash": ""
   },
   "tests/test_ambientales_a_md.py": {
@@ -4368,9 +4368,9 @@
     "semantic_hash": ""
   },
   "tests/test_mcp_apps_v200.py": {
-    "mtime": 1795763623.7500682,
-    "seen": 1795763809.5221825,
-    "ast_hash": "58859003a8142ef5624c468541e3dacb",
+    "mtime": 1795809393.4040654,
+    "seen": 1795809555.852306,
+    "ast_hash": "b41995156b381479b21d1597345d2c24",
     "semantic_hash": ""
   },
   "tests/test_mcp_http_y_mcpb_v200.py": {
@@ -4380,39 +4380,39 @@
     "semantic_hash": ""
   },
   "web_apps/build.mjs": {
-    "mtime": 1795741361.8748703,
-    "seen": 1795763809.5232596,
-    "ast_hash": "5e09766c8154609dff8723b8cce65672",
+    "mtime": 1795809181.4585927,
+    "seen": 1795809555.853384,
+    "ast_hash": "e8d21e4f9849ee06800126f722c8a17f",
     "semantic_hash": ""
   },
   "web_apps/package.json": {
-    "mtime": 1795741361.8748703,
-    "seen": 1795763809.5232608,
-    "ast_hash": "bd9871f10807d0856157bd9dfa4dcd4a",
+    "mtime": 1795809179.4006553,
+    "seen": 1795809555.8533852,
+    "ast_hash": "a7968a26ffe1e54b6abfa2fc70f5ccf9",
     "semantic_hash": ""
   },
   "web_apps/src/calculadoras.js": {
-    "mtime": 1795741361.8748703,
-    "seen": 1795763809.5232623,
-    "ast_hash": "b2d86d01b3e20d25e7c7d00cc1d0c320",
+    "mtime": 1795809341.188897,
+    "seen": 1795809555.8533862,
+    "ast_hash": "07d1a49c520be272641e93e03157c1f0",
     "semantic_hash": ""
   },
   "web_apps/src/common.js": {
-    "mtime": 1795741361.8756454,
-    "seen": 1795763809.5232632,
-    "ast_hash": "06800bb43c3c9803f2f53f7afefc8ae7",
+    "mtime": 1795809339.6569235,
+    "seen": 1795809555.853387,
+    "ast_hash": "c7040d227010dfdceb7ea2ff25be567e",
     "semantic_hash": ""
   },
   "web_apps/src/expediente.js": {
-    "mtime": 1795741361.8756454,
-    "seen": 1795763809.523264,
-    "ast_hash": "52c70076ac60ed631d5b200a7977dcfd",
+    "mtime": 1795809344.9048328,
+    "seen": 1795809555.8533878,
+    "ast_hash": "30f3b97e1a7d2aeccd2f3fd5c08053a8",
     "semantic_hash": ""
   },
   "web_apps/src/graphify.js": {
-    "mtime": 1795741361.8756454,
-    "seen": 1795763809.5232651,
-    "ast_hash": "8f2ea67958c4a73acb0b7d828af3042b",
+    "mtime": 1795809343.0018654,
+    "seen": 1795809555.8533888,
+    "ast_hash": "939287d9cf8ef73c4fae9caa859d7753",
     "semantic_hash": ""
   },
   "docs/chile_legal_bench.md": {
@@ -4428,21 +4428,21 @@
     "semantic_hash": ""
   },
   "mcp_apps/calculadoras.html": {
-    "mtime": 1795741361.8718703,
-    "seen": 1795763809.532685,
-    "ast_hash": "7575456b2e185db20fe96ace6a3f917f",
+    "mtime": 1795809381.465243,
+    "seen": 1795809555.8634026,
+    "ast_hash": "5f6aeff830a2cae43e1db5d946c74523",
     "semantic_hash": ""
   },
   "mcp_apps/expediente.html": {
-    "mtime": 1795741361.8728704,
-    "seen": 1795763809.5326862,
-    "ast_hash": "b8794013094c1d0ae416ea305f4ac5aa",
+    "mtime": 1795809381.4982426,
+    "seen": 1795809555.863404,
+    "ast_hash": "3dbe2dfd61ef154195b719e128ce919d",
     "semantic_hash": ""
   },
   "mcp_apps/graphify.html": {
-    "mtime": 1795741361.8738704,
-    "seen": 1795763809.532688,
-    "ast_hash": "5632670ed728d2938870b59d0dae98ab",
+    "mtime": 1795809381.4332435,
+    "seen": 1795809555.8634052,
+    "ast_hash": "afb4c4ebb657d25ce0fc7cb7efa9c075",
     "semantic_hash": ""
   },
   "data/modelos/metricas_entrenamiento.json": {

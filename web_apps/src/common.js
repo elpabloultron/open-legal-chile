@@ -15,6 +15,7 @@ export function el(tag, attrs = {}, children = []) {
     else if (k === "textContent") node.textContent = String(v);
     else if (k === "value") node.value = String(v);
     else if (k === "checked") node.checked = Boolean(v);
+    else if (k === "disabled") node.disabled = Boolean(v);
     else if (k.startsWith("on") && typeof v === "function") {
       node.addEventListener(k.slice(2).toLowerCase(), v);
     } else {
@@ -72,11 +73,40 @@ export function extractToolData(result) {
 
 export function formatValue(val) {
   if (val === null || val === undefined) return "—";
-  if (typeof val === "number") return Number.isInteger(val) ? val.toLocaleString("es-CL") : val.toLocaleString("es-CL", { maximumFractionDigits: 2 });
+  if (typeof val === "number") {
+    return Number.isInteger(val)
+      ? val.toLocaleString("es-CL")
+      : val.toLocaleString("es-CL", { maximumFractionDigits: 2 });
+  }
   if (typeof val === "boolean") return val ? "Sí" : "No";
-  if (Array.isArray(val)) return val.map((v) => (typeof v === "object" ? JSON.stringify(v) : String(v))).join(", ") || "—";
-  if (typeof val === "object") return JSON.stringify(val);
+  if (Array.isArray(val)) {
+    if (val.length === 0) return "Ninguno";
+    return val
+      .map((v) => {
+        if (v && typeof v === "object") {
+          if (v.fecha && v.nombre) return `${v.fecha} (${v.nombre})`;
+          if (v.label) return String(v.label);
+          return Object.entries(v)
+            .map(([kk, vv]) => `${kk}: ${vv}`)
+            .join(" · ");
+        }
+        return String(v);
+      })
+      .join(", ");
+  }
+  if (typeof val === "object") {
+    return Object.entries(val)
+      .map(([kk, vv]) => `${kk}: ${formatValue(vv)}`)
+      .join(" · ");
+  }
   return String(val);
+}
+
+export function formatClp(val) {
+  if (val === null || val === undefined || val === "") return "—";
+  const n = Number(val);
+  if (!Number.isFinite(n)) return "—";
+  return `$ ${Math.round(n).toLocaleString("es-CL")}`;
 }
 
 export function renderKVCard(title, pairs) {
@@ -93,11 +123,31 @@ export function renderKVCard(title, pairs) {
   return card;
 }
 
+export function renderErrorCard(msg) {
+  return el("div", { className: "alert-card danger" }, [
+    el("h3", { textContent: "Error en la operación" }),
+    el("div", { style: "font-size:12.5px;", textContent: String(msg || "Error desconocido.") }),
+  ]);
+}
+
+export function renderAlertList(title, items, variant = "warn") {
+  if (!Array.isArray(items) || items.length === 0) return null;
+  const list = el("ul", { className: "list" });
+  for (const item of items) {
+    const text = typeof item === "string" ? item : formatValue(item);
+    list.appendChild(el("li", { className: "list-item", textContent: text }));
+  }
+  return el("div", { className: `alert-card ${variant}` }, [
+    el("h3", { textContent: title }),
+    list,
+  ]);
+}
+
 export function renderCitasCard(citas) {
   if (!Array.isArray(citas) || citas.length === 0) return null;
   const list = el("ul", { className: "list" });
   for (const c of citas.slice(0, 8)) {
-    const label = c.formato || c.identificador || c.fuente || "Fuente";
+    const label = c.formato || c.cita || c.identificador || c.archivo || c.fuente || "Fuente";
     const meta = [c.url, c.texto ? String(c.texto).slice(0, 220) : ""].filter(Boolean).join(" · ");
     list.appendChild(
       el("li", { className: "list-item" }, [
@@ -109,12 +159,41 @@ export function renderCitasCard(citas) {
   return el("div", { className: "card" }, [el("h3", { textContent: "Fuentes y Citas Verificables" }), list]);
 }
 
+export async function withBusy(button, statusEl, busyMsg, fn) {
+  if (button) button.disabled = true;
+  if (statusEl) {
+    statusEl.className = "status";
+    if (busyMsg) statusEl.textContent = busyMsg;
+  }
+  try {
+    return await fn();
+  } catch (err) {
+    const msg = err?.message || String(err);
+    if (statusEl) {
+      statusEl.className = "status error";
+      statusEl.textContent = `Error: ${msg}`;
+    }
+    return { __error: msg };
+  } finally {
+    if (button) button.disabled = false;
+  }
+}
+
 export async function mountMcpApp({ appName, onToolInput, onToolResult, initDom }) {
   const root = document.getElementById("app");
   clearNode(root);
 
-  const app = new App({ name: appName, version: "2.0.0" }, {});
-  const capsState = { serverTools: false, message: false, updateModelContext: false };
+  if (typeof window !== "undefined" && window.matchMedia?.("(prefers-color-scheme: dark)")?.matches) {
+    applyDocumentTheme("dark");
+  }
+
+  const app = new App({ name: appName, version: "2.1.0" }, {});
+  const capsState = {
+    connected: false,
+    serverTools: false,
+    message: false,
+    updateModelContext: false,
+  };
 
   const applyThemeFromCtx = (ctx) => {
     if (!ctx) return;
@@ -126,8 +205,17 @@ export async function mountMcpApp({ appName, onToolInput, onToolResult, initDom 
     app,
     caps: capsState,
     async callTool(name, args = {}) {
+      if (!capsState.serverTools) {
+        throw new Error(
+          "Sin conexión activa con el servidor MCP Open Legal Chile. Reabre la vista o reinicia el servidor en MCP Servers."
+        );
+      }
       const res = await app.callServerTool({ name, arguments: args });
-      return extractToolData(res);
+      const data = extractToolData(res);
+      if (res?.isError && !data.error) {
+        return { ...data, error: data.text || data.mensaje || "La herramienta devolvió un error." };
+      }
+      return data;
     },
     async attachContext(text) {
       if (!capsState.updateModelContext) return false;
@@ -154,6 +242,7 @@ export async function mountMcpApp({ appName, onToolInput, onToolResult, initDom 
 
   try {
     await app.connect();
+    capsState.connected = true;
     applyThemeFromCtx(app.getHostContext());
     const hc = app.getHostCapabilities() || {};
     capsState.serverTools = Boolean(hc.serverTools);
@@ -161,6 +250,7 @@ export async function mountMcpApp({ appName, onToolInput, onToolResult, initDom 
     capsState.updateModelContext = Boolean(hc.updateModelContext);
     if (api.onCapabilitiesReady) api.onCapabilitiesReady(capsState);
   } catch (_err) {
+    capsState.connected = false;
     // Vista abierta fuera de un host MCP: mantiene UI visible en modo solo lectura.
     if (api.onStandalone) api.onStandalone();
   }

@@ -3373,12 +3373,35 @@ class LegalGraphifyEngine:
             base_medicion = "sin texto medido que la ficha reemplace: el ahorro no se informa"
         ahorro = max(0, tokens_completos - tokens_subgrafo)
         conteos = self._conteos_vecinos(g, nodo, sin_fallos_cs=consulta["con_fallos"] and consulta["total"] is not None)
+        vista = consulta["vista"]
+        candidatos_vecinos: List[Tuple[int, str, str, str]] = []
+        for nid in vista.nodes():
+            if nid == nodo:
+                continue
+            nd = g.nodes[nid] if g.has_node(nid) else vista.nodes[nid]
+            lbl = str(nd.get("label") or nid)
+            ntipo = str(nd.get("node_type") or "nodo")
+            deg = int(g.degree(nid)) if g.has_node(nid) else int(vista.degree(nid))
+            candidatos_vecinos.append((deg, lbl, ntipo, str(nid)))
+        candidatos_vecinos.sort(key=lambda item: (-item[0], item[1].lower(), item[3]))
+        top_vecinos = candidatos_vecinos[:10]
+        max_deg = max((item[0] for item in top_vecinos), default=1) or 1
+        vecinos_mapa = [
+            {
+                "id": nid,
+                "label": lbl,
+                "tipo": ntipo,
+                "ppr_score": round(deg / max_deg, 5),
+            }
+            for deg, lbl, ntipo, nid in top_vecinos
+        ]
         cliente = consulta["cliente"]
         resultado: Dict[str, Any] = {
             "encontrado": True,
             "nodo_id": nodo,
             "label": datos.get("label"),
             "subgrafo_resumen_yaml": ficha,
+            "ppr_vecinos_clave": vecinos_mapa,
             "metricas_tokens": {
                 "tokens_subgrafo": tokens_subgrafo,
                 "tokens_texto_completo": tokens_completos,
