@@ -9,13 +9,13 @@
   <a href="https://huggingface.co/datasets/pablobenavidesj/doctrina-jurisprudencia-chile"><img src="https://img.shields.io/badge/Hugging_Face-Datasets_Hub-FFD21E?style=for-the-badge&logo=huggingface&logoColor=black" alt="Hugging Face Dataset"/></a>
   <a href="https://github.com/elpabloultron/open-legal-chile/tree/main/doctrina"><img src="https://img.shields.io/badge/Corpus_MD-7.399_Obras_y_Artículos-0066FF?style=for-the-badge&logo=markdown&logoColor=white" alt="Biblioteca Doctrinal Markdown"/></a>
   <a href="https://pypi.org/project/openlegal-chile/"><img src="https://img.shields.io/pypi/v/openlegal-chile?style=for-the-badge&logo=pypi&logoColor=white&color=blue" alt="PyPI Version"/></a>
-  <a href="https://github.com/elpabloultron/open-legal-chile/releases/tag/v2.1.0"><img src="https://img.shields.io/badge/Release-v2.1.0-blueviolet?style=for-the-badge&logo=github" alt="Release v2.1.0"/></a>
+  <a href="https://github.com/elpabloultron/open-legal-chile/releases/tag/v2.1.1"><img src="https://img.shields.io/badge/Release-v2.1.1-blueviolet?style=for-the-badge&logo=github" alt="Release v2.1.1"/></a>
   <a href="https://github.com/elpabloultron/open-legal-chile/actions"><img src="https://img.shields.io/github/actions/workflow/status/elpabloultron/open-legal-chile/ci.yml?branch=main&style=for-the-badge&logo=github" alt="CI Status"/></a>
   <img src="https://img.shields.io/badge/Auditor%C3%ADa_360%C2%B0-Distinci%C3%B3n_M%C3%A1xima-success?style=for-the-badge&logo=security&logoColor=white" alt="Auditoría 360"/>
   <img src="https://img.shields.io/badge/Zero_Data_Leak-Passed-brightgreen?style=for-the-badge&logo=shield" alt="Zero Data Leak"/>
   <img src="https://img.shields.io/badge/Herramientas_MCP-114_Tools-8B5CF6?style=for-the-badge&logo=anthropic&logoColor=white" alt="MCP Compatible"/>
   <img src="https://img.shields.io/badge/Jurisdicci%C3%B3n-Chile_(Civil_Law)-0039A6?style=for-the-badge&logo=flag&logoColor=white" alt="Chile Flag"/>
-  <img src="https://img.shields.io/badge/Tests-1.302%2F1.302_Passed-blue?style=for-the-badge&logo=pytest&logoColor=white" alt="Tests"/>
+  <img src="https://img.shields.io/badge/Tests-1.328%2F1.328_Passed-blue?style=for-the-badge&logo=pytest&logoColor=white" alt="Tests"/>
   <img src="https://img.shields.io/badge/License-Apache_2.0-22C55E?style=for-the-badge" alt="License"/>
 </p>
 
@@ -214,10 +214,10 @@ Open Legal Chile opera **por defecto en Modo Soberano** (100% gratuito y sin env
 * **Proveedores Comerciales (Opcionales):** Si decides voluntariamente conectar APIs comerciales de pago, puedes configurar las variables en tu archivo `.env`:
   ```bash
   # Totalmente opcionales (el sistema funciona al 100% sin ellas)
-  ANTHROPIC_API_KEY="sk-ant-..."
-  GEMINI_API_KEY="AIzaSy..."
-  DEEPSEEK_API_KEY="sk-..."
-  OPENAI_API_KEY="sk-..."
+  ANTHROPIC_API_KEY="sk-ant-..."  # pragma: allowlist secret
+  GEMINI_API_KEY="AIzaSy..."  # pragma: allowlist secret
+  DEEPSEEK_API_KEY="sk-..."  # pragma: allowlist secret
+  OPENAI_API_KEY="sk-..."  # pragma: allowlist secret
   ```
 
 ### 🌐 El corpus publicado en Hugging Face

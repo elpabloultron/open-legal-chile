@@ -2,7 +2,7 @@
   "manifest_version": "0.3",
   "name": "open-legal-chile",
   "display_name": "Open Legal Chile",
-  "version": "2.1.0",
+  "version": "2.1.1",
   "description": "Suite jurídica soberana para el Derecho Continental de Chile (Civil Law): MCP local-first con fuentes BCN, PJUD, CGR, DT, SII, SMA, CMF, TDLC y LegalGraphify.",
   "long_description": "Open Legal Chile entrega inteligencia jurídica verificable exclusivamente bajo el ordenamiento de la República de Chile. Incluye 114 herramientas MCP, Bi-Encoder/Reranker chileno y LegalGNN locales, MCP Apps interactivas (ui://), calculadoras forenses deterministas, redlining DOCX nativo, corpus canónico en Hugging Face y 26 skills especializadas con 24 agentes.",
   "author": {
@@ -24,7 +24,7 @@
       "command": "uvx",
       "args": [
         "--from",
-        "openlegal-chile==2.1.0",
+        "openlegal-chile==2.1.1",
         "openlegal-mcp"
       ],
       "env": {

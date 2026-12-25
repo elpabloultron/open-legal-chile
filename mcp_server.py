@@ -1178,7 +1178,7 @@ def procesar_mensaje(req: Any, tools_to_expose: List[Dict[str, Any]]) -> Optiona
                 "serverInfo": {
                     "name": "open-legal-chile-mcp",
                     "title": "Open Legal Chile",
-                    "version": "2.1.0"
+                    "version": "2.1.1"
                 },
                 "instructions": INSTRUCCIONES,
             })

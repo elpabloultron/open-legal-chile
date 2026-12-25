@@ -1,34 +1,32 @@
 # Open Legal Chile — Hooks pre-commit 100 % locales, Open Source (MIT) y Zero-Data-Leak.
 # No descarga binarios ni envía código a servidores externos.
-# Activación opcional: `pip install pre-commit && pre-commit install`
+# Activación opcional: `.venv/bin/pip install pre-commit && .venv/bin/pre-commit install`
 repos:
   - repo: local
     hooks:
       - id: ruff-check
         name: Ruff check (Python, MIT)
-        entry: ruff check
+        entry: bash -c 'b=.venv/bin/ruff; [ -x "$b" ] || b=ruff; exec "$b" check "$@"' --
         language: system
         types: [python]
       - id: bandit-sast
         name: Bandit SAST (Python, Apache-2.0)
-        entry: bandit -q -s B101,B110,B310,B311,B404,B603
+        entry: bash -c 'b=.venv/bin/bandit; [ -x "$b" ] || b=bandit; exec "$b" -q -s B101,B110,B310,B311,B404,B603 "$@"' --
         language: system
         types: [python]
         exclude: ^(tests/|doctrina_raw/|casos/|exports/)
       - id: detect-secrets-local
         name: detect-secrets (Apache-2.0, local)
         entry: >-
-          python3 -c "import json, subprocess, sys;
-          r = subprocess.run(['detect-secrets', 'scan', *sys.argv[1:]], capture_output=True, text=True, encoding='utf-8', check=True);
-          res = json.loads(r.stdout).get('results', {});
-          print('Secretos detectados:', list(res)) if res else None;
-          sys.exit(1 if res else 0)"
+          bash -c 'p=.venv/bin/python; [ -x "$p" ] || p=python3;
+          d=.venv/bin/detect-secrets; [ -x "$d" ] || d=detect-secrets;
+          exec "$p" -c "import json,subprocess,sys; r=subprocess.run([sys.argv[1], \"scan\", *sys.argv[2:]], capture_output=True, text=True, encoding=\"utf-8\", check=True); res=json.loads(r.stdout).get(\"results\",{}); print(\"Secretos:\", list(res)) if res else None; sys.exit(1 if res else 0)" "$d" "$@"' --
         language: system
         types: [file]
         exclude: ^(graphify-out/|mapa_corpus/puntero\.json|data/modelos/|tests/fixtures/mapa/|mcp_apps/|web_apps/package-lock\.json|skills-lock\.json|docs/medicion_tokens\.)
       - id: portabilidad-utf8
         name: Portabilidad UTF-8 en pruebas (pytest)
-        entry: pytest tests/test_suite_portabilidad.py -q
+        entry: bash -c 'b=.venv/bin/pytest; [ -x "$b" ] || b=pytest; exec "$b" tests/test_suite_portabilidad.py -q'
         language: system
         types: [python]
         pass_filenames: false

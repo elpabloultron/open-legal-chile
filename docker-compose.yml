@@ -3,7 +3,7 @@ services:
     build:
       context: .
       dockerfile: Dockerfile
-    image: openlegal-chile:2.1.0
+    image: openlegal-chile:2.1.1
     container_name: openlegal-mcp-onpremise
     restart: unless-stopped
     read_only: true
