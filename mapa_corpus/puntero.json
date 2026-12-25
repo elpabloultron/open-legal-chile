@@ -2,7 +2,7 @@
   "constructor": "1.0.0",
   "conteos": {
     "alias": 8176,
-    "aristas": 167547,
+    "aristas": 168094,
     "col_arch": 15,
     "col_baremo": 17,
     "col_bib": 87,
@@ -19,16 +19,16 @@
     "col_pub": 78,
     "col_salud": 309,
     "col_ta": 886,
-    "col_tc": 1452,
-    "comunidades": 63,
-    "entradas": 82931,
-    "nodos": 35425
+    "col_tc": 1469,
+    "comunidades": 66,
+    "entradas": 82948,
+    "nodos": 35472
   },
   "esquema": 1,
-  "fecha_fuente": "2026-12-20T12:00:38.000Z",
+  "fecha_fuente": "2026-12-25T03:48:52.000Z",
   "repo_id": "pablobenavidesj/doctrina-jurisprudencia-chile",
-  "revision_mapa": "2a94025190c3a65955ac032d86b7e525e95625fc",
+  "revision_mapa": "c867bd8f922dc47706b11cc7370ae54c73b639a4",
   "ruta": "data/mapa",
-  "sha256_estado": "65e477b1d79894409fc6e773d4894c0ba94e366edc17129caef42857e80d62c2",
-  "sha_fuente": "7316be6011b93aa15d802f609dcae3d7c1d36dfd"
+  "sha256_estado": "b1108118ca4e7746745e6754cc15bf832856d474df19db893c0a6c08be71b835",
+  "sha_fuente": "febd4b0d4e20ed994dd3636f529c2a2f232aabc3"
 }
