@@ -6,20 +6,20 @@ N.° 20.730 (InfoLobby / Datos Abiertos CPLT / CKAN / SPARQL).
 """
 
 import csv
-import hashlib
 import io
 import json
 import os
-import threading
 from typing import Any, Dict, List, Optional, Tuple
 import urllib.parse
 
 from citas_legales import formatear_cita
 import config
 from config import (
+    JsonFileCache,
     aviso_conector,
     cache_fresco,
-    leer_json_si_se_puede,
+    clave_cache_json,
+    coincide_texto,
     pedir_http,
     sin_tildes,
     texto_plano,
@@ -38,8 +38,12 @@ TTL_CACHE_SEGUNDOS = 7 * 24 * 60 * 60
 TIPOS_LOBBY_VALIDOS = ("audiencias", "viajes", "donativos", "sujetos_pasivos")
 
 _PEDIR_HTTP_BASE = pedir_http
-_MEM_LOCK = threading.Lock()
-_MEM_CACHE: Dict[str, Tuple[int, int, Dict[str, Any]]] = {}
+_CACHE = JsonFileCache(max_entries=64)
+_MEM_CACHE = _CACHE
+_clave_cache = clave_cache_json
+_leer_cache = _CACHE.leer_dict
+_guardar_cache = _CACHE.guardar
+_coincide_texto = coincide_texto
 
 
 def _http_get_bytes(url: str, headers: Optional[Dict[str, str]] = None, timeout: float = 20.0) -> bytes:
@@ -50,57 +54,8 @@ def _http_get_bytes(url: str, headers: Optional[Dict[str, str]] = None, timeout:
     return fn(url, timeout=timeout)
 
 
-def _clave_cache(prefijo: str, partes: List[str]) -> str:
-    huella = hashlib.sha256(json.dumps(partes, ensure_ascii=False).encode("utf-8")).hexdigest()[:16]
-    return f"{prefijo}_{huella}.json"
-
-
-def _leer_cache(ruta_cache: str) -> Optional[Dict[str, Any]]:
-    abs_path = os.path.abspath(ruta_cache)
-    try:
-        st = os.stat(abs_path)
-    except OSError:
-        return None
-    with _MEM_LOCK:
-        hit = _MEM_CACHE.get(abs_path)
-        if hit is not None and hit[0] == st.st_mtime_ns and hit[1] == st.st_size:
-            return dict(hit[2])
-    dato = leer_json_si_se_puede(abs_path)
-    if not isinstance(dato, dict):
-        return None
-    with _MEM_LOCK:
-        _MEM_CACHE[abs_path] = (st.st_mtime_ns, st.st_size, dato)
-    return dict(dato)
-
-
-def _guardar_cache(ruta_cache: str, datos: Dict[str, Any]) -> None:
-    abs_path = os.path.abspath(ruta_cache)
-    os.makedirs(os.path.dirname(abs_path), exist_ok=True)
-    temporal = f"{abs_path}.{os.getpid()}.tmp"
-    try:
-        with open(temporal, "w", encoding="utf-8") as fh:
-            json.dump(datos, fh, ensure_ascii=False, indent=2)
-        os.replace(temporal, abs_path)
-        st = os.stat(abs_path)
-        with _MEM_LOCK:
-            _MEM_CACHE[abs_path] = (st.st_mtime_ns, st.st_size, datos)
-    except OSError:
-        try:
-            os.remove(temporal)
-        except OSError:
-            pass
-
-
 def _limpiar(valor: Any) -> str:
     return texto_plano(str(valor)) if valor is not None else ""
-
-
-def _coincide_texto(haystack: str, needle: str) -> bool:
-    if not needle.strip():
-        return True
-    h_norm = sin_tildes(haystack).lower()
-    tokens = [t for t in sin_tildes(needle).lower().split() if t]
-    return all(tok in h_norm for tok in tokens)
 
 
 def _valor_sparql(binding: Dict[str, Any], *claves: str) -> str:

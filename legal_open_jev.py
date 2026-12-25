@@ -19,9 +19,10 @@ from __future__ import annotations
 import datetime as dt
 import re
 import time
-import unicodedata
 from dataclasses import dataclass, field
 from typing import Any, Dict, List, Optional, Set, Tuple
+
+from config import sin_tildes
 
 # Feriados nacionales fijos de Chile (mes, día)
 FERIADOS_CHILE_FIJOS: Set[Tuple[int, int]] = {
@@ -44,8 +45,7 @@ def _normalizar_texto(texto: str) -> str:
     """Normaliza texto eliminando acentos y mayúsculas para búsquedas de alta velocidad."""
     if not texto:
         return ""
-    nfkd = unicodedata.normalize("NFKD", texto)
-    return "".join(c for c in nfkd if not unicodedata.combining(c)).lower().strip()
+    return sin_tildes(texto).lower().strip()
 
 
 # ---------------------------------------------------------------------------

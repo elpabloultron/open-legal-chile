@@ -12,6 +12,7 @@ import json
 from datetime import datetime, date
 from typing import Dict, Any, Optional, List, Union
 
+from config import nombre_archivo_seguro, ruta_dentro_de
 from recurso_proteccion import RecursoProteccionEngine
 
 EXPORTS_DIR = os.path.join(os.path.dirname(__file__), "exports")
@@ -106,7 +107,7 @@ DEMANDADO       : {demandado.upper()} (RUT: {rut_ddo})
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <title>{titulo_principal} — Open Legal Chile</title>
+    <title>{html.escape(titulo_principal)} — Open Legal Chile</title>
     <style>
         body {{
             font-family: 'Times New Roman', 'Liberation Serif', Times, serif;
@@ -200,11 +201,14 @@ DEMANDADO       : {demandado.upper()} (RUT: {rut_ddo})
 </body>
 </html>"""
 
-        filename = filename_base or f"escrito_{datetime.now().strftime('%Y%m%d_%H%M%S')}"
-        md_path = os.path.join(EXPORTS_DIR, f"{filename}.md")
-        html_path = os.path.join(EXPORTS_DIR, f"{filename}.html")
-        txt_path = os.path.join(EXPORTS_DIR, f"{filename}.txt")
-        json_path = os.path.join(EXPORTS_DIR, f"{filename}.json")
+        filename = nombre_archivo_seguro(
+            filename_base or f"escrito_{datetime.now().strftime('%Y%m%d_%H%M%S')}",
+            defecto=f"escrito_{datetime.now().strftime('%Y%m%d_%H%M%S')}",
+        )
+        md_path = str(ruta_dentro_de(EXPORTS_DIR, os.path.join(EXPORTS_DIR, f"{filename}.md")))
+        html_path = str(ruta_dentro_de(EXPORTS_DIR, os.path.join(EXPORTS_DIR, f"{filename}.html")))
+        txt_path = str(ruta_dentro_de(EXPORTS_DIR, os.path.join(EXPORTS_DIR, f"{filename}.txt")))
+        json_path = str(ruta_dentro_de(EXPORTS_DIR, os.path.join(EXPORTS_DIR, f"{filename}.json")))
 
         # 4. Texto Plano (Oficina Judicial Virtual / copiar-pegar)
         txt_content = f"""{presuma}
@@ -342,11 +346,14 @@ POR TANTO,
             fecha_interposicion=fecha_interposicion
         )
 
-        filename = filename_base or f"recurso_proteccion_{datetime.now().strftime('%Y%m%d_%H%M%S')}"
-        md_path = os.path.join(EXPORTS_DIR, f"{filename}.md")
-        html_path = os.path.join(EXPORTS_DIR, f"{filename}.html")
-        txt_path = os.path.join(EXPORTS_DIR, f"{filename}.txt")
-        json_path = os.path.join(EXPORTS_DIR, f"{filename}.json")
+        filename = nombre_archivo_seguro(
+            filename_base or f"recurso_proteccion_{datetime.now().strftime('%Y%m%d_%H%M%S')}",
+            defecto=f"recurso_proteccion_{datetime.now().strftime('%Y%m%d_%H%M%S')}",
+        )
+        md_path = str(ruta_dentro_de(EXPORTS_DIR, os.path.join(EXPORTS_DIR, f"{filename}.md")))
+        html_path = str(ruta_dentro_de(EXPORTS_DIR, os.path.join(EXPORTS_DIR, f"{filename}.html")))
+        txt_path = str(ruta_dentro_de(EXPORTS_DIR, os.path.join(EXPORTS_DIR, f"{filename}.txt")))
+        json_path = str(ruta_dentro_de(EXPORTS_DIR, os.path.join(EXPORTS_DIR, f"{filename}.json")))
 
         # HTML estructurado con tipografía forense y presuma anti-colapso
         otrosies_html_parts = []

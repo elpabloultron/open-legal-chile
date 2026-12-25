@@ -20,7 +20,7 @@ from datetime import datetime
 from typing import Any, Dict, List, Optional
 
 from citas_legales import bloque_fuentes, detectar_normas
-from config import sin_tildes as _sin_acentos
+from config import nombre_archivo_seguro, ruta_dentro_de, sin_tildes as _sin_acentos
 from exporters import EXPORTS_DIR
 
 ESTRUCTURA = ["I. Cuestión jurídica planteada", "II. Los hechos", "III. Marco normativo vigente",
@@ -397,9 +397,12 @@ def exportar_informe_en_derecho(
                             "son extensos — desarrolle los hechos y el análisis antes de firmarlo.")
 
     # ── Salidas: Word (entregable) + HTML/MD/TXT/JSON (misma carpeta que los escritos) ──────
-    filename = filename_base or f"informe_{datetime.now().strftime('%Y%m%d_%H%M%S')}"
+    filename = nombre_archivo_seguro(
+        filename_base or f"informe_{datetime.now().strftime('%Y%m%d_%H%M%S')}",
+        defecto=f"informe_{datetime.now().strftime('%Y%m%d_%H%M%S')}",
+    )
     os.makedirs(EXPORTS_DIR, exist_ok=True)
-    rutas = {ext: os.path.join(EXPORTS_DIR, f"{filename}.{ext}")
+    rutas = {ext: str(ruta_dentro_de(EXPORTS_DIR, os.path.join(EXPORTS_DIR, f"{filename}.{ext}")))
              for ext in ("md", "html", "txt", "json", "docx")}
     with open(rutas["md"], "w", encoding="utf-8") as archivo:
         archivo.write(md_content)

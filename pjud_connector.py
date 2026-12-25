@@ -86,14 +86,8 @@ FALLOS_RECTORES_CHILE = [
 
 def _strip_accents(text: str) -> str:
     """Elimina tildes y diacríticos para búsqueda insensible a acentos."""
-    replacements = (
-        ("á", "a"), ("é", "e"), ("í", "i"), ("ó", "o"), ("ú", "u"),
-        ("Á", "A"), ("É", "E"), ("Í", "I"), ("Ó", "O"), ("Ú", "U"),
-        ("ñ", "n"), ("Ñ", "N")
-    )
-    for a, b in replacements:
-        text = text.replace(a, b)
-    return text
+    from config import sin_tildes
+    return sin_tildes(text)
 
 # ── Corpus local cosechado (CS · TC) ────────────────────────────────────────────────────────
 #
@@ -531,8 +525,9 @@ class PJUDClient:
 
     def _init_db(self):
         """Inicializa y sincroniza la base de datos local de jurisprudencia judicial."""
+        import contextlib
         try:
-            with sqlite3.connect(self.db_path) as conn:
+            with contextlib.closing(sqlite3.connect(self.db_path)) as conn, conn:
                 conn.execute("""
                     CREATE TABLE IF NOT EXISTS sentencias_judiciales (
                         id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -788,8 +783,9 @@ class PJUDClient:
         q_norm = _strip_accents(query.lower().strip())
         tokens = [t for t in q_norm.split() if len(t) > 2]
 
+        import contextlib
         try:
-            with sqlite3.connect(self.db_path) as conn:
+            with contextlib.closing(sqlite3.connect(self.db_path)) as conn:
                 conn.row_factory = sqlite3.Row
                 cur = conn.cursor()
                 cur.execute("""

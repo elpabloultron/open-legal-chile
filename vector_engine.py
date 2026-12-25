@@ -285,7 +285,8 @@ class VectorLegalEngine:
 
     def total_articulos_indexados(self) -> int:
         """Devuelve el total de artículos en la base vectorial."""
-        with self._conectar() as con:
+        import contextlib
+        with contextlib.closing(self._conectar()) as con:
             fila = con.execute("SELECT COUNT(*) FROM articulos_vectorial;").fetchone()
             return int(fila[0]) if fila else 0
 

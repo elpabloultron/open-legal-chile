@@ -171,11 +171,11 @@ def _chequeo_indices() -> Dict[str, Any]:
         return {"nombre": "indices", "estado": "ok",
                 "detalle": "el índice FTS de doctrina se construye en la primera búsqueda"}
     try:
+        import contextlib
         import sqlite3
 
-        conn = sqlite3.connect(str(db))
-        filas = conn.execute("SELECT COUNT(*) FROM doctrina_instituciones").fetchone()[0]
-        conn.close()
+        with contextlib.closing(sqlite3.connect(str(db))) as conn:
+            filas = conn.execute("SELECT COUNT(*) FROM doctrina_instituciones").fetchone()[0]
     except Exception as exc:  # noqa: BLE001
         return {"nombre": "indices", "estado": "aviso",
                 "detalle": f"el índice existe pero no se pudo contar ({str(exc)[:100]})"}

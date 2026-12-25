@@ -17,6 +17,7 @@ from typing import Dict, Any, List, Optional, Tuple, Set
 import networkx as nx
 
 from citas_legales import detectar_normas
+from config import json_para_html
 
 
 def _sanitizar_id(texto: str, prefijo: str = "") -> str:
@@ -197,9 +198,9 @@ class CaseGraphEngine:
 
     def _generar_html_interactivo(self, target_path: Path, data: Dict[str, Any]) -> None:
         """Escribe un archivo HTML interactivo autónomo para explorar el grafo del caso."""
-        nodos_json = json.dumps(data.get("nodes", []), ensure_ascii=False)
+        nodos_json = json_para_html(data.get("nodes", []))
         aristas = data.get("edges") or data.get("links") or []
-        aristas_json = json.dumps(aristas, ensure_ascii=False)
+        aristas_json = json_para_html(aristas)
 
         colores = {
             "caso": "#8B5CF6",
@@ -253,7 +254,7 @@ class CaseGraphEngine:
   <script>
     const rawNodes = {nodos_json};
     const rawLinks = {aristas_json};
-    const colores = {json.dumps(colores)};
+    const colores = {json_para_html(colores)};
 
     const nodes = new vis.DataSet(rawNodes.map(n => ({{
       id: n.id,
@@ -285,14 +286,26 @@ class CaseGraphEngine:
         const nodeId = params.nodes[0];
         const node = nodes.get(nodeId);
         const m = node.meta;
-        let html = '<h4>' + (m.label || m.id) + '</h4>';
-        html += '<p><strong>Tipo:</strong> ' + (m.tipo || 'N/A') + '</p>';
-        for (let k in m) {{
+        const detail = document.getElementById('detail-content');
+        const frag = document.createDocumentFragment();
+        const heading = document.createElement('h4');
+        heading.textContent = String(m.label || m.id);
+        frag.appendChild(heading);
+        const addField = (label, value) => {{
+          const p = document.createElement('p');
+          const strong = document.createElement('strong');
+          strong.textContent = label + ': ';
+          p.appendChild(strong);
+          p.appendChild(document.createTextNode(String(value)));
+          frag.appendChild(p);
+        }};
+        addField('Tipo', m.tipo || 'N/A');
+        for (const k of Object.keys(m)) {{
           if (!['id', 'label', 'tipo'].includes(k)) {{
-            html += '<p><strong>' + k + ':</strong> ' + m[k] + '</p>';
+            addField(k, m[k]);
           }}
         }}
-        document.getElementById('detail-content').innerHTML = html;
+        detail.replaceChildren(frag);
       }}
     }});
   </script>

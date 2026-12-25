@@ -5,12 +5,16 @@ o desde las variables del sistema operativo sin dependencias externas.
 """
 
 import base64
+import hashlib
 import html
 import http.client
+import ipaddress
 import json
 import math
 import os
+import pathlib
 import re
+import socket
 import threading
 import time
 import unicodedata
@@ -18,7 +22,7 @@ import urllib.error
 import urllib.parse
 import urllib.request
 from collections import deque
-from typing import Any, Dict, List, Optional, Tuple
+from typing import Any, Dict, List, Optional, Tuple, Union
 
 
 def load_env_file(filepath: Optional[str] = None) -> None:
@@ -98,12 +102,98 @@ def check_configuration() -> dict:
     }
 
 
+MAX_HTTP_RESPONSE_BYTES = 50 * 1024 * 1024
+_HTTP_READ_CHUNK_BYTES = 65536
+
+STOPWORDS_ES_LEGAL = frozenset({
+    "al", "con", "de", "del", "el", "en", "la", "las", "ley", "lo", "los",
+    "para", "por", "que", "se", "sin", "sobre", "su", "sus", "un", "una", "y",
+})
+
+
+def json_para_html(obj: Any) -> str:
+    """Serializa JSON seguro para incrustar dentro de etiquetas `<script>` HTML."""
+    return (
+        json.dumps(obj, ensure_ascii=False)
+        .replace("</", "<\\/")
+        .replace("\u2028", "\\u2028")
+        .replace("\u2029", "\\u2029")
+    )
+
+
+def nombre_archivo_seguro(nombre: str, defecto: str = "documento") -> str:
+    """Normaliza un nombre base de archivo eliminando traversal, rutas y caracteres peligrosos."""
+    crudo = (nombre or "").replace("\\", "/")
+    base = crudo.rsplit("/", 1)[-1]
+    limpio = re.sub(r"[^A-Za-z0-9._-]", "_", base).strip("._")
+    if not limpio or limpio in (".", ".."):
+        return defecto
+    return limpio[:120]
+
+
+def ruta_dentro_de(base: Union[str, pathlib.Path], candidata: Union[str, pathlib.Path]) -> pathlib.Path:
+    """Resuelve `candidata` y verifica que permanezca contenida dentro de `base`."""
+    base_res = pathlib.Path(base).resolve()
+    cand_res = pathlib.Path(candidata).resolve()
+    if not cand_res.is_relative_to(base_res):
+        raise ValueError(f"Ruta fuera del directorio permitido: {candidata}")
+    return cand_res
+
+
+def _validar_url_http(url: str) -> urllib.parse.SplitResult:
+    """Valida esquema http/https, ausencia de caracteres de control CRLF y presencia de hostname."""
+    if not url or any(c in url for c in ("\r", "\n", "\x00")):
+        raise ValueError("URL inválida o con caracteres de control prohibidos.")
+    partes = urllib.parse.urlsplit(url)
+    if partes.scheme not in ("http", "https") or not partes.hostname:
+        raise ValueError(f"Esquema de URL no permitido por políticas de seguridad: {url}")
+    return partes
+
+
+def _ip_no_publica(ip_obj: Union[ipaddress.IPv4Address, ipaddress.IPv6Address]) -> bool:
+    return (
+        ip_obj.is_private
+        or ip_obj.is_loopback
+        or ip_obj.is_link_local
+        or ip_obj.is_multicast
+        or ip_obj.is_reserved
+        or ip_obj.is_unspecified
+    )
+
+
+def validar_url_publica(url: str) -> str:
+    """Valida una URL HTTP/HTTPS externa bloqueando hosts locales o IPs no públicas (mitiga SSRF)."""
+    partes = _validar_url_http(url)
+    host = (partes.hostname or "").strip().lower().rstrip(".")
+    if host == "localhost" or host.endswith(".local") or host.endswith(".internal"):
+        raise ValueError(f"Host interno no permitido por política SSRF: {host}")
+    try:
+        ip_lit: Optional[Union[ipaddress.IPv4Address, ipaddress.IPv6Address]] = ipaddress.ip_address(host)
+    except ValueError:
+        ip_lit = None
+    if ip_lit is not None:
+        if _ip_no_publica(ip_lit):
+            raise ValueError(f"Dirección IP no pública no permitida: {host}")
+        return url
+    try:
+        infos = socket.getaddrinfo(host, partes.port or (443 if partes.scheme == "https" else 80))
+    except socket.gaierror:
+        return url
+    for info in infos:
+        try:
+            ip_res = ipaddress.ip_address(info[4][0])
+        except ValueError:
+            continue
+        if _ip_no_publica(ip_res):
+            raise ValueError(f"Host {host} resuelve a IP no pública: {info[4][0]}")
+    return url
+
+
 def safe_urlopen(req, timeout: float = 30.0):
-    """Ejecuta una petición HTTP/HTTPS segura validando que el esquema no sea file:// ni arbitrario."""
+    """Ejecuta una petición HTTP/HTTPS segura validando esquema y ausencia de CRLF."""
     import urllib.request
     url = req.full_url if hasattr(req, "full_url") else str(req)
-    if not (url.startswith("http://") or url.startswith("https://")):
-        raise ValueError(f"Esquema de URL no permitido por políticas de seguridad: {url}")
+    _validar_url_http(url)
     # nosemgrep: python.lang.security.audit.dynamic-urllib-use-detected.dynamic-urllib-use-detected
     return urllib.request.urlopen(req, timeout=timeout)  # nosec B310
 
@@ -188,6 +278,127 @@ def leer_json_si_se_puede(ruta: str) -> Optional[Any]:
             return json.load(f)
     except Exception:  # noqa: BLE001 — una copia ilegible no es una copia
         return None
+
+
+def clave_cache_json(prefijo: str, partes: List[str]) -> str:
+    """Nombre de archivo JSON determinista con hash SHA-256 truncado a 16 hex."""
+    crudo = json.dumps(partes, ensure_ascii=False)
+    huella = hashlib.sha256(crudo.encode("utf-8"), usedforsecurity=False).hexdigest()[:16]
+    return f"{prefijo}_{huella}.json"
+
+
+def coincide_texto(haystack: str, needle: str) -> bool:
+    """True si todos los tokens de `needle` aparecen en `haystack` (sin tildes ni mayúsculas)."""
+    if not (needle or "").strip():
+        return True
+    h_norm = sin_tildes(haystack).lower()
+    tokens = [t for t in sin_tildes(needle).lower().split() if t]
+    return all(tok in h_norm for tok in tokens)
+
+
+def puntaje_busqueda_texto(
+    cuerpo: str,
+    query: str,
+    *,
+    regex_tokens: str = r"[a-z0-9.]+",
+    stopwords: Any = STOPWORDS_ES_LEGAL,
+) -> int:
+    """Puntúa relevancia textual: 3 (frase exacta), 2 (todos los tokens), 1 (mayoría), 0 (sin hit)."""
+    q = (query or "").strip()
+    if not q:
+        return 1
+    cuerpo_st = sin_tildes(cuerpo).lower()
+    q_st = sin_tildes(q).lower()
+    patron_exacto = r"\b" + r"\s+".join(re.escape(p) for p in q_st.split()) + r"\b"
+    if re.search(patron_exacto, cuerpo_st):
+        return 3
+    tokens = [t for t in re.findall(regex_tokens, q_st) if len(t) >= 2 and t not in stopwords]
+    if not tokens:
+        return 0
+    cuerpo_sin_puntos = cuerpo_st.replace(".", "")
+    hits = sum(
+        1
+        for tok in tokens
+        if tok in cuerpo_st or tok.replace(".", "") in cuerpo_sin_puntos
+    )
+    if hits == len(tokens):
+        return 2
+    if len(tokens) >= 2 and hits >= max(1, (len(tokens) + 1) // 2):
+        return 1
+    return 0
+
+
+class JsonFileCache:
+    """Caché JSON thread-safe en RAM + disco, acotada y validada por `(mtime_ns, size)`."""
+
+    def __init__(self, max_entries: int = 64) -> None:
+        self.max_entries = max(1, int(max_entries))
+        self._lock = threading.Lock()
+        self._entries: Dict[str, Tuple[int, int, Any]] = {}
+
+    def clear(self) -> None:
+        with self._lock:
+            self._entries.clear()
+
+    def _almacenar_ram(self, abs_path: str, mtime_ns: int, size: int, datos: Any) -> None:
+        with self._lock:
+            if abs_path not in self._entries and len(self._entries) >= self.max_entries:
+                antigua = next(iter(self._entries))
+                self._entries.pop(antigua, None)
+            self._entries[abs_path] = (int(mtime_ns), int(size), datos)
+
+    def leer_dict(self, ruta_cache: str, usar_cache: bool = True) -> Optional[Dict[str, Any]]:
+        if not usar_cache:
+            return None
+        abs_path = os.path.abspath(ruta_cache)
+        try:
+            st = os.stat(abs_path)
+        except OSError:
+            return None
+        with self._lock:
+            hit = self._entries.get(abs_path)
+            if hit is not None and hit[0] == st.st_mtime_ns and hit[1] == st.st_size and isinstance(hit[2], dict):
+                return dict(hit[2])
+        dato = leer_json_si_se_puede(abs_path)
+        if not isinstance(dato, dict):
+            return None
+        self._almacenar_ram(abs_path, st.st_mtime_ns, st.st_size, dato)
+        return dict(dato)
+
+    def leer_lista(self, ruta_cache: str, ttl_segundos: float) -> Tuple[Optional[List[Dict[str, Any]]], bool]:
+        abs_path = os.path.abspath(ruta_cache)
+        try:
+            st = os.stat(abs_path)
+        except OSError:
+            return None, False
+        fresco = cache_fresco(abs_path, ttl_segundos)
+        with self._lock:
+            hit = self._entries.get(abs_path)
+            if hit is not None and hit[0] == st.st_mtime_ns and hit[1] == st.st_size and isinstance(hit[2], list):
+                return hit[2], fresco
+        dato = leer_json_si_se_puede(abs_path)
+        if not isinstance(dato, list):
+            return None, False
+        self._almacenar_ram(abs_path, st.st_mtime_ns, st.st_size, dato)
+        return dato, fresco
+
+    def guardar(self, ruta_cache: str, datos: Any, *, etiqueta_error: str = "") -> None:
+        abs_path = os.path.abspath(ruta_cache)
+        os.makedirs(os.path.dirname(abs_path), exist_ok=True)
+        temporal = f"{abs_path}.{os.getpid()}.{threading.get_ident()}.tmp"
+        try:
+            with open(temporal, "w", encoding="utf-8") as fh:
+                json.dump(datos, fh, ensure_ascii=False, indent=2)
+            os.replace(temporal, abs_path)
+            st = os.stat(abs_path)
+            self._almacenar_ram(abs_path, st.st_mtime_ns, st.st_size, datos)
+        except OSError:
+            if etiqueta_error:
+                registrar_tiempo(etiqueta_error, 0.0)
+            try:
+                os.remove(temporal)
+            except OSError:
+                pass
 
 
 # ── Canal HTTP persistente (keep-alive): conexiones reutilizables por host ───────────────────
@@ -287,8 +498,30 @@ def _espera_reintento(cabeceras: Any, intento: int) -> float:
     return max(0.0, min(espera, _ESPERA_MAXIMA))
 
 
+def _leer_respuesta_acotada(respuesta: Any, max_bytes: int) -> bytes:
+    """Lee el cuerpo HTTP por bloques hasta `max_bytes` para evitar respuestas desbordadas."""
+    limite = max(1, int(max_bytes))
+    if not isinstance(respuesta, http.client.HTTPResponse):
+        datos = respuesta.read()
+        if len(datos) > limite:
+            raise ValueError(f"Respuesta HTTP excede límite máximo de {limite} bytes.")
+        return datos
+    partes: List[bytes] = []
+    total = 0
+    while True:
+        bloque = respuesta.read(min(_HTTP_READ_CHUNK_BYTES, limite - total + 1))
+        if not bloque:
+            break
+        total += len(bloque)
+        if total > limite:
+            raise ValueError(f"Respuesta HTTP excede límite máximo de {limite} bytes.")
+        partes.append(bloque)
+    return b"".join(partes)
+
+
 def _pedir_una_vez(url: str, partes: urllib.parse.SplitResult, metodo: str, cabeceras: Dict[str, str],
-                   cuerpo: Optional[bytes], timeout: float) -> Tuple[Any, bytes]:
+                   cuerpo: Optional[bytes], timeout: float,
+                   max_bytes: int = MAX_HTTP_RESPONSE_BYTES) -> Tuple[Any, bytes]:
     """Una petición con el canal persistente; reintenta una vez si la conexión reutilizada murió."""
     ruta = partes.path + (("?" + partes.query) if partes.query else "")
     esquema = "https" if partes.scheme == "https" else "http"
@@ -302,7 +535,13 @@ def _pedir_una_vez(url: str, partes: urllib.parse.SplitResult, metodo: str, cabe
             else:
                 canal.request(metodo, ruta, body=cuerpo, headers=cabeceras)
             respuesta = canal.getresponse()
-            datos = respuesta.read()
+            datos = _leer_respuesta_acotada(respuesta, max_bytes)
+        except ValueError:
+            try:
+                canal.close()
+            except Exception:  # noqa: BLE001
+                pass
+            raise
         except (http.client.HTTPException, OSError, urllib.error.URLError) as error:
             ultimo_error = error
             try:
@@ -310,21 +549,32 @@ def _pedir_una_vez(url: str, partes: urllib.parse.SplitResult, metodo: str, cabe
             except Exception:  # noqa: BLE001
                 pass
             continue
-        _devolver_canal(esquema, partes.netloc, timeout, canal)
+        cabeceras_resp = getattr(respuesta, "headers", None)
+        conn_hdr = str(cabeceras_resp.get("Connection", "") if cabeceras_resp is not None else "").lower()
+        if getattr(respuesta, "will_close", False) or "close" in conn_hdr:
+            try:
+                canal.close()
+            except Exception:  # noqa: BLE001
+                pass
+        else:
+            _devolver_canal(esquema, partes.netloc, timeout, canal)
         return respuesta, datos
     raise ultimo_error if ultimo_error else RuntimeError("sin respuesta HTTP")
 
 
 def pedir_http(url: str, metodo: str = "GET", headers: Optional[Dict[str, str]] = None,
-               cuerpo: Optional[bytes] = None, timeout: float = 30.0) -> bytes:
+               cuerpo: Optional[bytes] = None, timeout: float = 30.0,
+               max_bytes: int = MAX_HTTP_RESPONSE_BYTES) -> bytes:
     """GET/POST con conexión reutilizada por host; reintenta si la persistente murió o ante 429/503."""
-    if not (url.startswith("http://") or url.startswith("https://")):
-        raise ValueError(f"Esquema de URL no permitido por políticas de seguridad: {url}")
-    partes = urllib.parse.urlsplit(url)
+    partes = _validar_url_http(url)
     cabeceras = {"User-Agent": "OpenLegalChile/1.0 (https://github.com/elpabloultron/open-legal-chile)"}
-    cabeceras.update(headers or {})
+    for k, v in (headers or {}).items():
+        ks, vs = str(k), str(v)
+        if any(c in ks or c in vs for c in ("\r", "\n", "\x00")):
+            raise ValueError(f"Cabecera HTTP con caracteres de control prohibidos: {ks}")
+        cabeceras[ks] = vs
     for intento in range(_REINTENTOS_TASA + 1):
-        respuesta, datos = _pedir_una_vez(url, partes, metodo, cabeceras, cuerpo, timeout)
+        respuesta, datos = _pedir_una_vez(url, partes, metodo, cabeceras, cuerpo, timeout, max_bytes=max_bytes)
         cabeceras_resp = getattr(respuesta, "headers", None)
         if respuesta.status in _ESTADOS_REINTENTABLES and intento < _REINTENTOS_TASA:
             time.sleep(_espera_reintento(cabeceras_resp, intento))

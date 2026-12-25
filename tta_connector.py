@@ -4,7 +4,6 @@ Consulta el repositorio público de sentencias jurisdiccionales de los TTA (OJV 
 fallos relevantes en tta.cl sobre Código Tributario (D.L. N.° 830) y Ley N.° 21.713.
 """
 
-import hashlib
 import json
 import os
 import re
@@ -20,51 +19,14 @@ TTA_WP_FALLOS_URL = "https://www.tta.cl/wp-json/wp/v2/posts"
 OJV_TTA_PORTAL_URL = "https://ojv.tta.cl/#/instituciones/jurisprudencia"
 CACHE_DIR = os.path.join(os.path.dirname(__file__), "tta_cache")
 _TTL_CACHE_SEGUNDOS = 7 * 24 * 60 * 60
-_MAX_CACHE_RAM = 32
 
-_STOPWORDS = frozenset({
-    "al", "con", "de", "del", "el", "en", "la", "las", "ley", "lo", "los",
-    "para", "por", "que", "se", "sin", "sobre", "su", "sus", "un", "una", "y",
-})
-
-_CACHE_RAM: Dict[str, Tuple[int, int, List[Dict[str, Any]]]] = {}
-
-
-def _leer_cache_lista(ruta_cache: str, ttl_segundos: float) -> Tuple[Optional[List[Dict[str, Any]]], bool]:
-    abs_ruta = os.path.abspath(ruta_cache)
-    try:
-        st = os.stat(abs_ruta)
-    except OSError:
-        return None, False
-
-    fresco = config.cache_fresco(abs_ruta, ttl_segundos)
-    en_ram = _CACHE_RAM.get(abs_ruta)
-    if en_ram is not None and en_ram[0] == st.st_mtime_ns and en_ram[1] == st.st_size:
-        return en_ram[2], fresco
-
-    leido = config.leer_json_si_se_puede(abs_ruta)
-    if not isinstance(leido, list):
-        return None, False
-
-    if len(_CACHE_RAM) >= _MAX_CACHE_RAM:
-        _CACHE_RAM.clear()
-    _CACHE_RAM[abs_ruta] = (int(st.st_mtime_ns), int(st.st_size), leido)
-    return leido, fresco
+_CACHE = config.JsonFileCache(max_entries=32)
+_CACHE_RAM = _CACHE
+_leer_cache_lista = _CACHE.leer_lista
 
 
 def _guardar_cache_lista(ruta_cache: str, items: List[Dict[str, Any]]) -> None:
-    os.makedirs(os.path.dirname(ruta_cache), exist_ok=True)
-    abs_ruta = os.path.abspath(ruta_cache)
-    with open(abs_ruta, "w", encoding="utf-8") as fh:
-        json.dump(items, fh, ensure_ascii=False, indent=2)
-    try:
-        st = os.stat(abs_ruta)
-        if len(_CACHE_RAM) >= _MAX_CACHE_RAM:
-            _CACHE_RAM.clear()
-        _CACHE_RAM[abs_ruta] = (int(st.st_mtime_ns), int(st.st_size), items)
-    except OSError as exc:
-        config.registrar_tiempo("tta.cache_stat_error", 0.0)
-        _ = exc
+    _CACHE.guardar(ruta_cache, items, etiqueta_error="tta.cache_stat_error")
 
 
 def _normalizar_sentencia_ojv(raw: Dict[str, Any]) -> Dict[str, Any]:
@@ -185,22 +147,7 @@ def _coincide_filtros(item: Dict[str, Any], query: str, tribunal: str, anio: str
         f"{item.get('materia', '')} {item.get('extracto', '')} {item.get('etiquetas', '')} "
         f"{item.get('procedimiento', '')} {item.get('tribunal', '')} {item.get('servicio', '')}"
     )
-    cuerpo_st = config.sin_tildes(cuerpo).lower()
-    q_st = config.sin_tildes(q).lower()
-
-    patron_exacto = r"\b" + r"\s+".join(re.escape(p) for p in q_st.split()) + r"\b"
-    if re.search(patron_exacto, cuerpo_st):
-        return 3
-
-    tokens = [t for t in re.findall(r"[a-z0-9.-]+", q_st) if len(t) >= 2 and t not in _STOPWORDS]
-    if not tokens:
-        return 0
-    hits = sum(1 for tok in tokens if tok in cuerpo_st or tok.replace(".", "") in cuerpo_st.replace(".", ""))
-    if hits == len(tokens):
-        return 2
-    if len(tokens) >= 2 and hits >= max(1, (len(tokens) + 1) // 2):
-        return 1
-    return 0
+    return config.puntaje_busqueda_texto(cuerpo, q, regex_tokens=r"[a-z0-9.-]+")
 
 
 def _construir_cita_tta(item: Dict[str, Any]) -> Dict[str, str]:
@@ -258,9 +205,10 @@ def tta_buscar_sentencias(
     """Busca sentencias de los Tribunales Tributarios y Aduaneros (TTA) con caché y citas."""
     limite_seguro = max(1, min(int(limite), 50))
     carpeta = cache_dir or CACHE_DIR
-    clave_raw = f"{anio.strip()}|{tribunal.strip().lower()}|{query.strip().lower()}"
-    clave_hash = hashlib.sha256(clave_raw.encode("utf-8")).hexdigest()[:16]
-    ruta_cache = os.path.join(carpeta, f"tta_sentencias_{clave_hash}.json")
+    ruta_cache = os.path.join(
+        carpeta,
+        config.clave_cache_json("tta_sentencias", [anio.strip(), tribunal.strip().lower(), query.strip().lower()]),
+    )
 
     items_cache, fresco = _leer_cache_lista(ruta_cache, _TTL_CACHE_SEGUNDOS)
     avisos: List[Dict[str, Any]] = []

@@ -35,6 +35,9 @@ from typing import Any, Deque, Dict, List, Optional, Tuple
 from urllib.parse import urlparse
 
 MAX_BODY_BYTES = 2 * 1024 * 1024
+MAX_TRACKED_IPS = 10_000
+MAX_SESSIONS = 1_024
+SOCKET_TIMEOUT_SECONDS = 30.0
 DEFAULT_HOST = "127.0.0.1"
 DEFAULT_PORT = 8765
 DEFAULT_RPM = 120
@@ -94,8 +97,9 @@ def origin_permitido(origin: Optional[str], patrones: List[str]) -> bool:
 class _RateLimiter:
     """Limitador de tasa por ventana móvil de 60 segundos por dirección IP."""
 
-    def __init__(self, max_rpm: int = DEFAULT_RPM) -> None:
+    def __init__(self, max_rpm: int = DEFAULT_RPM, max_tracked_ips: int = MAX_TRACKED_IPS) -> None:
         self.max_rpm = max(0, int(max_rpm))
+        self.max_tracked_ips = max(1, int(max_tracked_ips))
         self._lock = threading.Lock()
         self._ventanas: Dict[str, Deque[float]] = defaultdict(deque)
 
@@ -105,6 +109,12 @@ class _RateLimiter:
         ts = ahora if ahora is not None else time.monotonic()
         corte = ts - 60.0
         with self._lock:
+            if ip not in self._ventanas and len(self._ventanas) >= self.max_tracked_ips:
+                expiradas = [k for k, dq in self._ventanas.items() if not dq or dq[-1] < corte]
+                for k in expiradas:
+                    self._ventanas.pop(k, None)
+                while len(self._ventanas) >= self.max_tracked_ips:
+                    self._ventanas.pop(next(iter(self._ventanas)), None)
             q = self._ventanas[ip]
             while q and q[0] < corte:
                 q.popleft()
@@ -118,8 +128,13 @@ class _RateLimiter:
 class _SessionStore:
     """Registro thread-safe de sesiones MCP HTTP identificadas por `Mcp-Session-Id`."""
 
-    def __init__(self, ttl_seconds: int = SESSION_TTL_SECONDS) -> None:
+    def __init__(
+        self,
+        ttl_seconds: int = SESSION_TTL_SECONDS,
+        max_sessions: int = MAX_SESSIONS,
+    ) -> None:
         self.ttl_seconds = ttl_seconds
+        self.max_sessions = max(1, int(max_sessions))
         self._lock = threading.Lock()
         self._sesiones: Dict[str, float] = {}
 
@@ -128,6 +143,8 @@ class _SessionStore:
         ahora = time.monotonic()
         with self._lock:
             self._purgar_locked(ahora)
+            while len(self._sesiones) >= self.max_sessions:
+                self._sesiones.pop(next(iter(self._sesiones)), None)
             self._sesiones[sid] = ahora
         return sid
 
@@ -137,6 +154,7 @@ class _SessionStore:
             self._purgar_locked(ahora)
             if sid not in self._sesiones:
                 return False
+            self._sesiones.pop(sid, None)
             self._sesiones[sid] = ahora
             return True
 
@@ -197,11 +215,18 @@ class OpenLegalMCPHTTPHandler(BaseHTTPRequestHandler):
     """Manejador de peticiones Streamable HTTP para `/mcp` y sonda `/health`."""
 
     protocol_version = "HTTP/1.1"
+    timeout = SOCKET_TIMEOUT_SECONDS
     server: OpenLegalHTTPServer
 
     def log_message(self, format: str, *args: Any) -> None:  # noqa: A002
         # Suprime el log estándar para emitir solo auditoría estructurada en stderr sin PII.
         return
+
+    def _enviar_headers_seguridad(self) -> None:
+        self.send_header("X-Content-Type-Options", "nosniff")
+        self.send_header("X-Frame-Options", "DENY")
+        self.send_header("Referrer-Policy", "no-referrer")
+        self.send_header("Content-Security-Policy", "default-src 'none'")
 
     def _auditar(self, status: int, inicio: float, extra: str = "") -> None:
         ms = (time.perf_counter() - inicio) * 1000.0
@@ -228,6 +253,7 @@ class OpenLegalMCPHTTPHandler(BaseHTTPRequestHandler):
         self.send_header("Content-Type", "application/json; charset=utf-8")
         self.send_header("Content-Length", str(len(datos)))
         self.send_header("Cache-Control", "no-store")
+        self._enviar_headers_seguridad()
         if headers_extra:
             for k, v in headers_extra.items():
                 self.send_header(k, v)
@@ -238,6 +264,7 @@ class OpenLegalMCPHTTPHandler(BaseHTTPRequestHandler):
         self.send_response(status)
         self.send_header("Content-Length", "0")
         self.send_header("Cache-Control", "no-store")
+        self._enviar_headers_seguridad()
         if headers_extra:
             for k, v in headers_extra.items():
                 self.send_header(k, v)
@@ -315,6 +342,7 @@ class OpenLegalMCPHTTPHandler(BaseHTTPRequestHandler):
             self.send_header("Content-Type", "text/event-stream; charset=utf-8")
             self.send_header("Cache-Control", "no-cache")
             self.send_header("Connection", "close")
+            self._enviar_headers_seguridad()
             self.send_header("Content-Length", str(len(evento)))
             self.end_headers()
             self.wfile.write(evento)
@@ -410,6 +438,7 @@ class OpenLegalMCPHTTPHandler(BaseHTTPRequestHandler):
             self.send_response(200)
             self.send_header("Content-Type", "text/event-stream; charset=utf-8")
             self.send_header("Cache-Control", "no-cache")
+            self._enviar_headers_seguridad()
             self.send_header("Content-Length", str(len(payload)))
             for k, v in headers_extra.items():
                 self.send_header(k, v)

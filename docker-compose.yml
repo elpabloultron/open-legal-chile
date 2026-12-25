@@ -3,12 +3,14 @@ services:
     build:
       context: .
       dockerfile: Dockerfile
-    image: openlegal-chile:2.0.0
+    image: openlegal-chile:2.1.0
     container_name: openlegal-mcp-onpremise
     restart: unless-stopped
     read_only: true
     security_opt:
       - no-new-privileges:true
+    cap_drop:
+      - ALL
     tmpfs:
       - /tmp:rw,noexec,nosuid,size=128m
     ports:

@@ -16,6 +16,7 @@ from pathlib import Path
 from typing import Dict, Any, List, Optional, Tuple
 
 from case_graph import CaseGraphEngine
+from config import nombre_archivo_seguro, ruta_dentro_de
 from doc2md_ingestor import extract_text_from_source, clean_unwanted_hyphens_and_breaks, apply_ortotipografia_rae_chile, standardize_legal_citations
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
@@ -109,8 +110,8 @@ class CaseWorkspace:
         if not origen.exists() or not origen.is_file():
             raise FileNotFoundError(f"No existe el documento en '{ruta_origen}'")
 
-        nombre_archivo = nombre_destino or origen.name
-        destino_raw = self.raw_dir / nombre_archivo
+        nombre_archivo = nombre_archivo_seguro(nombre_destino or origen.name, defecto="documento")
+        destino_raw = ruta_dentro_de(self.raw_dir, self.raw_dir / nombre_archivo)
         shutil.copy2(origen, destino_raw)
 
         # Extracción y conversión a Markdown canónico
@@ -119,7 +120,7 @@ class CaseWorkspace:
         texto_normalizado = standardize_legal_citations(apply_ortotipografia_rae_chile(texto_limpio))
 
         stem = destino_raw.stem
-        destino_md = self.md_dir / f"{stem}.md"
+        destino_md = ruta_dentro_de(self.md_dir, self.md_dir / f"{stem}.md")
         cabecera = f"# Documento: {destino_raw.name}\n\n**Fecha de ingesta:** {dt.date.today().isoformat()}\n\n---\n\n"
         destino_md.write_text(cabecera + texto_normalizado, encoding="utf-8")
 
@@ -231,8 +232,11 @@ def crear_o_cargar_caso(entrada: str, consulta: str = "", metadatos: Optional[Di
     roles = meta.get("roles") or []
     materia = meta.get("materia") or ""
 
-    id_caso = meta.get("id_caso") or generar_id_caso(entrada, roles=roles, materia=materia)
-    workspace_path = base / id_caso
+    id_caso = nombre_archivo_seguro(
+        meta.get("id_caso") or generar_id_caso(entrada, roles=roles, materia=materia),
+        defecto="caso-general",
+    )
+    workspace_path = ruta_dentro_de(base, base / id_caso)
 
     ws = CaseWorkspace(workspace_path, id_caso=id_caso)
     meta.setdefault("id_caso", id_caso)

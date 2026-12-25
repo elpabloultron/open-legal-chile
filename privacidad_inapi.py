@@ -5,7 +5,6 @@ y tramitaciones de marcas y cartas de cese y desistimiento bajo la Ley 19.039 y 
 """
 
 from datetime import datetime, timedelta
-import hashlib
 import json
 import os
 import re
@@ -20,7 +19,6 @@ from citas_legales import formatear_cita
 
 INAPI_CACHE_DIR = os.path.join(os.path.dirname(__file__), "inapi_cache")
 _TTL_INAPI_SEGUNDOS = 7 * 24 * 60 * 60
-_MAX_INAPI_CACHE_RAM = 32
 _CKAN_API_BASE = "https://datos.gob.cl/api/3/action"
 _INAPI_OPEN_DATA_HTML = "https://www.inapi.cl/datos-abiertos"
 _INAPI_BUSCADOR_URL = "https://buscadormarcas.inapi.cl/"
@@ -28,44 +26,13 @@ _CKAN_RECURSOS_DEFECTO = (
     "7269cbb5-baa0-42a6-a2ef-eb7f79e659f2",  # Registros recientes INAPI
     "32ff4c3e-b208-49e2-8ac1-792bb84aeaad",  # Solicitudes recientes INAPI
 )
-_INAPI_MEM_CACHE: Dict[str, Tuple[int, int, List[Dict[str, Any]]]] = {}
-
-
-def _leer_inapi_cache(ruta_cache: str, ttl_segundos: float) -> Tuple[Optional[List[Dict[str, Any]]], bool]:
-    abs_ruta = os.path.abspath(ruta_cache)
-    try:
-        st = os.stat(abs_ruta)
-    except OSError:
-        return None, False
-
-    fresco = config.cache_fresco(abs_ruta, ttl_segundos)
-    en_ram = _INAPI_MEM_CACHE.get(abs_ruta)
-    if en_ram is not None and en_ram[0] == st.st_mtime_ns and en_ram[1] == st.st_size:
-        return en_ram[2], fresco
-
-    leido = config.leer_json_si_se_puede(abs_ruta)
-    if not isinstance(leido, list):
-        return None, False
-
-    if len(_INAPI_MEM_CACHE) >= _MAX_INAPI_CACHE_RAM:
-        _INAPI_MEM_CACHE.clear()
-    _INAPI_MEM_CACHE[abs_ruta] = (int(st.st_mtime_ns), int(st.st_size), leido)
-    return leido, fresco
+_CACHE = config.JsonFileCache(max_entries=32)
+_INAPI_MEM_CACHE = _CACHE
+_leer_inapi_cache = _CACHE.leer_lista
 
 
 def _guardar_inapi_cache(ruta_cache: str, registros: List[Dict[str, Any]]) -> None:
-    os.makedirs(os.path.dirname(ruta_cache), exist_ok=True)
-    abs_ruta = os.path.abspath(ruta_cache)
-    with open(abs_ruta, "w", encoding="utf-8") as fh:
-        json.dump(registros, fh, ensure_ascii=False, indent=2)
-    try:
-        st = os.stat(abs_ruta)
-        if len(_INAPI_MEM_CACHE) >= _MAX_INAPI_CACHE_RAM:
-            _INAPI_MEM_CACHE.clear()
-        _INAPI_MEM_CACHE[abs_ruta] = (int(st.st_mtime_ns), int(st.st_size), registros)
-    except OSError as exc:
-        config.registrar_tiempo("inapi.cache_stat_error", 0.0)
-        _ = exc
+    _CACHE.guardar(ruta_cache, registros, etiqueta_error="inapi.cache_stat_error")
 
 
 def _normalizar_registro_inapi(raw: Dict[str, Any]) -> Dict[str, Any]:
@@ -381,8 +348,10 @@ class INAPIEngine:
         clase_limpia = str(clase_niza or "").strip()
         limite_seguro = max(1, min(int(limite), 50))
         carpeta = cache_dir or INAPI_CACHE_DIR
-        clave_hash = hashlib.sha256(f"{marca_limpia.lower()}|{clase_limpia}".encode("utf-8")).hexdigest()[:16]
-        ruta_cache = os.path.join(carpeta, f"inapi_marcas_{clave_hash}.json")
+        ruta_cache = os.path.join(
+            carpeta,
+            config.clave_cache_json("inapi_marcas", [marca_limpia.lower(), clase_limpia]),
+        )
 
         registros_cache, fresco = _leer_inapi_cache(ruta_cache, _TTL_INAPI_SEGUNDOS)
         avisos: List[Dict[str, Any]] = []

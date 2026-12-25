@@ -455,13 +455,23 @@ def descargar_pdf_cacheado(
         return str(target_path)
     try:
         import urllib.request
-        from config import safe_urlopen
+        from config import MAX_HTTP_RESPONSE_BYTES, safe_urlopen, validar_url_publica
 
+        validar_url_publica(url)
         req = urllib.request.Request(url, headers={"User-Agent": user_agent})
         with safe_urlopen(req, timeout=timeout) as resp:
-            pdf_bytes = resp.read()
-        if len(pdf_bytes) > 1000:
-            target_path.write_bytes(pdf_bytes)
+            pdf_bytes = resp.read(MAX_HTTP_RESPONSE_BYTES + 1)
+        if 1000 < len(pdf_bytes) <= MAX_HTTP_RESPONSE_BYTES:
+            temporal = target_path.with_name(f"{target_path.name}.{os.getpid()}.tmp")
+            try:
+                temporal.write_bytes(pdf_bytes)
+                os.replace(temporal, target_path)
+            except OSError:
+                try:
+                    temporal.unlink(missing_ok=True)
+                except OSError:
+                    pass
+                raise
             return str(target_path)
     except Exception:
         pass

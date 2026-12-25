@@ -9,7 +9,6 @@ from datetime import date, datetime
 import json
 import os
 import re
-import threading
 from typing import Any, Dict, List, Optional, Tuple
 import urllib.parse
 
@@ -18,9 +17,10 @@ from bs4 import BeautifulSoup
 from citas_legales import formatear_cita
 import config
 from config import (
+    JsonFileCache,
     aviso_conector,
     cache_fresco,
-    leer_json_si_se_puede,
+    coincide_texto,
     pedir_http,
     sin_tildes,
     texto_plano,
@@ -46,8 +46,10 @@ _RE_TIPO_NUM = re.compile(
 )
 
 _PEDIR_HTTP_BASE = pedir_http
-_MEM_LOCK = threading.Lock()
-_MEM_CACHE: Dict[str, Tuple[int, int, Dict[str, Any]]] = {}
+_CACHE = JsonFileCache(max_entries=64)
+_MEM_CACHE = _CACHE
+_leer_cache = _CACHE.leer_dict
+_guardar_cache = _CACHE.guardar
 
 
 def _http_get_bytes(url: str, headers: Optional[Dict[str, str]] = None, timeout: float = 20.0) -> bytes:
@@ -71,42 +73,6 @@ def _normalizar_fecha(fecha: str) -> Tuple[Optional[str], Optional[str], Optiona
         except ValueError:
             continue
     return None, None, f"Fecha inválida: '{fecha}'. Use formato YYYY-MM-DD."
-
-
-def _leer_cache(ruta_cache: str) -> Optional[Dict[str, Any]]:
-    abs_path = os.path.abspath(ruta_cache)
-    try:
-        st = os.stat(abs_path)
-    except OSError:
-        return None
-    with _MEM_LOCK:
-        hit = _MEM_CACHE.get(abs_path)
-        if hit is not None and hit[0] == st.st_mtime_ns and hit[1] == st.st_size:
-            return dict(hit[2])
-    dato = leer_json_si_se_puede(abs_path)
-    if not isinstance(dato, dict):
-        return None
-    with _MEM_LOCK:
-        _MEM_CACHE[abs_path] = (st.st_mtime_ns, st.st_size, dato)
-    return dict(dato)
-
-
-def _guardar_cache(ruta_cache: str, datos: Dict[str, Any]) -> None:
-    abs_path = os.path.abspath(ruta_cache)
-    os.makedirs(os.path.dirname(abs_path), exist_ok=True)
-    temporal = f"{abs_path}.{os.getpid()}.tmp"
-    try:
-        with open(temporal, "w", encoding="utf-8") as fh:
-            json.dump(datos, fh, ensure_ascii=False, indent=2)
-        os.replace(temporal, abs_path)
-        st = os.stat(abs_path)
-        with _MEM_LOCK:
-            _MEM_CACHE[abs_path] = (st.st_mtime_ns, st.st_size, datos)
-    except OSError:
-        try:
-            os.remove(temporal)
-        except OSError:
-            pass
 
 
 def _mapear_seccion(texto_sec: str, defecto: str = "normas_generales") -> str:
@@ -321,12 +287,7 @@ def _parsear_html_do(
     return items, edicion
 
 
-def _coincide_texto(haystack: str, needle: str) -> bool:
-    if not needle.strip():
-        return True
-    h_norm = sin_tildes(haystack).lower()
-    tokens = [t for t in sin_tildes(needle).lower().split() if t]
-    return all(tok in h_norm for tok in tokens)
+_coincide_texto = coincide_texto
 
 
 def _filtrar_y_armar_respuesta(

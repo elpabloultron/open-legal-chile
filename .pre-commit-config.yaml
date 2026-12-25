@@ -1,0 +1,34 @@
+# Open Legal Chile — Hooks pre-commit 100 % locales, Open Source (MIT) y Zero-Data-Leak.
+# No descarga binarios ni envía código a servidores externos.
+# Activación opcional: `pip install pre-commit && pre-commit install`
+repos:
+  - repo: local
+    hooks:
+      - id: ruff-check
+        name: Ruff check (Python, MIT)
+        entry: ruff check
+        language: system
+        types: [python]
+      - id: bandit-sast
+        name: Bandit SAST (Python, Apache-2.0)
+        entry: bandit -q -s B101,B110,B310,B311,B404,B603
+        language: system
+        types: [python]
+        exclude: ^(tests/|doctrina_raw/|casos/|exports/)
+      - id: detect-secrets-local
+        name: detect-secrets (Apache-2.0, local)
+        entry: >-
+          python3 -c "import json, subprocess, sys;
+          r = subprocess.run(['detect-secrets', 'scan', *sys.argv[1:]], capture_output=True, text=True, encoding='utf-8', check=True);
+          res = json.loads(r.stdout).get('results', {});
+          print('Secretos detectados:', list(res)) if res else None;
+          sys.exit(1 if res else 0)"
+        language: system
+        types: [file]
+        exclude: ^(graphify-out/|mapa_corpus/puntero\.json|data/modelos/|tests/fixtures/mapa/|mcp_apps/|web_apps/package-lock\.json|skills-lock\.json|docs/medicion_tokens\.)
+      - id: portabilidad-utf8
+        name: Portabilidad UTF-8 en pruebas (pytest)
+        entry: pytest tests/test_suite_portabilidad.py -q
+        language: system
+        types: [python]
+        pass_filenames: false

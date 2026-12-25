@@ -22,6 +22,13 @@ ambiental_cache/
 tdlc_cache/
 panel_expertos_cache/
 pjud_cache/
+compras_publicas_cache/
+diario_oficial_cache/
+transparencia_cplt_cache/
+suseso_cache/
+sernac_cache/
+tta_cache/
+inapi_cache/
 data/pjud_descargas/
 data/jurisprudencia_md/
 data/dictamenes_md/

@@ -155,14 +155,14 @@ def get_suite_adoption_metrics() -> Dict[str, Any]:
     # Inspeccionar métricas doctrinales locales si existen
     total_instituciones = 0
     try:
+        import contextlib
         import sqlite3
         db_path = os.path.join(os.path.dirname(__file__), "doctrina.db")
         if os.path.exists(db_path):
-            conn = sqlite3.connect(db_path)
-            cur = conn.cursor()
-            cur.execute("SELECT COUNT(*) FROM doctrina_instituciones;")
-            total_instituciones = cur.fetchone()[0]
-            conn.close()
+            with contextlib.closing(sqlite3.connect(db_path)) as conn:
+                cur = conn.cursor()
+                cur.execute("SELECT COUNT(*) FROM doctrina_instituciones;")
+                total_instituciones = cur.fetchone()[0]
     except Exception:
         total_instituciones = 138
 

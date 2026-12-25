@@ -22,6 +22,8 @@ import os
 import pathlib
 from typing import Any, Dict, List, Optional
 
+from config import json_para_html
+
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 SALIDA_POR_DEFECTO = os.path.join(os.path.expanduser("~"), ".openlegal", "grafos")
 
@@ -233,7 +235,7 @@ def _html_del_grafo(grafo, titulo: str, nota: str, salida: str) -> str:
         nodo = {
             "id": str(n),
             "label": etiqueta[:60],
-            "title": f"{etiqueta}<br><i>{tipo or 'nodo'}</i> · {grado} conexión(es)",
+            "title": f"{_html.escape(etiqueta)}<br><i>{_html.escape(tipo or 'nodo')}</i> · {grado} conexión(es)",
             "color": COLORES_AREA.get(area) or COLORES.get(tipo, "#c9c9d6"),
             "grupo": area or "otros",
             "documento": archivo or "sin documento",
@@ -243,9 +245,10 @@ def _html_del_grafo(grafo, titulo: str, nota: str, salida: str) -> str:
         if str(n) in ubicaciones:
             nodo["x"], nodo["y"] = ubicaciones[str(n)]
         nodos.append(nodo)
+    ids_nodos = {x["id"] for x in nodos}
     aristas = []
     for u, v, datos in grafo.edges(data=True):
-        if str(u) in {x["id"] for x in nodos} and str(v) in {x["id"] for x in nodos}:
+        if str(u) in ids_nodos and str(v) in ids_nodos:
             aristas.append({"from": str(u), "to": str(v),
                             "title": str(datos.get("tipo") or datos.get("label") or "")})
     hay_areas = len({x.get("grupo") for x in nodos} - {"otros"}) > 1
@@ -263,8 +266,8 @@ def _html_del_grafo(grafo, titulo: str, nota: str, salida: str) -> str:
         nota=_html.escape(nota),
         nodos=len(nodos),
         aristas=len(aristas),
-        nodos_json=json.dumps(nodos, ensure_ascii=False),
-        aristas_json=json.dumps(aristas, ensure_ascii=False),
+        nodos_json=json_para_html(nodos),
+        aristas_json=json_para_html(aristas),
         leyenda=leyenda,
         fisica="true" if len(nodos) <= 400 else "false",
         mejorado="true" if len(nodos) <= 150 else "false",

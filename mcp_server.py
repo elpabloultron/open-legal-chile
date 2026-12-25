@@ -613,7 +613,10 @@ class _RegistroEstatalLazy:
         with self._db_lock:
             if self._db_ready:
                 return
-            with sqlite3.connect(self.db_path) as conn:
+            with contextlib.closing(sqlite3.connect(self.db_path)) as conn, conn:
+                conn.execute("PRAGMA journal_mode=WAL;")
+                conn.execute("PRAGMA synchronous=NORMAL;")
+                conn.execute("PRAGMA busy_timeout=5000;")
                 conn.execute(
                     """
                     CREATE TABLE IF NOT EXISTS query_cache (
@@ -633,7 +636,7 @@ class _RegistroEstatalLazy:
 
         try:
             self._asegurar_tabla()
-            with sqlite3.connect(self.db_path) as conn:
+            with contextlib.closing(sqlite3.connect(self.db_path)) as conn:
                 cur = conn.cursor()
                 cur.execute(
                     "SELECT response_json, created_at FROM query_cache WHERE institution = ? AND query_key = ?",
@@ -654,7 +657,7 @@ class _RegistroEstatalLazy:
 
         try:
             self._asegurar_tabla()
-            with sqlite3.connect(self.db_path) as conn:
+            with contextlib.closing(sqlite3.connect(self.db_path)) as conn, conn:
                 conn.execute(
                     "INSERT OR REPLACE INTO query_cache (institution, query_key, response_json, created_at) "
                     "VALUES (?, ?, ?, ?)",

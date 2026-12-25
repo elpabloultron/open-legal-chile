@@ -4,7 +4,6 @@ Consulta compendios normativos, circulares, dictámenes y jurisprudencia adminis
 bajo la Ley N.° 16.744, licencias médicas, asignaciones familiares y CCAF.
 """
 
-import json
 import os
 import re
 import time
@@ -19,7 +18,6 @@ from citas_legales import formatear_cita
 BASE_URL = "https://www.suseso.gob.cl/612"
 CACHE_DIR = os.path.join(os.path.dirname(__file__), "suseso_cache")
 _TTL_CACHE_SEGUNDOS = 7 * 24 * 60 * 60
-_MAX_CACHE_RAM = 32
 
 _FUENTES_SUSESO: Dict[str, Tuple[str, str]] = {
     "circulares": ("Circulares de SUSESO", f"{BASE_URL}/w3-propertyvalue-10371.html"),
@@ -39,13 +37,10 @@ _ALIASES_TIPO: Dict[str, str] = {
     "compendios": "compendio",
 }
 
-_STOPWORDS = frozenset({
-    "al", "con", "de", "del", "el", "en", "la", "las", "ley", "lo", "los",
-    "para", "por", "que", "se", "sin", "sobre", "su", "sus", "un", "una", "y",
-})
-
-# Caché en memoria validada por (mtime_ns, size) para respetar TTL y aislamiento por ruta.
-_CACHE_RAM: Dict[str, Tuple[int, int, List[Dict[str, Any]]]] = {}
+# Caché en memoria y disco validada por (mtime_ns, size) para respetar TTL y aislamiento por ruta.
+_CACHE = config.JsonFileCache(max_entries=32)
+_CACHE_RAM = _CACHE
+_leer_cache_index = _CACHE.leer_lista
 
 
 def _normalizar_tipo(tipo: str) -> Optional[str]:
@@ -53,42 +48,8 @@ def _normalizar_tipo(tipo: str) -> Optional[str]:
     return _ALIASES_TIPO.get(clave)
 
 
-def _leer_cache_index(ruta_cache: str, ttl_segundos: float) -> Tuple[Optional[List[Dict[str, Any]]], bool]:
-    """Retorna (items, es_fresco) desde RAM o disco si el JSON es válido."""
-    abs_ruta = os.path.abspath(ruta_cache)
-    try:
-        st = os.stat(abs_ruta)
-    except OSError:
-        return None, False
-
-    fresco = config.cache_fresco(abs_ruta, ttl_segundos)
-    en_ram = _CACHE_RAM.get(abs_ruta)
-    if en_ram is not None and en_ram[0] == st.st_mtime_ns and en_ram[1] == st.st_size:
-        return en_ram[2], fresco
-
-    leido = config.leer_json_si_se_puede(abs_ruta)
-    if not isinstance(leido, list):
-        return None, False
-
-    if len(_CACHE_RAM) >= _MAX_CACHE_RAM:
-        _CACHE_RAM.clear()
-    _CACHE_RAM[abs_ruta] = (int(st.st_mtime_ns), int(st.st_size), leido)
-    return leido, fresco
-
-
 def _guardar_cache_index(ruta_cache: str, items: List[Dict[str, Any]]) -> None:
-    os.makedirs(os.path.dirname(ruta_cache), exist_ok=True)
-    abs_ruta = os.path.abspath(ruta_cache)
-    with open(abs_ruta, "w", encoding="utf-8") as fh:
-        json.dump(items, fh, ensure_ascii=False, indent=2)
-    try:
-        st = os.stat(abs_ruta)
-        if len(_CACHE_RAM) >= _MAX_CACHE_RAM:
-            _CACHE_RAM.clear()
-        _CACHE_RAM[abs_ruta] = (int(st.st_mtime_ns), int(st.st_size), items)
-    except OSError as exc:
-        config.registrar_tiempo("suseso.cache_stat_error", 0.0)
-        _ = exc
+    _CACHE.guardar(ruta_cache, items, etiqueta_error="suseso.cache_stat_error")
 
 
 def _extraer_numero_suseso(titulo: str, categoria: str) -> str:
@@ -181,33 +142,8 @@ def _parsear_suseso_html(html_text: str, categoria: str) -> List[Dict[str, Any]]
 
 
 def _puntaje_item(item: Dict[str, Any], query: str) -> int:
-    q = (query or "").strip()
-    if not q:
-        return 1
     cuerpo = f"{item.get('numero', '')} {item.get('titulo', '')} {item.get('materia', '')}"
-    cuerpo_st = config.sin_tildes(cuerpo).lower()
-    q_st = config.sin_tildes(q).lower()
-
-    patron_exacto = r"\b" + r"\s+".join(re.escape(p) for p in q_st.split()) + r"\b"
-    if re.search(patron_exacto, cuerpo_st):
-        return 3
-
-    tokens = [t for t in re.findall(r"[a-z0-9.]+", q_st) if len(t) >= 2 and t not in _STOPWORDS]
-    if not tokens:
-        return 0
-
-    cuerpo_sin_puntos = cuerpo_st.replace(".", "")
-    hits = sum(
-        1
-        for tok in tokens
-        if re.search(rf"\b{re.escape(tok.replace('.', ''))}\b", cuerpo_sin_puntos) is not None
-        or tok.replace(".", "") in cuerpo_sin_puntos
-    )
-    if hits == len(tokens):
-        return 2
-    if len(tokens) >= 2 and hits >= max(1, (len(tokens) + 1) // 2):
-        return 1
-    return 0
+    return config.puntaje_busqueda_texto(cuerpo, query)
 
 
 def _construir_cita_suseso(item: Dict[str, Any]) -> Dict[str, str]:
